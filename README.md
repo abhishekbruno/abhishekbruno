@@ -1,4 +1,4 @@
-<img src="assets/matrix-profile-header.png" width="100%" alt="Abhishek Bruno — developer tools for Unreal, MCP, and the web. Python, Unreal Engine, MCP, TypeScript, React, FastAPI.">
+<img src="https://www.gitskins.com/api/section/hero?username=abhishekbruno&amp;theme=matrix&amp;style=aura" width="100%" alt="Abhishek Bruno — developer tools for Unreal, MCP, and the web. Python, Unreal Engine, MCP, TypeScript, React, FastAPI.">
 
 I build developer tools that connect applications and make repetitive work easier to run, inspect, and debug.
 
@@ -18,6 +18,6 @@ I build developer tools that connect applications and make repetitive work easie
 | [Bushido Chronicles](https://github.com/abhishekbruno/bushido-chronicles) | Explores Japanese history through motion and interactive storytelling |
 | [Portfolio](https://github.com/abhishekbruno/portfolio) | Combines interactive 3D elements and public GitHub project data |
 
-<a href="https://github.com/abhishekbruno?tab=overview"><img src="assets/matrix-public-contributions.png" width="100%" alt="Snapshot of public GitHub contribution activity from January through December 14, 2026."></a>
+<a href="https://github.com/abhishekbruno?tab=overview"><img src="https://www.gitskins.com/api/section/heatmap?username=abhishekbruno&amp;theme=matrix&amp;style=aura" width="100%" alt="Animated public GitHub contributions, refreshed by GitSkins."></a>
 
 For setup, known limitations, or reproducible bug reports, see the relevant repository.
