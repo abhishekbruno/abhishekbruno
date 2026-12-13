@@ -1,4 +1,4 @@
-<img src="https://www.gitskins.com/api/section/hero?username=abhishekbruno&amp;theme=matrix&amp;style=aura" width="100%" alt="Abhishek Bruno — developer tools for Unreal, MCP, and the web. Python, Unreal Engine, MCP, TypeScript, React, FastAPI.">
+<img src="assets/signal-garden.gif" width="100%" alt="Abhishek Bruno — an original animated terminal banner with code rain and spring accents. Python, Unreal Engine, MCP, TypeScript, React, FastAPI.">
 
 I build developer tools that connect applications and make repetitive work easier to run, inspect, and debug.
 
@@ -18,6 +18,6 @@ I build developer tools that connect applications and make repetitive work easie
 | [Bushido Chronicles](https://github.com/abhishekbruno/bushido-chronicles) | Explores Japanese history through motion and interactive storytelling |
 | [Portfolio](https://github.com/abhishekbruno/portfolio) | Combines interactive 3D elements and public GitHub project data |
 
-<a href="https://github.com/abhishekbruno?tab=overview"><img src="https://www.gitskins.com/api/section/heatmap?username=abhishekbruno&amp;theme=matrix&amp;style=aura" width="100%" alt="Animated public GitHub contributions, refreshed by GitSkins."></a>
+[Live contribution activity](https://github.com/abhishekbruno?tab=overview#js-contribution-activity)
 
 For setup, known limitations, or reproducible bug reports, see the relevant repository.
