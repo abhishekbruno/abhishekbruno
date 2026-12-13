@@ -1,34 +1,23 @@
-# Abhishek Bruno
+<img src="assets/matrix-profile-header.png" width="100%" alt="Abhishek Bruno — developer tools for Unreal, MCP, and the web. Python, Unreal Engine, MCP, TypeScript, React, FastAPI.">
 
-**Developer tooling · Unreal Engine · Model Context Protocol**
+I build developer tools that connect applications and make repetitive work easier to run, inspect, and debug.
 
-```console
-$ whoami
-abhishekbruno
-$ ls ~/work
-unreal-tools/  mcp-integrations/  desktop-apps/  interactive-web/
-```
+### Engine & automation
 
-I build tools that connect applications and make repetitive work easier to run, inspect, and debug. My projects range from Unreal Editor automation to local Windows workflows and interactive web experiences.
+| Project | What it does |
+| :--- | :--- |
+| [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) | Experimental MCP integration for inspecting and automating Unreal Editor |
+| [FORGE](https://github.com/abhishekbruno/forge-ai-integration-platform) | Generates, validates, tests, and packages MCP connectors |
+| [TRIAD](https://github.com/abhishekbruno/triad-desktop) | Organizes local AI application windows and sessions on Windows. Multi-model debate is on the roadmap. |
 
-## ~/work/engine-and-automation
+### Applications & web
 
-| Project | What it does | Stack |
-| :--- | :--- | :--- |
-| [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) | Experimental MCP integration for inspecting and automating Unreal Editor from Codex | Python · Unreal Engine · MCP |
-| [FORGE](https://github.com/abhishekbruno/forge-ai-integration-platform) | Generates, validates, tests, and packages MCP connectors from manifests | Python · PySide6 · MCP |
-| [TRIAD](https://github.com/abhishekbruno/triad-desktop) | Finds AI application windows and organizes local Windows sessions. Multi-model debate is on the roadmap. | Python · PySide6 · SQLite |
+| Project | What it does |
+| :--- | :--- |
+| [Smart Invoice Processor](https://github.com/abhishekbruno/smart-invoice-processor) | Extracts invoice data, reports, and supports assisted queries from web and mobile clients |
+| [Bushido Chronicles](https://github.com/abhishekbruno/bushido-chronicles) | Explores Japanese history through motion and interactive storytelling |
+| [Portfolio](https://github.com/abhishekbruno/portfolio) | Combines interactive 3D elements and public GitHub project data |
 
-## ~/work/applications-and-web
+<a href="https://github.com/abhishekbruno?tab=overview"><img src="assets/matrix-public-contributions.png" width="100%" alt="Snapshot of public GitHub contribution activity from January through December 14, 2026."></a>
 
-| Project | What it does | Stack |
-| :--- | :--- | :--- |
-| [Smart Invoice Processor](https://github.com/abhishekbruno/smart-invoice-processor) | Extracts invoice data, builds reports, and supports AI-assisted queries from web and mobile clients | Python · FastAPI · React · Flutter |
-| [Bushido Chronicles](https://github.com/abhishekbruno/bushido-chronicles) | Explores Japanese history through motion and interactive visual storytelling | JavaScript · React · Vite |
-| [Portfolio](https://github.com/abhishekbruno/portfolio) | Brings together interactive 3D elements and public GitHub project data | React · Three.js · Tailwind CSS |
-
-## ~/toolchain
-
-`Python` · `Unreal Editor` · `MCP` · `FastAPI` · `PySide6` · `SQLite` · `TypeScript` · `React` · `Three.js`
-
-I’m interested in developer tools, Python automation, and approachable web interfaces. If you find a reproducible bug or a setup step that could be clearer, open an issue on the relevant project. Each repository records its setup, license, and which features are experimental or planned.
+For setup, known limitations, or reproducible bug reports, see the relevant repository.
