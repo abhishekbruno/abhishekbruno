@@ -1,0 +1,13 @@
+{
+  "owner": "abhishekbruno",
+  "headline": "Developer tools for Unreal, MCP, and the web",
+  "focus": "Unreal Editor integrations, Python automation, and interactive applications",
+  "projects": {
+    "unreal-antigravity-bridge": "Engine tools",
+    "unreal-codex-bridge": "Engine tools",
+    "drug-discovery-phase1": "Research software",
+    "metahuman": "Engine tools",
+    "portfolio": "Web",
+    "bushido-chronicles": "Web"
+  }
+}

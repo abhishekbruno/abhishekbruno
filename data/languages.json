@@ -1,0 +1,20 @@
+{
+  "bytes": {
+    "JavaScript": 2092518,
+    "CSS": 579456,
+    "HTML": 152841,
+    "Python": 4841371,
+    "PowerShell": 32550,
+    "Shell": 130,
+    "Batchfile": 103,
+    "Jinja": 5321,
+    "Dockerfile": 1301,
+    "Mako": 635,
+    "TypeScript": 294742,
+    "Dart": 183474,
+    "Java": 1103,
+    "C++": 31181,
+    "C#": 632
+  },
+  "scope": "Owned public repositories, excluding forks and archived projects"
+}
