@@ -1,6 +1,9 @@
 # Abhishek Bruno
 
-![AMBER • Abhishek Bruno • Developer tools for Unreal, MCP, and the web](assets/generated/hero.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/hero.svg">
+  <img src="assets/generated/hero.gif" alt="AMBER — Abhishek Bruno, developer tools for Unreal, MCP, and the web.">
+</picture>
 
 I build developer tools for Unreal Editor workflows, Python automation, and interactive applications.
 
