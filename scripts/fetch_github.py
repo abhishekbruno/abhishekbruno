@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 from urllib.request import Request, urlopen
@@ -16,6 +17,9 @@ GITHUB = "https://github.com"
 def get(url, *, as_json=True):
     request = Request(url, headers={"User-Agent": "AMBER-profile-refresh",
                                    "Accept": "application/vnd.github+json" if as_json else "text/html"})
+    token = os.environ.get("AMBER_GITHUB_TOKEN")
+    if token and url.startswith(API + "/"):
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
     with urlopen(request, timeout=20) as response:
         if response.status != 200:
             raise ValueError("Public request failed")
@@ -146,5 +150,6 @@ if __name__ == "__main__":
     snapshot=gather(config["owner"])
     write_snapshot(snapshot)
     print(f"Refreshed {len(snapshot['repositories'])} public repositories and 365 dated cells.")
+
 
 
