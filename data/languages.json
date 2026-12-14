@@ -1,10 +1,10 @@
 {
   "bytes": {
+    "Python": 4951221,
     "JavaScript": 2092518,
     "CSS": 579456,
     "HTML": 152841,
-    "Python": 4841371,
-    "PowerShell": 32550,
+    "PowerShell": 34513,
     "Shell": 130,
     "Batchfile": 103,
     "Jinja": 5321,
@@ -14,7 +14,8 @@
     "Dart": 183474,
     "Java": 1103,
     "C++": 31181,
-    "C#": 632
+    "C#": 632,
+    "Jupyter Notebook": 12399
   },
   "scope": "Owned public repositories, excluding forks and archived projects"
 }
