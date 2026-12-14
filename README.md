@@ -7,15 +7,16 @@
 
 I build developer tools for Unreal Editor workflows, Python automation, and interactive applications.
 
-## Featured project · Unreal Antigravity Bridge
+## Featured projects
 
-[**Unreal Antigravity Bridge**](https://github.com/abhishekbruno/unreal-antigravity-bridge) connects Google Antigravity to Unreal Editor through the Model Context Protocol (MCP). It gives developers a way to inspect a project, automate editor work, and verify gameplay from the same workflow.
-
-- **Inspect** project structure and editor state to understand what is already in place.
-- **Build** and automate Unreal Editor tasks, including Blueprint workflows.
-- **Verify** gameplay behavior in the editor before moving on.
-
-[Explore the project and setup guide →](https://github.com/abhishekbruno/unreal-antigravity-bridge#readme)
+| Project | What it does |
+| --- | --- |
+| [Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge) | Connects Google Antigravity to Unreal Editor through MCP for project inspection, Blueprint workflows, and gameplay verification. |
+| [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) | Connects OpenAI Codex to Unreal Editor through MCP for live inspection and editor automation. |
+| [Drug Discovery Phase 1](https://github.com/abhishekbruno/drug-discovery-phase1) | Provides a reproducible CPU molecular docking workflow and a local research interface. |
+| [MetaHuman](https://github.com/abhishekbruno/metahuman) | Provides local MCP tools for working with MetaHuman characters in Unreal Editor. |
+| [Portfolio](https://github.com/abhishekbruno/portfolio) | Showcases my work through an interactive React portfolio with 3D elements. |
+| [Bushido Chronicles](https://github.com/abhishekbruno/bushido-chronicles) | Explores Japanese history through animation and interactive storytelling. |
 
 ## Contribution activity
 
@@ -26,15 +27,6 @@ I build developer tools for Unreal Editor workflows, Python automation, and inte
 ![Public repository language-byte distribution](assets/generated/language-stack.svg)
 
 Language distribution covers owned public repositories, excluding forks and archives.
-
-## Featured projects
-
-- [unreal-antigravity-bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge) · Engine tools
-- [unreal-codex-bridge](https://github.com/abhishekbruno/unreal-codex-bridge) · Engine tools
-- [drug-discovery-phase1](https://github.com/abhishekbruno/drug-discovery-phase1) · Research software
-- [metahuman](https://github.com/abhishekbruno/metahuman) · Engine tools
-- [portfolio](https://github.com/abhishekbruno/portfolio) · Web
-- [bushido-chronicles](https://github.com/abhishekbruno/bushido-chronicles) · Web
 
 [UCCB · Unreal–Colab Compute Bridge](https://github.com/abhishekbruno/unreal-colab-compute-bridge)
 
