@@ -18,7 +18,7 @@ I build developer tools for Unreal Editor workflows, Python automation, and inte
 | [Drug Discovery Phase 1](https://github.com/abhishekbruno/drug-discovery-phase1) | Reproducible CPU molecular docking pipeline with a local research interface. |
 | [MetaHuman](https://github.com/abhishekbruno/metahuman) | Local MCP tools for editing MetaHuman characters in Unreal. |
 | [Portfolio](https://github.com/abhishekbruno/portfolio) | React portfolio with interactive 3D elements. |
-| [Bushido Chronicles](https://github.com/abhishekbruno/bushido-chronicles) | Interactive Japanese history site built with React. |
+| [Bushido Chronicles](https://abhishekbruno.github.io/bushido-chronicles/) | Interactive Japanese history site built with React. |
 
 ## Contribution activity
 
