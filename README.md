@@ -9,17 +9,16 @@ I build developer tools for Unreal Editor workflows, Python automation, and inte
 
 ## Featured projects
 
-[![Unreal Antigravity Bridge. Connects Google Antigravity to Unreal Editor through MCP for project inspection, Blueprint workflows, and gameplay verification.](assets/project-cards/unreal-antigravity-bridge.svg)](https://github.com/abhishekbruno/unreal-antigravity-bridge)
+<img src="assets/generated/section-divider.svg" width="150" alt="">
 
-[![Unreal Codex Bridge. Connects OpenAI Codex to Unreal Editor through MCP for live inspection and editor automation.](assets/project-cards/unreal-codex-bridge.svg)](https://github.com/abhishekbruno/unreal-codex-bridge)
-
-[![Drug Discovery Phase 1. Provides a reproducible CPU molecular docking workflow and a local research interface.](assets/project-cards/drug-discovery-phase1.svg)](https://github.com/abhishekbruno/drug-discovery-phase1)
-
-[![MetaHuman. Provides local MCP tools for working with MetaHuman characters in Unreal Editor.](assets/project-cards/metahuman.svg)](https://github.com/abhishekbruno/metahuman)
-
-[![Portfolio. Showcases my work through an interactive React portfolio with 3D elements.](assets/project-cards/portfolio.svg)](https://github.com/abhishekbruno/portfolio)
-
-[![Bushido Chronicles. Explores Japanese history through animation and interactive storytelling.](assets/project-cards/bushido-chronicles.svg)](https://github.com/abhishekbruno/bushido-chronicles)
+| Project | Description |
+| --- | --- |
+| [Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge) | Google Antigravity integration for Unreal Editor, with Blueprint tools and gameplay checks. |
+| [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) | MCP tools for inspecting and automating Unreal Editor from Codex. |
+| [Drug Discovery Phase 1](https://github.com/abhishekbruno/drug-discovery-phase1) | Reproducible CPU molecular docking pipeline with a local research interface. |
+| [MetaHuman](https://github.com/abhishekbruno/metahuman) | Local MCP tools for editing MetaHuman characters in Unreal. |
+| [Portfolio](https://github.com/abhishekbruno/portfolio) | React portfolio with interactive 3D elements. |
+| [Bushido Chronicles](https://github.com/abhishekbruno/bushido-chronicles) | Interactive Japanese history site built with React. |
 
 ## Contribution activity
 
