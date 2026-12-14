@@ -17,7 +17,7 @@ I build developer tools for Unreal Editor workflows, Python automation, and inte
 | [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) | MCP tools for inspecting and automating Unreal Editor from Codex. |
 | [Drug Discovery Phase 1](https://github.com/abhishekbruno/drug-discovery-phase1) | Reproducible CPU molecular docking pipeline with a local research interface. |
 | [MetaHuman](https://github.com/abhishekbruno/metahuman) | Local MCP tools for editing MetaHuman characters in Unreal. |
-| [Portfolio](https://github.com/abhishekbruno/portfolio) | React portfolio with interactive 3D elements. |
+| [Portfolio](https://abhishekbruno.github.io/portfolio/) | React portfolio with interactive 3D elements. |
 | [Bushido Chronicles](https://abhishekbruno.github.io/bushido-chronicles/) | Interactive Japanese history site built with React. |
 
 ## Contribution activity
