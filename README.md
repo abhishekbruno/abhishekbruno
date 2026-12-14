@@ -1,7 +1,7 @@
 # Abhishek Bruno
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/hero.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/hero-still.png">
   <img src="assets/generated/hero.gif" alt="AMBER — Abhishek Bruno, developer tools for Unreal, MCP, and the web.">
 </picture>
 
@@ -29,4 +29,5 @@ Language distribution covers owned public repositories, excluding forks and arch
 - [bushido-chronicles](https://github.com/abhishekbruno/bushido-chronicles) · Web
 
 [UCCB · Unreal–Colab Compute Bridge](https://github.com/abhishekbruno/unreal-colab-compute-bridge)
+
 
