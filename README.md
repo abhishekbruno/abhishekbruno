@@ -7,7 +7,15 @@
 
 I build developer tools for Unreal Editor workflows, Python automation, and interactive applications.
 
-![Public repositories, followers, stars received, and contributions](assets/generated/profile-signal.svg)
+## Featured project · Unreal Antigravity Bridge
+
+[**Unreal Antigravity Bridge**](https://github.com/abhishekbruno/unreal-antigravity-bridge) connects Google Antigravity to Unreal Editor through the Model Context Protocol (MCP). It gives developers a way to inspect a project, automate editor work, and verify gameplay from the same workflow.
+
+- **Inspect** project structure and editor state to understand what is already in place.
+- **Build** and automate Unreal Editor tasks, including Blueprint workflows.
+- **Verify** gameplay behavior in the editor before moving on.
+
+[Explore the project and setup guide →](https://github.com/abhishekbruno/unreal-antigravity-bridge#readme)
 
 ## Contribution activity
 
