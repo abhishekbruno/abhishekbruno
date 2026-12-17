@@ -1,8 +1,8 @@
 # The Living Comic V2 · Visual approval
 
-![Full-length mockup showing seven connected comic chapters from the illustrated cover to the rooftop finale](living-comic-v2-mockup.webp)
+![Full-length mockup showing seven connected comic chapters from the illustrated cover to the rooftop finale](../../docs/living-comic-v2-mockup.webp)
 
-[Motion prototype source](living-comic-v2-motion.html). Open the HTML in a browser and scroll through Cover, Origin, and Flagship. Scrolling backward reverses the sequence. System reduced motion shows the static compositions.
+[Motion prototype source](../../docs/index.html). Scroll through Cover, Origin, and Flagship. Scrolling backward reverses the sequence. System reduced motion shows the static compositions.
 
 The mockup follows the blueprint's Crimson Noir palette, seven-chapter reading order, halftone portrait, full-width flagship scene, and closing skyline. The flagship's machinery represents the documented connection path from Codex through loopback MCP to Unreal Editor. The activity panel renders the repository's saved 365-day contribution snapshot through December 17, 2026.
 
