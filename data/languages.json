@@ -1,9 +1,9 @@
 {
   "bytes": {
-    "Python": 4951221,
-    "JavaScript": 2092518,
-    "CSS": 579456,
-    "HTML": 152841,
+    "Python": 8350874,
+    "JavaScript": 2441605,
+    "CSS": 728733,
+    "HTML": 156366,
     "PowerShell": 34513,
     "Shell": 130,
     "Batchfile": 103,
@@ -13,9 +13,11 @@
     "TypeScript": 294742,
     "Dart": 183474,
     "Java": 1103,
-    "C++": 31181,
-    "C#": 632,
-    "Jupyter Notebook": 12399
+    "C++": 298559,
+    "C#": 4225,
+    "Jupyter Notebook": 12399,
+    "Rust": 370131,
+    "C": 101
   },
   "scope": "Owned public repositories, excluding forks and archived projects"
 }
