@@ -142,6 +142,71 @@ const filamentLinks=document.querySelector('#filament-links');
 const filamentAnchors=[...filamentLinks.querySelectorAll('a')];
 const projectKnots=[[.40,.73],[.66,.47],[.875,.23]];
 const riftSurface=document.createElement('canvas');
+const gpuSurface=document.createElement('canvas');
+gpuSurface.width=1120;gpuSurface.height=373;
+let riftGPU;
+function loadRiftGPU(){
+  const gl=gpuSurface.getContext('webgl',{alpha:false,antialias:false,depth:false,
+    stencil:false,preserveDrawingBuffer:true,powerPreference:'low-power'});
+  if(!gl)return null;
+  const quad='attribute vec2 a;varying vec2 uv;void main(){uv=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+  const fragment=`
+    precision mediump float;
+    varying vec2 uv;
+    uniform sampler2D plate;
+    uniform float phase;
+    void main(){
+      float theta=6.2831853*(uv.x/.86-phase);
+      float displacement=-.94*(25.*sin(theta)+3.3*sin(2.*theta+.44))/373.;
+      vec2 source=vec2(uv.x,uv.y-displacement);
+      vec3 background=vec3(.01176,.01176,.02353);
+      if(source.y<0.||source.y>1.){gl_FragColor=vec4(background,1.);return;}
+      vec3 color=texture2D(plate,source).rgb;
+      float lum=max(max(color.r,color.g),color.b);
+      float sweep=.99+.12*sin(6.2831853*(uv.x*2.4-phase*2.))*smoothstep(.08,.52,lum);
+      gl_FragColor=vec4(clamp(color*sweep,0.,1.),1.);
+    }
+  `;
+  function compile(type,source){
+    const shader=gl.createShader(type);
+    gl.shaderSource(shader,source);
+    gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))return null;
+    return shader;
+  }
+  const vertex=compile(gl.VERTEX_SHADER,quad);
+  const pixel=compile(gl.FRAGMENT_SHADER,fragment);
+  if(!vertex||!pixel)return null;
+  const program=gl.createProgram();
+  gl.attachShader(program,vertex);gl.attachShader(program,pixel);gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
+  gl.useProgram(program);
+  const buffer=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const vertexPosition=gl.getAttribLocation(program,'a');
+  gl.enableVertexAttribArray(vertexPosition);
+  gl.vertexAttribPointer(vertexPosition,2,gl.FLOAT,false,0,0);
+  const texture=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,texture);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,riftPlate);}
+  catch{return null;}
+  if(gl.getError()!==gl.NO_ERROR)return null;
+  return {gl,phase:gl.getUniformLocation(program,'phase')};
+}
+function gpuRift(phase){
+  if(riftGPU===undefined)riftGPU=loadRiftGPU();
+  if(!riftGPU||riftGPU.gl.isContextLost())return false;
+  const {gl}=riftGPU;
+  gl.viewport(0,0,gpuSurface.width,gpuSurface.height);
+  gl.uniform1f(riftGPU.phase,phase);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  return true;
+}
 riftSurface.width=1120;riftSurface.height=373;
 const riftContext=riftSurface.getContext('2d');
 const riftPlate=document.createElement('canvas');
@@ -149,20 +214,18 @@ riftPlate.width=1120;riftPlate.height=373;
 const plateContext=riftPlate.getContext('2d');
 let plateReady=false;
 function riftOffset(u,phase){
-  const front=-.48+phase*1.96;
-  const delta=u-front;
-  if(Math.abs(delta)>=.35)return 0;
-  const edge=ease((.35-Math.abs(delta))/.06);
-  const crest=-49*Math.exp(-(((delta-.052)/.113)**2));
-  const trough=24*Math.exp(-(((delta+.103)/.13)**2));
-  return (crest+trough)*edge;
+  const theta=tau*(u/.86-phase);
+  return -.94*(25*Math.sin(theta)+3.3*Math.sin(2*theta+.44));
 }
-function paintRift(time,stationary){
-  riftContext.clearRect(0,0,1120,373);
+function prepareRiftPlate(){
   if(!plateReady){
     plateContext.drawImage(filamentArt,0,0,1120,373);
     plateReady=true;
   }
+}
+function paintRift(time,stationary){
+  prepareRiftPlate();
+  riftContext.clearRect(0,0,1120,373);
   riftContext.drawImage(riftPlate,0,0);
   if(stationary)return;
   const spectrum=riftContext.createLinearGradient(0,0,1120,0);
@@ -548,13 +611,18 @@ function paint(time){
   filamentLinks.hidden=!filament;
   if(filament&&filamentArt.complete&&filamentArt.naturalWidth){
     const {left,top,width,height}=filament;
-    const phase=(orbitTime/5.6)%1;
-    const offset=u=>stationary?0:riftOffset(u,phase)*height/373;
-    paintRift(orbitTime,stationary);
+    const phase=(orbitTime/6.4)%1;
+    const stillFrame=reduced.matches;
+    const offset=u=>stillFrame?0:riftOffset(u,phase)*height/373;
+    prepareRiftPlate();
+    const accelerated=!stillFrame&&gpuRift(phase);
     ctx.globalAlpha=.95;
-    if(stationary){
-      ctx.drawImage(riftSurface,left,top,width,height);
+    if(stillFrame){
+      ctx.drawImage(riftPlate,left,top,width,height);
+    }else if(accelerated){
+      ctx.drawImage(gpuSurface,left,top,width,height);
     }else{
+      paintRift(orbitTime,false);
       const divisions=w<680?50:74;
       for(let i=0;i<divisions;i++){
         const u=i/divisions,v=(i+1)/divisions;
@@ -567,6 +635,7 @@ function paint(time){
       }
     }
     ctx.globalAlpha=1;
+    document.documentElement.dataset.riftRenderer=stillFrame?'still':accelerated?'webgl':'canvas';
     projectKnots.forEach(([u,v],i)=>{
       filamentAnchors[i].style.left=(left+u*width)+'px';
       filamentAnchors[i].style.top=(top+v*height+offset(u))+'px';

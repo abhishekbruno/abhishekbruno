@@ -105,22 +105,16 @@ for i in range(195):
     strands.append((line,gradient,opacity,width))
 
 NUMBER = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)")
-WAVE_STEPS = 16
-WAVE_DURATION = 5.6
+WAVE_STEPS = 12
+WAVE_DURATION = 6.4
 WAVE_PHASES = [i/WAVE_STEPS for i in range(WAVE_STEPS)]+[0]
 
 def ripple(x,phase):
     u=x/WIDTH
-    # A single wave packet travels beyond both edges so the loop begins and ends flat.
-    front=-.48+phase*1.96
-    delta=u-front
-    if abs(delta)>=.35:
-        return 0
-    edge=max(0,min(1,(.35-abs(delta))/.06))
-    edge=edge*edge*(3-2*edge)
-    crest=-49*exp(-((delta-.052)/.113)**2)
-    trough=24*exp(-((delta+.103)/.13)**2)
-    return (crest+trough)*edge
+    # A phase advancing uniformly moves the entire wave downstream without a restart.
+    angle=2*pi*(u/.86-phase)
+    return -.94*(25*sin(angle)+3.3*sin(2*angle+.44))
+
 
 def bend_line(line,phase):
     index=0
@@ -171,13 +165,14 @@ def draw(animated):
         x=float(re.search(r'cx="([0-9.]+)"',glint)[1])
         pieces.append('<g>'+(anchored(x) if animated else '')+glint+'</g>')
     pieces.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)">')
-    for line,gradient,opacity,width in strands[:43:2]:
+    for line,gradient,opacity,width in (strands[:27:2] if animated else strands[:43:2]):
         initial,move=bend_frames(line,animated)
         pieces.append(f'<path d="{initial}" stroke="url(#{gradient})" stroke-width="{width*5.2:.2f}" opacity="{opacity*.84:.3f}">{move}</path>')
     pieces.append('</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">')
-    for line,gradient,opacity,width in strands:
+    for line,gradient,opacity,width in (strands[:38]+strands[39::2] if animated else strands):
         initial,move=bend_frames(line,animated)
-        pieces.append(f'<path d="{initial}" stroke="url(#{gradient})" stroke-width="{width:.2f}" opacity="{opacity:.3f}">{move}</path>')
+        weight=opacity*(1.14 if animated else 1)
+        pieces.append(f'<path d="{initial}" stroke="url(#{gradient})" stroke-width="{width:.2f}" opacity="{weight:.3f}">{move}</path>')
     seam=path(-.06,1.08,-.007,2.1,.017,42)
     initial,move=bend_frames(seam,animated)
     pieces.append(f'<path d="{initial}" stroke="#020205" stroke-width="5.4" opacity=".59">{move}</path>')
@@ -217,5 +212,5 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("spacetime-rift-crossing.svg",True),("spacetime-rift-still.svg",False)):
+for name,animated in (("spacetime-rift-continuous.svg",True),("spacetime-rift-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")
