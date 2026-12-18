@@ -1,0 +1,11 @@
+{
+  "name": "cosmogenesis-profile",
+  "private": true,
+  "scripts": {
+    "build:styles": "tailwindcss -i ./creative/cosmogenesis/exhibition.css -o ./docs/cosmogenesis/exhibition.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

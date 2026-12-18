@@ -25,3 +25,5 @@ The final Matter plate uses the supplied artwork as its source. Run `python crea
 The current projects scene is generated vector geometry. Its only three point sources mark Unreal Codex Bridge, TRIAD, and Portfolio from left to right. The photograph served as a composition reference. Run `python creative/cosmogenesis/render-project-filament.py` to rebuild the SVGs, then copy the still version into `docs/cosmogenesis/` for the Canvas backdrop. The site’s point targets open their respective repositories.
 
 The fixed vector filament now has a faint starfield, downstream sparks, and short flare arcs. The generator also exports the geometry used for the hosted effects in `filament-motion-tracks.json`. The three project points stay fixed.
+
+The exhibition uses a pinned local Tailwind build for the layout utilities and motion control. Run `npm ci` and `npm run build:styles` to rebuild the stylesheet checked into GitHub Pages. The native README animation uses self-contained SVG.

@@ -164,20 +164,43 @@ def moving_details():
 
 BURSTS=[(188,98,34,"#82a9ea",12.8,2.1),(559,84,40,"#d98f87",15.7,7.4),(943,286,35,"#8fbce9",17.5,11.3)]
 
+burst_rng=Random(63499)
+BURST_SHAPES=[]
+for j,(_,_,radius,*_) in enumerate(BURSTS):
+    lobes=[]
+    for fragment in range(7):
+        start=fragment*pi*2/7+burst_rng.uniform(-.16,.16)
+        span=burst_rng.uniform(.25,.80)
+        points=[]
+        for sample in range(11):
+            a=start+span*sample/10
+            shell=radius*(.84+.16*sin(a*3+j)+.09*cos(a*7+fragment)+burst_rng.uniform(-.04,.04))
+            points.append((cos(a)*shell,sin(a)*shell*(.64+j*.09)))
+        lobes.append(points)
+    knots=[]
+    for i in range(55):
+        a=burst_rng.choice((.3,2.43,4.84))+burst_rng.uniform(-.8,.85) if i%3 else burst_rng.random()*pi*2
+        spread=radius*burst_rng.uniform(.22,1.48)
+        knots.append((cos(a)*spread,sin(a)*spread*.81,burst_rng.uniform(.36,1.30)))
+    BURST_SHAPES.append((lobes,knots))
+
 def incursions(animated):
     layers=['<g aria-hidden="true">']
     for i,(x,y,r,color,duration,delay) in enumerate(BURSTS):
-        layers.append(f'<g transform="translate({x} {y})"><path d="M-36 19Q-9 14 -7 1Q-2 -13 35 -20 M-28 18Q-3 13 1 0Q6 -10 33 -18" fill="none" stroke="{color}" stroke-width=".65" opacity=".28"/><ellipse rx="{r}" ry="{r*.44:.1f}" fill="url(#cool)" opacity=".21"/>')
+        lobes,knots=BURST_SHAPES[i]
+        layers.append(f'<g transform="translate({x} {y})"><ellipse rx="{r*1.25:.1f}" ry="{r*.52:.1f}" fill="url(#cool)" opacity=".25" transform="rotate(-29)"/>'
+                      f'<path d="M-49 18C-26 19 -24 7 -10 4S2 5 12 -3S20 -19 47 -17 M-35 14C-16 15 -8 6 1 5S12 1 21 -8" fill="none" stroke="{color}" stroke-width=".64" opacity=".42"/>')
         if animated:
             timing=f'begin="-{delay}s" dur="{duration}s" repeatCount="indefinite"'
-            layers.append(f'<g opacity="0"><animate attributeName="opacity" values="0;.55;.36;0;0" keyTimes="0;.09;.22;.48;1" {timing}/><ellipse fill="none" rx="{r}" ry="{r*.61:.1f}" stroke="{color}" stroke-width=".7">')
-            layers.append(f'<animateTransform attributeName="transform" type="scale" values=".08;1.72;1.72" keyTimes="0;.48;1" {timing}/></ellipse><g>')
-            layers.append(f'<animateTransform attributeName="transform" type="scale" values=".12;1.42;1.42" keyTimes="0;.48;1" {timing}/>')
-            for j in range(19):
-                a=j*2.39996
-                radius=r*(.54+j%7*.13)
-                layers.append(f'<circle cx="{cos(a)*radius:.1f}" cy="{sin(a)*radius*.75:.1f}" r="{.50+j%4*.12:.2f}" fill="{color}"/>')
-            layers.append('</g></g>')
+            layers.append(f'<g opacity="0"><animate attributeName="opacity" values="0;.64;.39;0;0" keyTimes="0;.10;.25;.51;1" {timing}/>'
+                          f'<animateTransform attributeName="transform" type="scale" values=".11;1.58;1.58" keyTimes="0;.51;1" {timing}/>')
+            for j,points in enumerate(lobes):
+                path_data='M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b in points)
+                layers.append(f'<path d="{path_data}" fill="none" stroke="{color}" stroke-width="{1.1 if j%3 else 2.8}" opacity=".45" stroke-linecap="round"/>')
+            for j,(px,py,size) in enumerate(knots):
+                layers.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{size:.2f}" fill="{color}" opacity="{.17+j%5*.12:.2f}"/>')
+            layers.append(f'</g><ellipse rx="{r*.49:.1f}" ry="{r*.36:.1f}" fill="url(#warm)" opacity="0">'
+                          f'<animate attributeName="opacity" values="0;.62;.18;0;0" keyTimes="0;.065;.136;.23;1" {timing}/></ellipse>')
         layers.append('</g>')
     return ''.join(layers)+'</g>'
 
@@ -208,7 +231,7 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("project-filament-incursions.svg",True),("project-filament-incursions-still.svg",False)):
+for name,animated in (("project-filament-nebula.svg",True),("project-filament-nebula-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")
 
 if __name__=="__main__":
@@ -216,4 +239,5 @@ if __name__=="__main__":
             for key,geometry in (("dust",DUST),("flares",FLARES))}
     bundle["strands"]=[line for line,*_ in strands]
     bundle["bursts"]=BURSTS
+    bundle["burstShapes"]=[[[[round(x,2),round(y,2)] for x,y in lane] for lane in lobes]+[[[round(x,2),round(y,2),round(size,2)] for x,y,size in knots]] for lobes,knots in BURST_SHAPES]
     (ROOT/"filament-motion-tracks.json").write_text(json.dumps(bundle,separators=(",",":"))+"\n",encoding="utf8",newline="\n")
