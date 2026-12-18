@@ -1,5 +1,6 @@
 """Draw an original cosmic filament. The three point sources are project anchors."""
 from math import cos, exp, hypot, pi, sin
+import json
 from pathlib import Path
 from random import Random
 from xml.sax.saxutils import escape
@@ -103,11 +104,69 @@ for i in range(195):
     gradient="ion" if i%5==0 else "copper"
     strands.append((line,gradient,opacity,width))
 
+sky_rng=Random(824952)
+sky=[]
+for i in range(104):
+    x=sky_rng.uniform(9,WIDTH-9)
+    y=sky_rng.uniform(9,HEIGHT-9)
+    if any(hypot(x-project[0]*WIDTH,y-project[1]*HEIGHT)<23 for project in PROJECTS):
+        continue
+    tone=("#a7c8ea","#c8c3d0","#e2ba9c")[i%3]
+    radius=sky_rng.uniform(.30,.74) if i%11 else sky_rng.uniform(.77,1.03)
+    sky.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.2f}" fill="{tone}" opacity="{sky_rng.uniform(.13,.52):.2f}"/>')
+haze=''.join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="url(#{tone})" opacity="{opacity}"/>'
+             for x,y,rx,ry,tone,opacity in [(195,141,260,114,"cool",.20),(512,147,301,111,"warm",.10),
+                                            (827,230,232,129,"cool",.14),(1041,99,189,114,"cool",.19)])
+DUST=[]
+for i in range(8):
+    cross=(i-3.5)*.012
+    phase=i*.73
+    fray=.024+i%3*.005
+    DUST.append((path(-.03,1.03,cross,phase,fray,46),
+                 [wind(-.03+1.06*j/65,cross,phase,fray) for j in range(66)]))
+FLARES=[]
+for index,(u,span,rise) in enumerate(((.31,.205,48),(.54,.181,60),(.748,.18,43))):
+    xa,ya=wind(u,0,index*.54,.023)
+    xb,yb=wind(u+span,.011,index*.54,.023)
+    p0=(xa,ya)
+    p1=(xa+(xb-xa)*.22,min(ya,yb)-rise)
+    p2=(xa+(xb-xa)*.66,min(ya,yb)-rise*.75)
+    p3=(xb,yb)
+    line=f'M{xa:.1f} {ya:.1f}C{p1[0]:.1f} {p1[1]:.1f} {p2[0]:.1f} {p2[1]:.1f} {xb:.1f} {yb:.1f}'
+    points=[]
+    for j in range(34):
+        t=j/33
+        z=1-t
+        points.append(tuple(z**3*p0[k]+3*z*z*t*p1[k]+3*z*t*t*p2[k]+t**3*p3[k] for k in (0,1)))
+    FLARES.append((line,points))
+
+def moving_details():
+    elements=['<g aria-hidden="true">']
+    for i in range(23):
+        track,_=DUST[i%len(DUST)]
+        duration=6.6+i%7*.6
+        begin=-(i*.59+.3)
+        tone=("#ffc694","#fce1bd","#bcdefa")[i%3]
+        elements.append(f'<circle r="{.48+i%5*.14:.2f}" fill="{tone}" opacity="0">'
+                        f'<animateMotion path="{track}" begin="{begin:.2f}s" dur="{duration:.2f}s" repeatCount="indefinite" calcMode="linear"/>'
+                        f'<animate attributeName="opacity" values="0;.67;.52;0" keyTimes="0;.12;.77;1" '
+                        f'begin="{begin:.2f}s" dur="{duration:.2f}s" repeatCount="indefinite"/></circle>')
+    for i,(line,_) in enumerate(FLARES):
+        duration=6.8+i*.77
+        for width,opacity in ((3.3,.17),(1.15,.76)):
+            elements.append(f'<path d="{line}" pathLength="1" fill="none" stroke="#ffbd82" stroke-width="{width}" '
+                            f'stroke-linecap="round" opacity="0" stroke-dasharray=".32 1">'
+                            f'<animate attributeName="stroke-dashoffset" values=".34;-.82;-.82" keyTimes="0;.49;1" '
+                            f'begin="-{i*1.87:.2f}s" dur="{duration:.2f}s" repeatCount="indefinite"/>'
+                            f'<animate attributeName="opacity" values="0;{opacity};0;0" keyTimes="0;.18;.49;1" '
+                            f'begin="-{i*1.87:.2f}s" dur="{duration:.2f}s" repeatCount="indefinite"/></path>')
+    return ''.join(elements)+'</g>'
+
 def draw(animated):
     pieces=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">',
         '<title id="title">Projects in the stellar filament</title>',
         '<desc id="desc">Connected copper and blue filaments lead through three points, from left to right: Unreal Codex Bridge, TRIAD, Portfolio.</desc>',
-        defs,f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#030306"/>',*background,
+        defs,f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#030306"/>',haze,*sky,*background,
         '<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)">']
     for line,gradient,opacity,width in strands[:43:2]:
         pieces.append(f'<path d="{line}" stroke="url(#{gradient})" stroke-width="{width*5.2:.2f}" opacity="{opacity*.84:.3f}"/>')
@@ -118,6 +177,7 @@ def draw(animated):
         for i,(line,gradient,_,_) in enumerate(strands[:14]):
             pieces.append(f'<path d="{line}" pathLength="1" stroke="url(#{gradient})" stroke-width="{.66+i%3*.36:.2f}" opacity="{.33+i%4*.10:.2f}" stroke-dasharray=".031 .969"><animate attributeName="stroke-dashoffset" from="0" to="-1" begin="-{i*.57:.2f}s" dur="{7.0+i%5*1.15:.2f}s" repeatCount="indefinite"/></path>')
     pieces.append('</g>')
+    if animated:pieces.append(moving_details())
     for i,(x,y,label,role,color) in enumerate(PROJECTS):
         cx=x*WIDTH
         cy=y*HEIGHT
@@ -129,5 +189,10 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("project-filament.svg",True),("project-filament-still.svg",False)):
+for name,animated in (("project-filament-deep-space.svg",True),("project-filament-deep-space-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")
+
+if __name__=="__main__":
+    bundle={key:[[[round(x,2),round(y,2)] for x,y in points] for _,points in geometry]
+            for key,geometry in (("dust",DUST),("flares",FLARES))}
+    (ROOT/"filament-motion-tracks.json").write_text(json.dumps(bundle,separators=(",",":"))+"\n",encoding="utf8",newline="\n")

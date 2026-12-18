@@ -23,3 +23,5 @@ The Matter transition uses one original cinematic stellar filament, with restrai
 The final Matter plate uses the supplied artwork as its source. Run `python creative/cosmogenesis/render-filament-motion.py` with Pillow and NumPy to reproduce the looping WebP. The image pixels are displaced around the filament while particles are advected along its curve. The hosted version uses strip deformation and separately drawn particle trails.
 
 The current projects scene is generated vector geometry. Its only three point sources mark Unreal Codex Bridge, TRIAD, and Portfolio from left to right. The photograph served as a composition reference. Run `python creative/cosmogenesis/render-project-filament.py` to rebuild the SVGs, then copy the still version into `docs/cosmogenesis/` for the Canvas backdrop. The site’s point targets open their respective repositories.
+
+The fixed vector filament now has a faint starfield, downstream sparks, and short flare arcs. The generator also exports the geometry used for the hosted effects in `filament-motion-tracks.json`. The three project points stay fixed.
