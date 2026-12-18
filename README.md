@@ -4,6 +4,8 @@
 
 I build developer tools for Unreal Editor workflows, Python automation, and interactive applications.
 
+**[Open the live V2 comic preview ↗](https://abhishekbruno.github.io/abhishekbruno/)**
+
 [Flagship](#02--unreal-codex-bridge) · [Toolbox](#03--the-developer-arsenal) · [GitHub activity](#04--the-evidence) · [Projects](#05--the-project-collection) · [Contact](#06--to-be-continued)
 
 ## 01 / The origin story
@@ -54,6 +56,6 @@ Language distribution covers owned public repositories, excluding forks and arch
 
 ![Comic concept artwork of a character overlooking a city skyline](assets/living-comic/finale.webp)
 
-[Get in touch through my portfolio](https://abhishekbruno.github.io/portfolio/) · [Download the interactive comic and open it in a browser](https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/storyboard/index.html)
+[Get in touch through my portfolio](https://abhishekbruno.github.io/portfolio/) · [Read the live V2 comic preview](https://abhishekbruno.github.io/abhishekbruno/)
 
 <sub>Artwork from The Living Comic storyboard concept.</sub>
