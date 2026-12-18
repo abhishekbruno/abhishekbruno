@@ -50,7 +50,8 @@ chart+=text(52,316,'Contributions per day: 0 · 1–2 · 3–5 · 6–9 · 10+',
 scene('contribution-universe','The Contribution Universe',data.total+' contributions over 365 days, '+range,391,chart);
 if(process.argv.includes('--data-only'))process.exit(0);
 
-let seed=302019;
+// Fixed seed keeps the existing Gravity and Event Horizon plates reproducible.
+let seed=318648684;
 const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
 function cloud(cx,cy,radius,spread,amount){
   let svg='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+radius*.92+'" ry="'+radius*.43+'" fill="url(#dust)"/>';
@@ -61,11 +62,31 @@ function cloud(cx,cy,radius,spread,amount){
   }
   return svg;
 }
-const nodes=[[676,111],[766,68],[844,123],[952,92],[1019,167],[851,195],[730,190]];
-const constellation=nodes.reduce((out,[x,y],i)=>out+star(x,y,13,'url(#ion)')+star(x,y,i%2?3.2:2.7,'#85dcff'),'<path d="M676 111L766 68L844 123L952 92L1019 167L851 195L730 190Z M766 68L851 195L844 123L730 190" fill="none" stroke="#64a1bd" stroke-opacity=".57"/>');
-scene('matter','Matter and Constellation','Three project clusters and a constellation representing the verified tool stack.',244,
-  heading('ENGINEERING SYSTEMS','Python · MCP · Unreal Engine · SQLite · React · Three.js')+
-  cloud(740,144,144,.56,135)+cloud(877,99,133,.52,123)+cloud(997,161,124,.55,105)+constellation);
+function workTrack(x,name,detail,project,icon,tone){
+  return '<g transform="translate('+x+' 28)" color="'+tone+'">' +
+    '<ellipse cx="0" cy="91" rx="122" ry="83" fill="url(#ion)" opacity=".24"/>'+
+    '<path d="M-117 104Q0 55 117 104 M-115 113Q0 64 115 113" fill="none" stroke="currentColor" stroke-opacity=".23"/>'+
+    '<g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">'+icon+'</g>'+
+    '<path d="M0 166V206" stroke="currentColor" stroke-opacity=".47"/><circle cy="207" r="4" fill="currentColor"/>'+
+    '<text y="253" text-anchor="middle" fill="#f1f3ff" font-family="system-ui,sans-serif" font-size="31" font-weight="600">'+escape(name)+'</text>'+
+    '<text y="288" text-anchor="middle" fill="#b8bacd" font-family="system-ui,sans-serif" font-size="21">'+escape(detail)+'</text>'+
+    '<text y="327" text-anchor="middle" fill="currentColor" font-family="system-ui,sans-serif" font-size="23">'+escape(project)+'</text>'+
+    '</g>';
+}
+const editor='<path d="M0 27L67 63V132L0 165L-67 132V63Z M0 27V94 M-67 63L0 94L67 63 M0 94V165"/>'+
+  '<path d="M0 44L47 70V119L0 143L-47 119V70Z M-47 70L0 95L47 70 M0 95V143" stroke-opacity=".42"/>'+
+  '<path d="M-100 101H-67 M67 101H100 M0 15V27" stroke-opacity=".54"/>';
+const desktop='<path d="M-71 48H42V117H-71Z M-57 34H57V101 M-43 21H70V87 M-71 66H42"/>'+
+  '<path d="M-56 56h6m7 0h6m7 0h6 M-55 79H26 M-55 91H11 M-55 103H23" stroke-opacity=".58"/>'+
+  '<path d="M-27 117V143H6 M-47 143H24" stroke-opacity=".68"/>';
+const web='<path d="M1 23L74 77L52 144H-53L-75 77Z M1 23V94 M-75 77L1 94L74 77 M-53 144L1 94L52 144 M1 23L-53 144L74 77 M-75 77L52 144" />'+
+  '<circle cx="1" cy="94" r="6" fill="currentColor"/>';
+scene('what-i-build','What I build',
+  'Unreal Editor tools use Python and MCP in Unreal Codex Bridge. Desktop apps use PySide6 and SQLite in TRIAD. Interactive web uses React and Three.js in the portfolio.',
+  380,'<path d="M177 235H943" fill="none" stroke="#68738b" stroke-opacity=".35"/>'+
+    workTrack(178,'Unreal Editor tools','Python · MCP','Unreal Codex Bridge',editor,'#82d9ef')+
+    workTrack(560,'Desktop apps','PySide6 · SQLite','TRIAD',desktop,'#a6a8ec')+
+    workTrack(942,'Interactive web','React · Three.js','Portfolio',web,'#e7b88f'));
 const names=['CODEX CLIENT','LOOPBACK HTTP / SSE','NATIVE MCP ROUTER','EDITOR TOOLSETS'];
 let diagram=heading('UNREAL CODEX BRIDGE','Experimental · Windows verification documented on Unreal Engine 5.8.4');
 diagram+='<path d="M134 233H1000" stroke="#6595ae" stroke-opacity=".64"/>';

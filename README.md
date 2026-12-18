@@ -11,9 +11,9 @@
 
 > I build developer tools, automate Unreal Editor workflows, and create real-time 3D experiences.
 
-<img width="100%" src="assets/generated/cosmogenesis/matter.svg" alt="Three clusters connect into a technical constellation representing Python, MCP, Unreal Engine, SQLite, React, and Three.js.">
+<img width="100%" src="assets/generated/cosmogenesis/what-i-build.svg" alt="What I build: Unreal Editor tools with Python and MCP, desktop apps with PySide6 and SQLite, and interactive web applications with React and Three.js.">
 
-> **Constellation.** Three engineering tracks converge: [Unreal Editor integration](https://github.com/abhishekbruno/unreal-codex-bridge), [local desktop tooling](https://github.com/abhishekbruno/triad-desktop), and [interactive web](https://github.com/abhishekbruno/portfolio).
+> **What I build.** [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) connects Codex to Unreal Editor. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local desktop sessions. [Portfolio](https://github.com/abhishekbruno/portfolio) demonstrates my interactive web work.
 
 <a href="https://github.com/abhishekbruno/unreal-codex-bridge/blob/main/docs/architecture.md">
   <img width="100%" src="assets/generated/cosmogenesis/gravity.svg" alt="Unreal Codex Bridge architecture: Codex client, loopback HTTP and SSE transport, Unreal's native MCP router, and editor toolsets.">
