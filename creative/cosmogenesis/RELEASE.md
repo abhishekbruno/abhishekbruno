@@ -13,3 +13,5 @@ The [creative review](REVIEW.md) documents the original artwork, material intent
 ## Black hole motion
 
 The new native cover combines original generated key art with independently moving plasma highlights and fine particle trails. Run `python creative/cosmogenesis/render-black-hole.py` with Pillow, NumPy, and Windows system fonts to recreate the still and loop. The website draws a separate layered evening-sky illustration at runtime. It uses a tilted orbit, a dark shadow occluder, and differential angular speeds. These are artistic effects. Unreal was available locally; this release uses generated key art and a procedural browser renderer.
+
+The native cover samples the actual title glyph mask to direct falling particles into the name. The companion site shares a parallax field between chapters, eases particle positions on chapter changes, and renders a slow rotating horizon on a tilted plane. The pause control and reduced-motion setting stop ongoing orbit animations.

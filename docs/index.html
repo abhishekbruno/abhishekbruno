@@ -19,7 +19,7 @@ main,footer{position:relative;z-index:1}
 .genesis p{margin-inline:auto}
 .hero-copy,.matter-copy{max-width:620px}
 .matter-copy{margin-left:auto}
-.motion-control{font:inherit;color:var(--cyan);background:transparent;border:1px solid #46475f;padding:4px 7px;cursor:pointer}.motion-control:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.motion-control{position:fixed;right:14px;bottom:14px;z-index:3;font: .77rem/1.3 system-ui,sans-serif;color:var(--white);background:#0b0b15;border:1px solid #37384a;padding:8px 10px;cursor:pointer;border-radius:4px}.motion-control[hidden]{display:none}.motion-control:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .rail{font:700 .73rem/1.5 Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
 
 h1,h2,p{margin:0}
@@ -56,13 +56,14 @@ footer p+p{margin-top:6px}
 <body>
 <a class="skip" href="#genesis">Skip the introduction</a>
 <canvas id="field" aria-hidden="true"></canvas>
+<button class="motion-control" id="motion-control" type="button" aria-pressed="false">Pause motion</button>
 <main>
 <section class="chapter shell" id="singularity" aria-labelledby="singularity-title">
 <div class="hero-copy">
 
 <h1 id="singularity-title">The singularity</h1>
 <p>Abhishek Bruno builds developer tools for Unreal Editor, MCP workflows, and interactive applications.</p>
-<nav class="rail" aria-label="Chapters"><a href="#genesis">Enter Genesis ↓</a><a href="#matter">Project evidence</a><button class="motion-control" id="motion-control" type="button" aria-pressed="false">Pause motion</button></nav>
+<nav class="rail" aria-label="Chapters"><a href="#genesis">Enter Genesis ↓</a><a href="#matter">Project evidence</a></nav>
 </div>
 </section>
 <section class="chapter shell genesis" id="genesis" aria-labelledby="genesis-title">
@@ -88,7 +89,7 @@ footer p+p{margin-top:6px}
 <section class="chapter shell further multiverse" id="multiverse" aria-labelledby="multiverse-title"><div class="exhibit"><h2 id="multiverse-title">Multiverse</h2><p>Three project worlds with different engineering problems.</p><ul class="evidence worlds"><li><a href="https://github.com/abhishekbruno/unreal-game-dev-sdk">Unreal Game Development SDK</a><span>Rust tooling, capability tracking, and guarded editor workflows.</span></li><li><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Experimental Windows workspace for local desktop sessions.</span></li><li><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive React and Three.js presentation.</span></li></ul></div></section>
 <section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title"><div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Get in touch through the portfolio ↗</a></div></section>
 </main>
-<footer><div class="shell"><p>Cosmogenesis — Ex Nihilo · Abhishek Bruno</p><p>The field scrubs in both directions. Repository links stay available throughout.</p></div></footer>
+<footer><div class="shell"><p>Cosmogenesis — Ex Nihilo · Abhishek Bruno</p><p>A shared starfield spans the exhibition. The final horizon continues to orbit.</p></div></footer>
 <script>
 'use strict';
 const canvas=document.querySelector('#field');
@@ -107,8 +108,10 @@ addEventListener('pointermove',event=>{
   if(event.pointerType==='touch')return;
   pointerX=(event.clientX/innerWidth-.5)*2;
   pointerY=(event.clientY/innerHeight-.5)*2;
+  lastInput=performance.now();
+  request();
 },{passive:true});
-document.documentElement.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
+document.documentElement.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;request();});
 const horizonArt=new Image();
 horizonArt.src='cosmogenesis/black-hole-key-art.webp';
 horizonArt.addEventListener('load',()=>request());
@@ -239,6 +242,11 @@ let origin=performance.now(), lastInput=origin, fastUntil=0;
 let state={chapter:0,progress:0};
 const points=new Float32Array(budget*7);
 const screen=new Float32Array(budget*3);
+const positions=new Float32Array(budget*2);
+let positionsReady=false;
+const deepField=Array.from({length:186},(_,i)=>[
+  Math.sin(i*85.27)*.5+.5,Math.cos(i*43.16)*.5+.5,(i%13+1)/14,(i%17)/17
+]);
 const chains=new Int32Array(budget);
 const buckets=new Int32Array(palette.length*5);
 let seed=862721;
@@ -299,6 +307,7 @@ function resize(){
   canvas.width=Math.round(w*dpr);
   canvas.height=Math.round(h*dpr);
   sampleGlyphs();
+  positionsReady=false;
   request();
 }
 function light(x,y,r,center,edge){
@@ -319,6 +328,59 @@ function scene(){
   return {chapter:index,progress:clip((scroll-start)/Math.max(1,next-start))};
 }
 const clusterCenters=[[.24,.29],[.51,.40],[.75,.27]];
+function drawDepthField(travel,angleX,angleY){
+  for(let group=0;group<3;group++){
+    ctx.beginPath();
+    for(let i=group;i<deepField.length;i+=3){
+      const [x,y,z,variation]=deepField[i];
+      const distance=.53+z*.47;
+      const px=(x*w+travel*(12+z*36)+angleX*(4+z*19)+w)%w;
+      const py=(y*h-travel*(13+z*34)+angleY*(4+z*17)+h)%h;
+      const dot=(.4+variation*.91)*distance;
+      ctx.rect(px,py,dot,dot);
+    }
+    ctx.fillStyle=['#8585ad','#a5b7d3','#a2d8eb'][group];
+    ctx.globalAlpha=[.18,.26,.37][group];
+    ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+function drawHorizon(cx,cy,size,t,intensity){
+  ctx.save();
+  ctx.translate(cx,cy);
+  const axis=-.17+Math.sin(t*.14)*.09;
+  ctx.rotate(axis);
+  light(0,0,size*.48,'rgba(111,102,209,.27)','rgba(12,6,33,0)');
+  const long=size*.49, short=size*.077;
+  for(let ring=0;ring<3;ring++){
+    const swell=1+ring*.11;
+    ctx.beginPath();
+    for(let k=0;k<=94;k++){
+      const a=k/94*tau;
+      const rotation=a+t*(.34-ring*.051);
+      const ridges=.98+.028*Math.sin(rotation*3+ring);
+      const depth=Math.sin(a);
+      const projection=1/(1-depth*.11);
+      const x=Math.cos(a)*long*swell*ridges*projection;
+      const y=depth*short*swell*projection+Math.sin(rotation*2)*short*.12;
+      if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=['#9dc9ff','#695faa','#748cbd'][ring];
+    ctx.globalAlpha=intensity*[.46,.25,.16][ring];ctx.lineWidth=ring===0?1.28:.65;ctx.stroke();
+  }
+  ctx.beginPath();
+  for(let i=0;i<87;i++){
+    const a=i*.693+t*(.34+(i%7)*.019);
+    const offset=.74+(i%11)*.041;
+    const z=Math.sin(a), perspective=1/(1-z*.14);
+    const x=Math.cos(a)*long*offset*perspective;
+    const y=z*short*offset*perspective;
+    ctx.moveTo(x,y);ctx.lineTo(x-Math.sin(a)*(2+z),y+Math.cos(a)*1.1);
+  }
+  ctx.globalAlpha=intensity*.64;ctx.strokeStyle='#d4dcfa';ctx.lineWidth=.75;ctx.stroke();
+  ctx.restore();
+}
+
 function paint(time){
   frame=0;
   if(document.hidden)return;
@@ -339,13 +401,17 @@ function paint(time){
   const gather=stationary?1:ease(progress*1.03);
   const p=stationary?1:progress;
   const size=Math.min(w,h);
+  const travel=scrollY/Math.max(1,h);
+  const connection=stationary||time<fastUntil||!positionsReady?1:1-Math.exp(-delta/91);
+  let residual=0;
   const coreX=w*(chapter===0&&w>660?.65:.52)+(chapter===0?cameraX*size*.014:0),coreY=h*.42+(chapter===0?cameraY*size*.012:0);
   const bounds=chapter===1?title.getBoundingClientRect():null;
   const cx=chapter===1?w*.5:coreX;
   const cy=chapter===2?h*.32:coreY;
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#030306';ctx.fillRect(0,0,w,h);
-  const luminosity=chapter===0?.25+expansion*.65:chapter===1?.42:.34;
+  drawDepthField(travel,cameraX,cameraY);
+  const luminosity=.38+.16*Math.cos(travel*.66);
   light(cx,cy,size*.68,'rgba(44,27,91,'+luminosity*.31+')','rgba(4,4,13,0)');
   light(cx-size*.22,cy+size*.02,size*.5,'rgba(9,78,119,'+luminosity*.18+')','rgba(2,5,9,0)');
   if(chapter===0){
@@ -382,9 +448,7 @@ function paint(time){
     }
   }
   if(chapter===7){
-    light(w*.52,h*.34,size*.57,'rgba(105,103,210,.24)','rgba(12,6,33,0)');
-    ctx.beginPath();ctx.ellipse(w*.52,h*.37,size*.49,size*.075,-.09,Math.PI,2*Math.PI);
-    ctx.strokeStyle='rgba(167,196,255,.52)';ctx.lineWidth=.8;ctx.stroke();
+    drawHorizon(w*.52+cameraX*size*.012,h*.355+cameraY*size*.009,size,stationary?1:orbitTime,.72+.28*ease(p));
   }
   const letterProgress=stationary||time<fastUntil?1:smoother((chapter===1?nameFlow:p)+.07);
   const letterValue=letterProgress.toFixed(3);
@@ -418,9 +482,16 @@ function paint(time){
       const [gx,gy,letter]=typography[Math.floor(strand*typography.length)];
       const f=stationary?1:smoother((nameFlow+.14-letter*.0108)/.38);
       const targetX=bounds.left+gx,targetY=bounds.top+gy;
-      const bend=Math.sin(f*Math.PI)*size*.083*(interval-.48);
-      x=mix(x,targetX,f)+bend;
-      y=mix(y,targetY,f)-bend*.4;
+      const bend=Math.sin(f*Math.PI)*size*.077*(interval-.48);
+      const startX=targetX+(interval-.50)*size*.28;
+      const startY=Math.max(-90,bounds.top-size*(.34+z*.46));
+      const driftWeight=smoother((nameFlow+.17)/.23);
+      x=mix(mix(x,startX,driftWeight),targetX,f)+bend;
+      y=mix(mix(y,startY,driftWeight),targetY,f*f);
+      if(f>.08&&f<.98&&!stationary&&time>=fastUntil){
+        ctx.moveTo(x,y-(4+12*z)*Math.sin(Math.PI*f));
+        ctx.lineTo(x,y);
+      }
       const dissolve=stationary||time<fastUntil?0:smoother((nameFlow-.66)/.34);
       const [endX,endY]=clusterCenters[i%3];
       x=mix(x,endX*w+orbitX*.13,dissolve);
@@ -463,14 +534,21 @@ function paint(time){
     if(chapter===5&&i%4!==0)continue;
     if(chapter===5)alpha*=.19;
     const key=color*5+Math.min(4,Math.floor(alpha*7));
-    screen[i*3]=x;
-    screen[i*3+1]=y;
+    const j=i*2;
+    const parallax=(z-.44)*size*.048;
+    const targetX=x+cameraX*parallax+Math.sin(travel*.41+z)*parallax*.36;
+    const targetY=y+cameraY*parallax-Math.sin(travel*.36+z)*parallax*.29;
+    if(positionsReady)residual=Math.max(residual,Math.abs(targetX-positions[j]),Math.abs(targetY-positions[j+1]));
+    positions[j]=mix(positions[j],targetX,connection);
+    positions[j+1]=mix(positions[j+1],targetY,connection);
+    screen[i*3]=positions[j];
+    screen[i*3+1]=positions[j+1];
     screen[i*3+2]=.56+z*1.06+(tint>.94?1.05:0);
     chains[i]=buckets[key];
     buckets[key]=i;
   }
-  if(chapter===0){
-    ctx.globalAlpha=.20;ctx.strokeStyle=palette[3];ctx.lineWidth=.55;ctx.stroke();
+  if(chapter===0||chapter===1){
+    ctx.globalAlpha=chapter===0?.20:.25;ctx.strokeStyle=chapter===0?palette[3]:'#91c5f3';ctx.lineWidth=.55;ctx.stroke();
   }
   for(let k=0;k<buckets.length;k++){
     if(buckets[k]<0)continue;
@@ -496,6 +574,8 @@ function paint(time){
     });
     ctx.globalAlpha=1;
   }
+  positionsReady=true;
+  document.documentElement.dataset.horizon=chapter===7?'orbit':'';
   document.documentElement.dataset.scene=String(chapter);
   document.documentElement.dataset.progress=progress.toFixed(3);
   const elapsed=performance.now()-began;
@@ -507,7 +587,8 @@ function paint(time){
       sample=0;cost=0;
     }
   }
-  if(!stationary&&(chapter===0||(chapter===1&&Math.abs(nameFlow-progress)>.001)))request();
+  if(!stationary&&(chapter===0||chapter===7||(!fastUntil||time>=fastUntil)&&residual>.18||
+      (chapter===1&&Math.abs(nameFlow-progress)>.001)))request();
 }
 function request(){
   if(!frame&&!document.hidden)frame=requestAnimationFrame(paint);
@@ -519,7 +600,9 @@ addEventListener('scroll',()=>{
 },{passive:true});
 addEventListener('resize',resize);
 document.addEventListener('visibilitychange',request);
-reduced.addEventListener('change',request);
+function motionPreference(){motionButton.hidden=reduced.matches;request();}
+reduced.addEventListener('change',motionPreference);
+motionPreference();
 if(ctx){document.body.classList.add('motion-ready');resize();}
 
 </script>

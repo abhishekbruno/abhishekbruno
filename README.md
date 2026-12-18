@@ -27,7 +27,10 @@
 
 > **The Cosmic Web.** Each point represents a day in the verified public contribution snapshot. Brighter points mark higher activity. [Read the GitHub calendar ↗](https://github.com/abhishekbruno?tab=overview#js-contribution-activity)
 
-<img width="100%" src="assets/generated/cosmogenesis/horizon.svg" alt="Separate stellar clusters recede toward a quiet cosmic horizon.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/horizon.svg">
+  <img width="100%" src="creative/cosmogenesis/horizon-motion.webp" alt="Still Creating. Dust slowly orbits the tilted cosmic horizon.">
+</picture>
 
 > **Event Horizon.** [Unreal Game Development SDK](https://github.com/abhishekbruno/unreal-game-dev-sdk) develops Rust tools and guarded Unreal workflows. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local sessions. [Portfolio](https://abhishekbruno.github.io/portfolio/) is an interactive React and Three.js exhibition. [Get in touch ↗](https://abhishekbruno.github.io/portfolio/)
 
