@@ -25,3 +25,5 @@ The final Matter plate uses the supplied artwork as its source. Run `python crea
 The current projects scene is generated vector geometry. Its only three point sources mark Unreal Codex Bridge, TRIAD, and Portfolio from left to right. The photograph served as a composition reference. Run `python creative/cosmogenesis/render-project-filament.py` to rebuild the SVGs, then copy the still version into `docs/cosmogenesis/` for the Canvas backdrop. The site’s point targets open their respective repositories.
 
 The river effect sends overlapping light bands downstream through fixed SVG streamlines. The hosted Canvas uses the same paths. Both retain the three mapped project points in fixed positions.
+
+The spacetime rift moves the entire vector field, including the three project sources, with a traveling deformation. The embedded still is also vector. The slit and luminous edges travel together, and the website’s project hotspots follow the same displacement.

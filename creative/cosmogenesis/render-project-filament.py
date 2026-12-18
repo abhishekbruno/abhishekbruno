@@ -2,6 +2,7 @@
 from math import cos, exp, hypot, pi, sin
 from pathlib import Path
 from random import Random
+import re
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent
@@ -103,17 +104,65 @@ for i in range(195):
     gradient="ion" if i%5==0 else "copper"
     strands.append((line,gradient,opacity,width))
 
+NUMBER = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)")
+WAVE_PHASES = [0,pi/2,pi,pi*1.5,0]
+
+def ripple(x,phase):
+    u=x/WIDTH
+    envelope=.71+.29*sin(pi*max(0,min(1,u)))
+    return envelope*(21*sin(u*12.7-phase)+4.6*sin(u*24.9-phase*2+.8))
+
+def bend_line(line,phase):
+    index=0
+    last_x=0
+    def shift(match):
+        nonlocal index,last_x
+        index+=1
+        if index%2==1:
+            last_x=float(match[0])
+            return match[0]
+        return f"{float(match[0])+ripple(last_x,phase):.1f}"
+    return NUMBER.sub(shift,line)
+
+def bend_frames(line,animated):
+    if not animated:
+        return line,''
+    frames=[bend_line(line,p) for p in WAVE_PHASES]
+    return frames[0],(
+        f'<animate attributeName="d" values="{";".join(frames)}" dur="5.8s" '
+        'keyTimes="0;.25;.5;.75;1" calcMode="spline" '
+        'keySplines=".39 .13 .61 .87;.39 .13 .61 .87;.39 .13 .61 .87;.39 .13 .61 .87" repeatCount="indefinite"/>'
+    )
+
+def anchored(x):
+    offsets=";".join(f"0 {ripple(x,p):.1f}" for p in WAVE_PHASES)
+    return (f'<animateTransform attributeName="transform" type="translate" values="{offsets}" '
+            'dur="5.8s" keyTimes="0;.25;.5;.75;1" calcMode="spline" '
+            'keySplines=".39 .13 .61 .87;.39 .13 .61 .87;.39 .13 .61 .87;.39 .13 .61 .87" repeatCount="indefinite"/>')
+
 def draw(animated):
     pieces=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">',
         '<title id="title">Projects in the stellar filament</title>',
         '<desc id="desc">Connected copper and blue filaments lead through three points, from left to right: Unreal Codex Bridge, TRIAD, Portfolio.</desc>',
-        defs,f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#030306"/>',*background,
-        '<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)">']
+        defs,f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#030306"/>']
+    for glint in background:
+        x=float(re.search(r'cx="([0-9.]+)"',glint)[1])
+        pieces.append('<g>'+(anchored(x) if animated else '')+glint+'</g>')
+    pieces.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)">')
     for line,gradient,opacity,width in strands[:43:2]:
-        pieces.append(f'<path d="{line}" stroke="url(#{gradient})" stroke-width="{width*5.2:.2f}" opacity="{opacity*.84:.3f}"/>')
+        initial,move=bend_frames(line,animated)
+        pieces.append(f'<path d="{initial}" stroke="url(#{gradient})" stroke-width="{width*5.2:.2f}" opacity="{opacity*.84:.3f}">{move}</path>')
     pieces.append('</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">')
     for line,gradient,opacity,width in strands:
-        pieces.append(f'<path d="{line}" stroke="url(#{gradient})" stroke-width="{width:.2f}" opacity="{opacity:.3f}"/>')
+        initial,move=bend_frames(line,animated)
+        pieces.append(f'<path d="{initial}" stroke="url(#{gradient})" stroke-width="{width:.2f}" opacity="{opacity:.3f}">{move}</path>')
+    seam=path(-.06,1.08,-.007,2.1,.017,42)
+    initial,move=bend_frames(seam,animated)
+    pieces.append(f'<path d="{initial}" stroke="#020205" stroke-width="5.4" opacity=".59">{move}</path>')
+    for offset in (-.020,.013):
+        lip=path(-.06,1.08,offset,2.1,.017,42)
+        initial,move=bend_frames(lip,animated)
+        pieces.append(f'<path d="{initial}" stroke="url(#ion)" stroke-width="1.1" opacity=".63">{move}</path>')
     if animated:
         for i,(offset,phase) in enumerate(((-.055,.63),(-.034,2.84),(-.018,4.14),
                                            (.006,1.45),(.025,3.42),(.046,5.51),(.069,.26))):
@@ -122,31 +171,23 @@ def draw(animated):
             gradient="ion" if i in (1,4,6) else "copper"
             cycle=6.7+i*.70
             start=-(i*1.07+.8)
-            amplitude=1.24+i%3*.37
-            period=2.7+i*.16
-            pieces.append(
-                '<g><animateTransform attributeName="transform" type="translate" '
-                f'values="0 0;.32 {amplitude:.2f};0 0;-.32 {-amplitude:.2f};0 0" '
-                'keyTimes="0;.25;.5;.75;1" calcMode="spline" '
-                'keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" '
-                f'begin="-{i*.34:.2f}s" dur="{period:.2f}s" repeatCount="indefinite"/>'
-            )
+            initial,move=bend_frames(line,animated)
             for step,(length,thickness,opacity) in enumerate((
                 (.840,.87,.13),(.29,2.8,.16),(.115,1.22,.57),(.045,.64,.76),
             )):
                 role=' class="river-current"' if step==2 else ''
                 shift=start-step*.12
-                pieces.append(f'<path{role} d="{line}" pathLength="1" stroke="url(#{gradient})" '
+                pieces.append(f'<path{role} d="{initial}" pathLength="1" stroke="url(#{gradient})" '
                     f'stroke-width="{thickness}" opacity="{opacity}" '
-                    f'stroke-dasharray="{length:.3f} {1-length:.3f}">'
+                    f'stroke-dasharray="{length:.3f} {1-length:.3f}">{move}'
                     f'<animate attributeName="stroke-dashoffset" from="0" to="-1" '
                     f'begin="{shift:.2f}s" dur="{cycle:.2f}s" repeatCount="indefinite"/></path>')
-            pieces.append('</g>')
     pieces.append('</g>')
     for i,(x,y,label,role,color) in enumerate(PROJECTS):
         cx=x*WIDTH
         cy=y*HEIGHT
         pieces.append(f'<g id="project-{i+1}"><title>{escape(label+" — "+role)}</title>'
+                      +(anchored(cx) if animated else '')+
                       f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="16" fill="url(#{"cool" if i==2 else "warm"})"/>'
                       f'<path d="M{cx-12:.1f} {cy:.1f}h24 M{cx:.1f} {cy-7:.1f}v14" stroke="{color}" stroke-width=".46" opacity=".55"/>'
                       f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5.7" fill="{color}" opacity=".28"/>'
@@ -154,5 +195,5 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("project-filament-ripple.svg",True),("project-filament-still.svg",False)):
+for name,animated in (("spacetime-rift.svg",True),("spacetime-rift-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")
