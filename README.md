@@ -46,8 +46,8 @@
 </a>
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/cosmogenesis/pinned-constellation-still.svg">
-  <img width="100%" src="docs/cosmogenesis/pinned-constellation.svg" alt="Pinned work">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/cosmogenesis/pinned-observatory-still.svg">
+  <img width="100%" src="docs/cosmogenesis/pinned-observatory.svg" alt="Pinned work">
 </picture>
 
 - **[Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge)** · Connects Codex to Unreal Editor through MCP for editor inspection and automation.
@@ -58,8 +58,8 @@
 - **[Portfolio](https://abhishekbruno.github.io/portfolio/)** · An interactive portfolio of my software engineering projects, built with React and Three.js.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/stellar-remnant-still.svg">
-  <img width="100%" src="creative/cosmogenesis/stellar-remnant.svg" alt="Still Creating. A blue-white stellar remnant releases luminous ejecta and irregular shock fronts.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/stellar-polar-jets-still.svg">
+  <img width="100%" src="creative/cosmogenesis/stellar-polar-jets.svg" alt="Still Creating. A blue-white stellar core fires two polar jets through expanding shock fronts.">
 </picture>
 
 > **Event Horizon.** [Unreal Game Development SDK](https://github.com/abhishekbruno/unreal-game-dev-sdk) develops Rust tools and guarded Unreal workflows. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local sessions. [Portfolio](https://abhishekbruno.github.io/portfolio/) is an interactive React and Three.js exhibition. [Get in touch ↗](https://abhishekbruno.github.io/portfolio/)

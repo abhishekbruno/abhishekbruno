@@ -4,9 +4,9 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {StellarRemnant} from '../creative/cosmogenesis/finale/stellar-remnant.mjs';
 
 const assets=[
-  ['../creative/cosmogenesis/stellar-remnant.svg',true,true],
-  ['../creative/cosmogenesis/stellar-remnant-still.svg',false,true],
-  ['../docs/cosmogenesis/stellar-remnant-still.svg',false,false],
+  ['../creative/cosmogenesis/stellar-polar-jets.svg',true,true],
+  ['../creative/cosmogenesis/stellar-polar-jets-still.svg',false,true],
+  ['../docs/cosmogenesis/stellar-polar-jets-still.svg',false,false],
 ];
 for(const [target,animated,cover] of assets){
   const svg=renderToStaticMarkup(React.createElement(StellarRemnant,{animated,cover,prefix:'stellar'}));

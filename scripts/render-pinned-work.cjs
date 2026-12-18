@@ -23,15 +23,26 @@ for(const animated of [true,false]){
   links.forEach(([i,j])=>{
     const a=projects[i],b=projects[j];
     svg.push('<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="#8190b7" stroke-width=".75" stroke-dasharray="2 8" opacity=".36"/>');
+    if(animated){
+      const duration=(4.8+(i+j)*.24).toFixed(2), delay=-i*.81-j*.24;
+      svg.push('<circle r="1.8" fill="'+b.color+'" opacity="0"><animateMotion path="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" dur="'+duration+'s" begin="'+delay+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.86;.58;0" keyTimes="0;.2;.8;1" dur="'+duration+'s" begin="'+delay+'s" repeatCount="indefinite"/></circle>');
+    }
   });
   projects.forEach(({name,x,y,color,glyph},i)=>{
     const labelY=y+53;
+    const engraving=Array.from({length:24},(_,j)=>{
+      const angle=j*Math.PI/12, edge=j%6===0?39:40.5;
+      const x=Math.cos(angle),y=Math.sin(angle);
+      return 'M'+(x*edge).toFixed(2)+' '+(y*edge).toFixed(2)+'L'+(x*43).toFixed(2)+' '+(y*43).toFixed(2);
+    }).join(' ');
+    const moon=animated?'<g><ellipse rx="44" ry="30" fill="none" stroke="'+color+'" stroke-width=".58" opacity=".25"/><circle cx="44" r="2.0" fill="'+color+'"><animateMotion path="M0 0a44 30 0 1 1-88 0a44 30 0 1 1 88 0" dur="'+(7.8+i*.53)+'s" begin="-'+(i*.61)+'s" repeatCount="indefinite"/></circle></g>':'';
+
     svg.push('<g transform="translate('+x+' '+y+')"><circle r="54" fill="url(#observatory)"/>'+
       '<circle r="36" fill="#080b15" fill-opacity=".82" stroke="'+color+'" opacity=".55"/>'+
-      '<path d="M-44 0h6 M38 0h6 M0-44v6 M0 38v6" stroke="'+color+'" opacity=".48"/>'+
+      '<path d="'+engraving+'" stroke="'+color+'" opacity=".46" stroke-width=".65"/>'+moon+
       '<path d="'+glyph+'" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'+
       (animated?'<circle r="36" fill="none" stroke="'+color+'" stroke-width=".8"><animate attributeName="r" values="36;47;47" dur="6s" begin="-'+(i*.8)+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.41;0;0" keyTimes="0;.10;.52;1" dur="6s" begin="-'+(i*.8)+'s" repeatCount="indefinite"/></circle>':'')+
       '</g><text x="'+x+'" y="'+labelY+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#e8e9f6">'+name+'</text>');
   });
-  fs.writeFileSync(path.join(out,animated?'pinned-constellation.svg':'pinned-constellation-still.svg'),svg.join('\n')+'\n</svg>\n');
+  fs.writeFileSync(path.join(out,animated?'pinned-observatory.svg':'pinned-observatory-still.svg'),svg.join('\n')+'\n</svg>\n');
 }

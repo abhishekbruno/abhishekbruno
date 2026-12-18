@@ -70,6 +70,11 @@ body:has(#motion-control[aria-pressed="true"]) .language-current-paused{display:
 .language-values li span:last-child{color:var(--language-color);font-size:1.18rem;font-variant-numeric:tabular-nums}
 @media(max-width:620px){.language-values{grid-template-columns:repeat(2,minmax(0,1fr))}.language-values li{font-size:.79rem}.language-values li span:last-child{font-size:.95rem}}
 .pinned-work{width:min(1120px,calc(100% - 38px));margin:auto;align-content:center;padding-block:clamp(35px,8svh,100px)}
+.pinned-map{position:relative}
+.pinned-hotspots a{position:absolute;left:var(--node-x);top:var(--node-y);width:clamp(30px,7.5%,84px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+.pinned-hotspots a:is(:hover,:focus-visible){outline:1px solid #d3ddfa;box-shadow:0 0 28px #99c9ff42}
+.pinned-projects li:target{outline:1px solid #a8b9e9;outline-offset:-1px;background:#151a2c;scroll-margin-top:2rem}
+@media(max-width:480px){.pinned-hotspots{display:none}}
 .pinned-art{display:block;background:#04050a}
 .pinned-art img{display:block;width:100%;height:auto}
 .pinned-paused{display:none}
@@ -173,19 +178,28 @@ body:has(#motion-control[aria-pressed="true"]) .pinned-paused{display:block}
 </div></section>
 <section class="chapter pinned-work" id="multiverse" aria-labelledby="multiverse-title">
 <h2 class="sr-only" id="multiverse-title">Pinned work</h2>
-<picture class="pinned-art"><source media="(prefers-reduced-motion: reduce)" srcset="cosmogenesis/pinned-constellation-still.svg"><img src="cosmogenesis/pinned-constellation.svg" alt="" width="1120" height="243" loading="lazy"></picture>
-<picture class="pinned-art pinned-paused"><img src="cosmogenesis/pinned-constellation-still.svg" alt="" width="1120" height="243" loading="lazy"></picture>
+<div class="pinned-map">
+<picture class="pinned-art"><source media="(prefers-reduced-motion: reduce)" srcset="cosmogenesis/pinned-observatory-still.svg"><img src="cosmogenesis/pinned-observatory.svg" alt="" width="1120" height="243" loading="lazy"></picture>
+<picture class="pinned-art pinned-paused"><img src="cosmogenesis/pinned-observatory-still.svg" alt="" width="1120" height="243" loading="lazy"></picture>
+<nav class="pinned-hotspots" aria-label="Pinned project details">
+<a href="#pin-codex" style="--node-x:13.571%;--node-y:62.963%" aria-label="See Codex Bridge details"></a>
+<a href="#pin-metahuman" style="--node-x:26.964%;--node-y:43.210%" aria-label="See MetaHuman details"></a>
+<a href="#pin-antigravity" style="--node-x:42.500%;--node-y:63.786%" aria-label="See Antigravity Bridge details"></a>
+<a href="#pin-colab" style="--node-x:58.839%;--node-y:39.506%" aria-label="See Colab Compute details"></a>
+<a href="#pin-bushido" style="--node-x:73.393%;--node-y:61.317%" aria-label="See Bushido Chronicles details"></a>
+<a href="#pin-portfolio" style="--node-x:88.839%;--node-y:42.798%" aria-label="See Portfolio details"></a>
+</nav></div>
 <ul class="pinned-projects">
-<li><h3><a href="https://github.com/abhishekbruno/unreal-codex-bridge">Unreal Codex Bridge ↗</a></h3><p>Connects Codex to Unreal Editor through MCP for editor inspection and automation.</p><span>GitHub repository</span></li>
-<li><h3><a href="https://github.com/abhishekbruno/metahuman">MetaHuman ↗</a></h3><p>Local MCP tools for inspecting and editing MetaHuman characters in Unreal Engine.</p><span>GitHub repository</span></li>
-<li><h3><a href="https://github.com/abhishekbruno/unreal-antigravity-bridge">Unreal Antigravity Bridge ↗</a></h3><p>Connects Google Antigravity to Unreal Editor through a read-only inspection gateway.</p><span>GitHub repository</span></li>
-<li><h3><a href="https://github.com/abhishekbruno/unreal-colab-compute-bridge">Unreal Colab Compute Bridge ↗</a></h3><p>Explores Google Colab GPU compute for Unreal Engine workflows, including asset generation and VRAM management.</p><span>GitHub repository</span></li>
-<li><h3><a href="https://abhishekbruno.github.io/bushido-chronicles/">Bushido Chronicles ↗</a></h3><p>An interactive exhibition on Japanese history with animated sakura landscapes and scroll-driven katana forging.</p><span>Live site</span></li>
-<li><h3><a href="https://abhishekbruno.github.io/portfolio/">Portfolio ↗</a></h3><p>An interactive portfolio of my software engineering projects, built with React and Three.js.</p><span>Live site</span></li>
+<li id="pin-codex"><h3><a href="https://github.com/abhishekbruno/unreal-codex-bridge">Unreal Codex Bridge ↗</a></h3><p>Connects Codex to Unreal Editor through MCP for editor inspection and automation.</p><span>GitHub repository</span></li>
+<li id="pin-metahuman"><h3><a href="https://github.com/abhishekbruno/metahuman">MetaHuman ↗</a></h3><p>Local MCP tools for inspecting and editing MetaHuman characters in Unreal Engine.</p><span>GitHub repository</span></li>
+<li id="pin-antigravity"><h3><a href="https://github.com/abhishekbruno/unreal-antigravity-bridge">Unreal Antigravity Bridge ↗</a></h3><p>Connects Google Antigravity to Unreal Editor through a read-only inspection gateway.</p><span>GitHub repository</span></li>
+<li id="pin-colab"><h3><a href="https://github.com/abhishekbruno/unreal-colab-compute-bridge">Unreal Colab Compute Bridge ↗</a></h3><p>Explores Google Colab GPU compute for Unreal Engine workflows, including asset generation and VRAM management.</p><span>GitHub repository</span></li>
+<li id="pin-bushido"><h3><a href="https://abhishekbruno.github.io/bushido-chronicles/">Bushido Chronicles ↗</a></h3><p>An interactive exhibition on Japanese history with animated sakura landscapes and scroll-driven katana forging.</p><span>Live site</span></li>
+<li id="pin-portfolio"><h3><a href="https://abhishekbruno.github.io/portfolio/">Portfolio ↗</a></h3><p>An interactive portfolio of my software engineering projects, built with React and Three.js.</p><span>Live site</span></li>
 </ul></section>
 <section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title">
 <div class="finale-visual">
-  <img class="finale-fallback" src="cosmogenesis/stellar-remnant-still.svg" width="754" height="350" alt="A blue-white stellar remnant with glowing ejecta and irregular shock fronts." loading="lazy">
+  <img class="finale-fallback" src="cosmogenesis/stellar-polar-jets-still.svg" width="754" height="350" alt="A blue-white stellar core firing two polar jets through an expanding remnant." loading="lazy">
   <div id="stellar-react"></div>
 </div>
 <div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Visit my portfolio ↗</a></div></section>
@@ -795,7 +809,7 @@ const finale=document.querySelector('#event-horizon');
 const loadFinale=new IntersectionObserver(([entry],observer)=>{
   if(!entry.isIntersecting)return;
   observer.disconnect();
-  import('./cosmogenesis/stellar-remnant.js').catch(()=>{});
+  import('./cosmogenesis/stellar-polar-jets.js').catch(()=>{});
 },{rootMargin:'420px'});
 loadFinale.observe(finale);
 </script>

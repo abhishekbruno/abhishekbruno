@@ -26,6 +26,31 @@ function gradient(id,stops,attributes={}){
   return h('radialGradient',{id,...attributes},stops.map(([offset,stopColor,stopOpacity])=>h('stop',{key:offset,offset,stopColor,stopOpacity})));
 }
 
+function polarJet(sign,fill,animated){
+  const strands=Array.from({length:13},(_,index)=>{
+    const fan=index-6;
+    const end=127+seed(index+209)*43;
+    const width=.75+seed(index+403)*1.25;
+    const line='M0 0 C'+(fan*.48).toFixed(2)+' '+(-end*.23).toFixed(2)+' '+(fan*2.65).toFixed(2)+' '+(-end*.57).toFixed(2)+' '+(fan*4.2).toFixed(2)+' '+(-end).toFixed(2);
+    return h('path',{key:index,d:line,fill:'none',stroke:fill(index%4?'polar':'polar-warm'),strokeWidth:width,opacity:.30+seed(index+91)*.34},
+      animated?animate('opacity','.25;.66;.38;.25',3.8,-index*.186,'0;.22;.61;1'):null);
+  });
+  const knots=Array.from({length:13},(_,i)=>{
+    const fan=(i%7)-3, end=112+seed(i+204)*61;
+    const dx=(fan*4.1).toFixed(1),duration=2.6+seed(i+432)*2.1,delay=-i*.34;
+    const path='M0-6 Q'+(fan*1.4).toFixed(1)+' '+(-end*.47).toFixed(1)+' '+dx+' '+(-end).toFixed(1);
+    return h('circle',{key:'knot'+i,cx:animated?0:fan*2.2,cy:animated?0:-22-i*9.1,r:.5+seed(i+70)*1.2,fill:i%4?'#d9ecff':'#ffe2b9',opacity:animated?0:.72},
+      animated?h('animateMotion',{path,dur:duration+'s',begin:delay+'s',repeatCount:'indefinite'}):null,
+      animated?animate('opacity','0;.95;.66;0',duration,delay,'0;.13;.64;1'):null);
+  });
+  return h('g',{key:sign,transform:'scale(1 '+sign+')','aria-hidden':true},
+    h('path',{d:'M-4 0C-4-59-12-119-28-162Q0-173 27-162C12-119 4-59 4 0Z',fill:fill('polar'),opacity:.19}),
+    h('path',{d:'M-1 0C-1-54-4-108-8-155Q0-167 8-156C5-108 2-54 1 0Z',fill:fill('polar'),opacity:.42}),
+    ...strands,...knots,
+    h('path',{d:'M0-3Q-1-69 0-154',fill:'none',stroke:fill('polar'),strokeWidth:2.2,opacity:.8},
+      animated?animate('opacity','.61;.98;.72;.61',3.8,0,'0;.21;.63;1'):null));
+}
+
 export function StellarRemnant({prefix='remnant',animated=true,cover=false}){
   const id=name=>prefix+'-'+name;
   const fill=name=>'url(#'+id(name)+')';
@@ -57,13 +82,15 @@ export function StellarRemnant({prefix='remnant',animated=true,cover=false}){
         animate('r','0;0;10;10',16,-i*5.63,'0;.085;.19;1'),
         animate('opacity','0;0;.58;0;0',16,-i*5.63,'0;.085;.10;.19;1'))))));
   return h('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:cover?'0 0 1120 350':'366 0 754 350',role:'img',
-    'aria-label':'A blue-white stellar remnant surrounded by expanding, irregular shock fronts and glowing ejecta',className:'stellar-remnant'},
+    'aria-label':'A blue-white stellar core emits energy from both poles amid glowing ejecta and expanding shock fronts',className:'stellar-remnant'},
     h('defs',null,
       gradient(id('blue'),[[0,'#cedeef',.37],[.18,'#91a4f4',.31],[.44,'#6373ae',.15],[1,'#313b73',0]]),
       gradient(id('warm'),[[0,'#efb58d',.44],[.30,'#996079',.24],[.69,'#522d51',.09],[1,'#321f47',0]]),
       gradient(id('core'),[[0,'#ffffff',1],[.10,'#f3faff',1],[.19,'#bae0ff',.86],[.38,'#8fa8ff',.55],[.70,'#827acf',.12],[1,'#615297',0]]),
       gradient(id('ion'),[[0,'#879bd5',.12],[.63,'#cbd9fc',.82],[1,'#88a0d6',.28]],{gradientUnits:'userSpaceOnUse',r:198}),
       gradient(id('ember'),[[0,'#9980bb',.04],[.55,'#d99888',.71],[1,'#b97d80',.18]],{gradientUnits:'userSpaceOnUse',r:198}),
+      ...['polar','polar-warm'].map((name,i)=>h('linearGradient',{key:name,id:id(name),gradientUnits:'userSpaceOnUse',x1:0,y1:0,x2:0,y2:-175},
+        [[0,'#f6fbff',.95],[.18,i?'#ffd9ad':'#bddcff',.86],[.58,i?'#d28f8b':'#879af4',.54],[1,'#6b62c7',0]].map(([offset,stopColor,stopOpacity])=>h('stop',{key:offset,offset,stopColor,stopOpacity})))),
       h('linearGradient',{id:id('beam'),x1:0,y1:0,x2:1,y2:0},[0,.43,.5,.57,1].map((offset,i)=>h('stop',{key:offset,offset,stopColor:i===2?'#f4fcff':'#98b6f7',stopOpacity:[0,.17,.92,.17,0][i]})))),
     cover?h('rect',{width:1120,height:350,fill:'#03040a'}):null,background,
     h('g',{transform:'translate(805 175) rotate(-23)'},
@@ -77,9 +104,12 @@ export function StellarRemnant({prefix='remnant',animated=true,cover=false}){
         animated?animate('opacity','0;.62;.20;0',7.8,-i*2.6,'0;.18;.68;1'):null)),
       ...filaments,...dust,
       h('path',{d:'M-245 27C-140 19 -55 4 0 0S120-15 251-30L138-14 0 2-145 22Z',fill:fill('beam'),opacity:.62}),
-      h('circle',{r:58,fill:fill('core')},animated?animate('r','55;68;58;55',5.4):null),
+      polarJet(1,fill,animated),polarJet(-1,fill,animated),
+      h('circle',{r:51,fill:fill('core')},animated?animate('r','45;60;51;45',3.8,0,'0;.20;.60;1'):null),
+      h('ellipse',{rx:10,ry:15,fill:fill('core'),opacity:.97}),
+      h('circle',{r:6.1,fill:'#d0e8ff',opacity:.52},animated?animate('r','5;9;6;5',3.8,0,'0;.20;.60;1'):null),
       h('path',{d:'M-21 0H21M0-16V16',stroke:'#fff4eb',strokeWidth:1,opacity:.72}),
-      h('circle',{r:4.3,fill:'#fffdf6'},animated?animate('r','3.7;5.5;4.3;3.7',5.4):null)),
+      h('circle',{r:4.3,fill:'#fffdf6'},animated?animate('r','3.7;5.5;4.3;3.7',3.8,0,'0;.20;.60;1'):null)),
     cover?h('g',{fontFamily:'system-ui,sans-serif'},
       h('text',{x:55,y:162,fill:'#f4f1fb',fontSize:44,fontWeight:550},'STILL CREATING'),
       h('text',{x:57,y:200,fill:'#c4c7dc',fontSize:18},'Developer tools and interactive applications')):null);

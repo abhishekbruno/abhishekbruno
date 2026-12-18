@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build:styles": "tailwindcss -i ./creative/cosmogenesis/exhibition.css -o ./docs/cosmogenesis/exhibition.css --minify",
-    "build:finale": "node scripts/render-stellar-remnant.mjs && esbuild creative/cosmogenesis/finale/live-finale.mjs --bundle --minify --outfile=docs/cosmogenesis/stellar-remnant.js"
+    "build:finale": "node scripts/render-stellar-remnant.mjs && esbuild creative/cosmogenesis/finale/live-finale.mjs --bundle --minify --outfile=docs/cosmogenesis/stellar-polar-jets.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
