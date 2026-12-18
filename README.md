@@ -3,7 +3,7 @@
 <a href="https://abhishekbruno.github.io/abhishekbruno/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/about-bruno-still.webp">
-    <img width="100%" src="creative/cosmogenesis/accretion-deep-space.svg" alt="Cosmogenesis. Abhishek Bruno. Particles leave the rotating black hole's accretion disk and form the letters of his name.">
+    <img width="100%" src="creative/cosmogenesis/accretion-deep-space-encounters.svg" alt="Cosmogenesis. Abhishek Bruno. Particles leave the rotating black hole's accretion disk and form the letters of his name.">
   </picture>
 </a>
 
@@ -13,19 +13,19 @@
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#constellation">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/chronos-deep-space-still.svg">
-  <img width="100%" src="creative/cosmogenesis/chronos-deep-space.svg" alt="Chronos, The Continuum. Seven luminous tears mark public project repositories, ordered by creation date.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/chronos-deep-space-still-encounters.svg">
+  <img width="100%" src="creative/cosmogenesis/chronos-deep-space-encounters.svg" alt="Chronos, The Continuum. Seven luminous tears mark public project repositories, ordered by creation date.">
 </picture>
 </a>
 
 **[Explore Chronos — The Continuum ↗](https://abhishekbruno.github.io/abhishekbruno/#constellation)** · Each tear opens a verified repository milestone.
 
-> **What I build.** [Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge) connects Google Antigravity to Unreal Editor. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local desktop sessions. [Portfolio](https://github.com/abhishekbruno/portfolio) demonstrates my interactive web work.
+> **What I build.** [Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge) connects Google Antigravity to Unreal Editor. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local desktop sessions. [Portfolio](https://abhishekbruno.github.io/portfolio/) demonstrates my interactive web work.
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#gravity">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/antigravity-deep-space-still.svg">
-    <img width="100%" src="creative/cosmogenesis/antigravity-deep-space.svg" alt="Unreal Antigravity Bridge. Google Antigravity connects through a read-only inspection gateway to Unreal Editor’s native MCP toolsets.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/antigravity-deep-space-still-encounters.svg">
+    <img width="100%" src="creative/cosmogenesis/antigravity-deep-space-encounters.svg" alt="Unreal Antigravity Bridge. Google Antigravity connects through a read-only inspection gateway to Unreal Editor’s native MCP toolsets.">
   </picture>
 </a>
 
@@ -33,21 +33,33 @@
 
 <a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/activity-radiance-still.svg">
-    <img width="100%" src="assets/generated/cosmogenesis/activity-radiance.svg" alt="A timeline showing 365 days of GitHub public contributions. Taller peaks mark busier days.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/activity-radiance-still-encounters.svg">
+    <img width="100%" src="assets/generated/cosmogenesis/activity-radiance-encounters.svg" alt="A timeline showing 365 days of GitHub public contributions. Taller peaks mark busier days.">
   </picture>
 </a>
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#languages">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/language-filament-still.svg">
-    <img width="100%" src="assets/generated/cosmogenesis/language-filament.svg" alt="A cosmic filament marking the most-used languages and their percentages by bytes across owned public repositories.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/language-filament-still-milky-way.svg">
+    <img width="100%" src="assets/generated/cosmogenesis/language-filament-milky-way.svg" alt="A cosmic filament marking the most-used languages and their percentages by bytes across owned public repositories.">
   </picture>
 </a>
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/horizon.svg">
-  <img width="100%" src="creative/cosmogenesis/event-horizon-space.svg" alt="Still Creating. Dust slowly orbits the tilted cosmic horizon.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/cosmogenesis/pinned-work-still.svg">
+  <img width="100%" src="docs/cosmogenesis/pinned-work.svg" alt="Pinned work">
+</picture>
+
+- **[Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge)** · Connects Codex to Unreal Editor through MCP for editor inspection and automation.
+- **[MetaHuman](https://github.com/abhishekbruno/metahuman)** · Local MCP tools for inspecting and editing MetaHuman characters in Unreal Engine.
+- **[Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge)** · Connects Google Antigravity to Unreal Editor through a read-only inspection gateway.
+- **[Unreal Colab Compute Bridge](https://github.com/abhishekbruno/unreal-colab-compute-bridge)** · Explores Google Colab GPU compute for Unreal Engine workflows, including asset generation and VRAM management.
+- **[Bushido Chronicles](https://abhishekbruno.github.io/bushido-chronicles/)** · An interactive exhibition on Japanese history with animated sakura landscapes and scroll-driven katana forging.
+- **[Portfolio](https://abhishekbruno.github.io/portfolio/)** · An interactive portfolio of my software engineering projects, built with React and Three.js.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/stellar-finale-still.svg">
+  <img width="100%" src="creative/cosmogenesis/stellar-finale.svg" alt="Still Creating. A blue-white star releases bright ejecta and expanding shockwaves.">
 </picture>
 
 > **Event Horizon.** [Unreal Game Development SDK](https://github.com/abhishekbruno/unreal-game-dev-sdk) develops Rust tools and guarded Unreal workflows. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local sessions. [Portfolio](https://abhishekbruno.github.io/portfolio/) is an interactive React and Three.js exhibition. [Get in touch ↗](https://abhishekbruno.github.io/portfolio/)

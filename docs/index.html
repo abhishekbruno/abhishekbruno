@@ -52,7 +52,7 @@ footer p+p{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.letter{transform:none!important;opacity:1!important}}
 @media(max-width:600px){.exhibit{padding-bottom:5px}.exhibit h2{font-size:clamp(2rem,8.5vw,3rem)}}
 
- .activity-section .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .activity-section .sr-only,.pinned-work .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .activity-section{padding-block-end:clamp(40px,13svh,130px)}
 .language-section{display:grid;align-items:center;min-height:67svh;padding:clamp(28px,7vw,96px);background:radial-gradient(ellipse at 74% 15%,#1a2037,#070912 58%,#04050a);position:relative}
 .language-frame{width:min(1100px,100%);margin:auto}
@@ -69,6 +69,21 @@ body:has(#motion-control[aria-pressed="true"]) .language-current-paused{display:
 .language-values li span:first-child::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.5rem;background:var(--language-color)}
 .language-values li span:last-child{color:var(--language-color);font-size:1.18rem;font-variant-numeric:tabular-nums}
 @media(max-width:620px){.language-values{grid-template-columns:repeat(2,minmax(0,1fr))}.language-values li{font-size:.79rem}.language-values li span:last-child{font-size:.95rem}}
+.pinned-work{width:min(1120px,calc(100% - 38px));margin:auto;align-content:center;padding-block:clamp(35px,8svh,100px)}
+.pinned-art{display:block;background:#04050a}
+.pinned-art img{display:block;width:100%;height:auto}
+.pinned-paused{display:none}
+body:has(#motion-control[aria-pressed="true"]) .pinned-art{display:none}
+body:has(#motion-control[aria-pressed="true"]) .pinned-paused{display:block}
+.pinned-projects{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#090a13}
+.pinned-projects li{border-block-start:1px solid #322d40;border-inline-start:1px solid #262638;padding:clamp(17px,2.8vw,30px);display:flex;flex-direction:column;gap:.55rem}
+.pinned-projects h3{font-size:1rem;line-height:1.23;margin:0;font-weight:600}
+.pinned-projects a{color:#f1cfa9}
+.pinned-projects li:nth-child(n+4) a{color:#afd9ee}
+.pinned-projects p{font-size:.84rem;color:#dad5df;line-height:1.45}
+.pinned-projects li span{font-size:.7rem;color:#afb1c9;margin-top:auto}
+@media(max-width:790px){.pinned-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:470px){.pinned-projects{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="cosmogenesis/exhibition.css">
 <link rel="stylesheet" href="cosmogenesis/chronos.css">
@@ -101,7 +116,7 @@ body:has(#motion-control[aria-pressed="true"]) .language-current-paused{display:
 <ul class="evidence">
 <li><a href="https://github.com/abhishekbruno/unreal-antigravity-bridge">Unreal Antigravity Bridge</a><span>Editor integration</span></li>
 <li><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Local desktop tools</span></li>
-<li><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive web</span></li>
+<li><a href="https://abhishekbruno.github.io/portfolio/">Portfolio</a><span>Interactive web</span></li>
 </ul>
 </div>
 </section>
@@ -114,7 +129,7 @@ body:has(#motion-control[aria-pressed="true"]) .language-current-paused{display:
 <div class="chronos-panel"><p class="chronos-meta"></p><h3></h3><p class="chronos-description"></p><p class="chronos-tech"></p>
 <div class="chronos-actions"><a class="chronos-repo">Repository ↗</a><button type="button" class="chronos-branch">Follow branch</button></div></div>
 <nav class="chronos-nav" aria-label="Project chronology"></nav>
-<noscript><ul><li><time>2026-11-02</time> <a href="https://github.com/abhishekbruno/bushido-chronicles">Bushido Chronicles</a></li><li><time>2026-11-20</time> <a href="https://github.com/abhishekbruno/unreal-codex-bridge">Unreal Codex Bridge</a></li><li><time>2026-11-21</time> <a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a></li><li><time>2026-11-22</time> <a href="https://github.com/abhishekbruno/portfolio">Portfolio</a></li><li><time>2026-11-24</time> <a href="https://github.com/abhishekbruno/unreal-antigravity-bridge">Unreal Antigravity Bridge</a></li><li><time>2026-12-08</time> <a href="https://github.com/abhishekbruno/unreal-game-dev-sdk">Unreal Game Development SDK</a></li><li><time>2026-12-13</time> <a href="https://github.com/abhishekbruno/unreal-colab-compute-bridge">Unreal Colab Compute Bridge</a></li></ul></noscript>
+<noscript><ul><li><time>2026-11-02</time> <a href="https://abhishekbruno.github.io/bushido-chronicles/">Bushido Chronicles</a></li><li><time>2026-11-20</time> <a href="https://github.com/abhishekbruno/unreal-codex-bridge">Unreal Codex Bridge</a></li><li><time>2026-11-21</time> <a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a></li><li><time>2026-11-22</time> <a href="https://abhishekbruno.github.io/portfolio/">Portfolio</a></li><li><time>2026-11-24</time> <a href="https://github.com/abhishekbruno/unreal-antigravity-bridge">Unreal Antigravity Bridge</a></li><li><time>2026-12-08</time> <a href="https://github.com/abhishekbruno/unreal-game-dev-sdk">Unreal Game Development SDK</a></li><li><time>2026-12-13</time> <a href="https://github.com/abhishekbruno/unreal-colab-compute-bridge">Unreal Colab Compute Bridge</a></li></ul></noscript>
 </div></section>
 <section class="chapter antigravity" id="gravity" aria-labelledby="gravity-title">
 <div class="antigravity-frame">
@@ -126,10 +141,10 @@ body:has(#motion-control[aria-pressed="true"]) .language-current-paused{display:
 <a href="https://github.com/abhishekbruno/unreal-antigravity-bridge/blob/main/docs/integration/RUNTIME_CHECKPOINT.md">Runtime checkpoint ↗</a>
 </nav></div>
 <picture class="antigravity-illustration">
-<source media="(prefers-reduced-motion: reduce)" srcset="cosmogenesis/antigravity-orbit-space-still.svg">
-<img src="cosmogenesis/antigravity-orbit-space.svg" alt="" width="655" height="360" decoding="async" loading="lazy">
+<source media="(prefers-reduced-motion: reduce)" srcset="cosmogenesis/antigravity-orbit-space-still-encounters.svg">
+<img src="cosmogenesis/antigravity-orbit-space-encounters.svg" alt="" width="655" height="360" decoding="async" loading="lazy">
 </picture>
-<picture class="antigravity-illustration antigravity-paused"><img src="cosmogenesis/antigravity-orbit-space-still.svg" alt="" width="655" height="360" decoding="async" loading="lazy"></picture></div>
+<picture class="antigravity-illustration antigravity-paused"><img src="cosmogenesis/antigravity-orbit-space-still-encounters.svg" alt="" width="655" height="360" decoding="async" loading="lazy"></picture></div>
 <div class="antigravity-stages" aria-label="Bridge architecture">
 <details><summary>Google Antigravity</summary><p>Antigravity connects to the Python gateway over stdio MCP.</p></details>
 <details><summary>Inspection gateway</summary><p>The gateway checks the editor identity and forwards allowlisted read-only tool calls over loopback.</p></details>
@@ -143,13 +158,24 @@ body:has(#motion-control[aria-pressed="true"]) .language-current-paused{display:
 <section class="language-section" id="languages" aria-labelledby="languages-title"><div class="language-frame">
 <h2 id="languages-title">Languages I use</h2><p>Share of code bytes across owned public repositories.</p>
 <picture class="language-current">
-<source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/assets/generated/cosmogenesis/language-current-still.svg">
-<img src="https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/assets/generated/cosmogenesis/language-current.svg" alt="" width="1120" height="229" loading="lazy">
+<source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/assets/generated/cosmogenesis/language-current-still-milky-way.svg">
+<img src="https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/assets/generated/cosmogenesis/language-current-milky-way.svg" alt="" width="1120" height="229" loading="lazy">
 </picture>
-<picture class="language-current language-current-paused"><img src="https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/assets/generated/cosmogenesis/language-current-still.svg" alt="" width="1120" height="229" loading="lazy"></picture>
+<picture class="language-current language-current-paused"><img src="https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/assets/generated/cosmogenesis/language-current-still-milky-way.svg" alt="" width="1120" height="229" loading="lazy"></picture>
 <ul class="language-values" id="language-values"><li style="--language-color:#ffbf82"><span>Python</span><span>62.9%</span></li><li style="--language-color:#e9ab91"><span>JavaScript</span><span>18.3%</span></li><li style="--language-color:#e5c1bc"><span>CSS</span><span>5.3%</span></li><li style="--language-color:#aecfeb"><span>HTML</span><span>4.5%</span></li><li style="--language-color:#86c6ed"><span>Rust</span><span>2.8%</span></li><li style="--language-color:#91a4c7"><span>Other</span><span>6.3%</span></li></ul>
 </div></section>
-<section class="chapter shell further multiverse" id="multiverse" aria-labelledby="multiverse-title"><div class="exhibit"><h2 id="multiverse-title">Multiverse</h2><p>Three project worlds with different engineering problems.</p><ul class="evidence worlds"><li><a href="https://github.com/abhishekbruno/unreal-game-dev-sdk">Unreal Game Development SDK</a><span>Rust tooling, capability tracking, and guarded editor workflows.</span></li><li><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Experimental Windows workspace for local desktop sessions.</span></li><li><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive React and Three.js presentation.</span></li></ul></div></section>
+<section class="chapter pinned-work" id="multiverse" aria-labelledby="multiverse-title">
+<h2 class="sr-only" id="multiverse-title">Pinned work</h2>
+<picture class="pinned-art"><source media="(prefers-reduced-motion: reduce)" srcset="cosmogenesis/pinned-work-still.svg"><img src="cosmogenesis/pinned-work.svg" alt="" width="1120" height="243" loading="lazy"></picture>
+<picture class="pinned-art pinned-paused"><img src="cosmogenesis/pinned-work-still.svg" alt="" width="1120" height="243" loading="lazy"></picture>
+<ul class="pinned-projects">
+<li><h3><a href="https://github.com/abhishekbruno/unreal-codex-bridge">Unreal Codex Bridge ↗</a></h3><p>Connects Codex to Unreal Editor through MCP for editor inspection and automation.</p><span>GitHub repository</span></li>
+<li><h3><a href="https://github.com/abhishekbruno/metahuman">MetaHuman ↗</a></h3><p>Local MCP tools for inspecting and editing MetaHuman characters in Unreal Engine.</p><span>GitHub repository</span></li>
+<li><h3><a href="https://github.com/abhishekbruno/unreal-antigravity-bridge">Unreal Antigravity Bridge ↗</a></h3><p>Connects Google Antigravity to Unreal Editor through a read-only inspection gateway.</p><span>GitHub repository</span></li>
+<li><h3><a href="https://github.com/abhishekbruno/unreal-colab-compute-bridge">Unreal Colab Compute Bridge ↗</a></h3><p>Explores Google Colab GPU compute for Unreal Engine workflows, including asset generation and VRAM management.</p><span>GitHub repository</span></li>
+<li><h3><a href="https://abhishekbruno.github.io/bushido-chronicles/">Bushido Chronicles ↗</a></h3><p>An interactive exhibition on Japanese history with animated sakura landscapes and scroll-driven katana forging.</p><span>Live site</span></li>
+<li><h3><a href="https://abhishekbruno.github.io/portfolio/">Portfolio ↗</a></h3><p>An interactive portfolio of my software engineering projects, built with React and Three.js.</p><span>Live site</span></li>
+</ul></section>
 <section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title"><div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Get in touch through the portfolio ↗</a></div></section>
 </main>
 <footer><div class="shell"><p>Cosmogenesis — Ex Nihilo · Abhishek Bruno</p><p>A shared starfield spans the exhibition. The final horizon continues to orbit.</p></div></footer>
@@ -323,7 +349,7 @@ if(location.protocol==='https:'){
   document.addEventListener('visibilitychange',refreshPublicData);
 }
 const falling=chapters.map((section,index)=>{
-  if(index===0||section.matches('.chronos,.antigravity,.activity-section'))return [];
+  if(index===0||section.matches('.chronos,.antigravity,.activity-section,.pinned-work'))return [];
   const heading=section.querySelector('h2');
   heading.setAttribute('aria-label',heading.textContent.trim());
   const candidates=index===1?[...heading.children]:[];
@@ -474,47 +500,50 @@ function drawDepthField(travel,angleX,angleY){
   }
   ctx.globalAlpha=1;
 }
+const ejecta=Array.from({length:108},(_,i)=>{
+  const angle=i*2.399963;
+  return {x:Math.cos(angle),y:Math.sin(angle)*.57,distance:.06+(i*37%103)/310,
+    delay:(i%19)*.041,radius:.68+(i%6)*.17};
+});
 function drawHorizon(cx,cy,size,t,intensity){
-  ctx.save();
-  ctx.translate(cx,cy);
-  const axis=-.17+Math.sin(t*.14)*.09;
-  ctx.rotate(axis);
-  light(0,0,size*.48,'rgba(111,102,209,.27)','rgba(12,6,33,0)');
-  const long=size*.49, short=size*.077;
-  for(let ring=0;ring<3;ring++){
-    const swell=1+ring*.11;
+  ctx.save();ctx.translate(cx,cy);
+  const pulse=(Math.sin(t*1.9)+1)*.5;
+  ctx.globalAlpha=intensity;
+  light(0,0,size*.31,'#9eaff88c','#2f1b5700');
+  light(0,0,size*(.065+.019*pulse),'#fff7df','#8e98fa00');
+  ctx.save();ctx.rotate(-.38);
+  const jet=ctx.createLinearGradient(-size*.49,0,size*.49,0);
+  jet.addColorStop(0,'#7161a300');jet.addColorStop(.49,'#e1eaffd9');
+  jet.addColorStop(.51,'#fff0def2');jet.addColorStop(1,'#d7886700');
+  ctx.strokeStyle=jet;
+  for(let i=-6;i<=6;i++){
+    const reach=size*(.28+Math.abs(i)*.03), curl=i*size*.006;
+    ctx.globalAlpha=.34+Math.sin(t+i*.51)*.13;
+    ctx.lineWidth=1.05;ctx.beginPath();ctx.moveTo(-reach,curl*2.5);
+    ctx.quadraticCurveTo(-reach*.37,curl,0,0);
+    ctx.quadraticCurveTo(reach*.37,-curl,reach,-curl*2.5);ctx.stroke();
+  }
+  ctx.restore();
+  for(let i=0;i<4;i++){
+    const phase=(t*.18+i*.215)%1;
+    const radius=size*(.016+.29*phase);
+    ctx.globalAlpha=Math.sin(Math.PI*phase)*.55*intensity;
+    ctx.strokeStyle=i%2?'#f2ad8e':'#a8bfff';ctx.lineWidth=1.15;
+    ctx.beginPath();ctx.ellipse(0,0,radius,radius*.62,-.20,0,tau);ctx.stroke();
+  }
+  for(let color=0;color<2;color++){
+    ctx.fillStyle=color?'#ffc68d':'#cfddff';
     ctx.beginPath();
-    for(let k=0;k<=94;k++){
-      const a=k/94*tau;
-      const rotation=a+t*(.34-ring*.051);
-      const ridges=.98+.028*Math.sin(rotation*3+ring);
-      const depth=Math.sin(a);
-      const projection=1/(1-depth*.11);
-      const x=Math.cos(a)*long*swell*ridges*projection;
-      const y=depth*short*swell*projection+Math.sin(rotation*2)*short*.12;
-      if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    for(let i=color;i<ejecta.length;i+=2){
+      const particle=ejecta[i], phase=(t*(.19+i%7*.011)+particle.delay)%1;
+      const distance=size*(.014+particle.distance*phase);
+      const x=particle.x*distance,y=particle.y*distance;
+      ctx.rect(x,y,particle.radius,particle.radius);
     }
-    ctx.strokeStyle=['#9dc9ff','#695faa','#748cbd'][ring];
-    ctx.globalAlpha=intensity*[.46,.25,.16][ring];ctx.lineWidth=ring===0?1.28:.65;ctx.stroke();
+    ctx.globalAlpha=(color?.64:.81)*intensity;ctx.fill();
   }
-  ctx.beginPath();
-  for(let i=0;i<87;i++){
-    const a=i*.693+t*(.34+(i%7)*.019);
-    const offset=.74+(i%11)*.041;
-    const z=Math.sin(a), perspective=1/(1-z*.14);
-    const x=Math.cos(a)*long*offset*perspective;
-    const y=z*short*offset*perspective;
-    ctx.moveTo(x,y);ctx.lineTo(x-Math.sin(a)*(2+z),y+Math.cos(a)*1.1);
-  }
-  ctx.globalAlpha=intensity*.64;ctx.strokeStyle='#d4dcfa';ctx.lineWidth=.75;ctx.stroke();
-  for(let i=0;i<28;i++){
-    const a=tau*t/4.1-i*.021,b=a-.025;
-    ctx.beginPath();
-    ctx.moveTo(Math.cos(a)*long,Math.sin(a)*short);
-    ctx.lineTo(Math.cos(b)*long,Math.sin(b)*short);
-    ctx.globalAlpha=intensity*.87*(1-i/28)**1.75;
-    ctx.strokeStyle='#b3dfff';ctx.lineWidth=1.8;ctx.stroke();
-  }
+  ctx.fillStyle='#fff8e9';ctx.globalAlpha=intensity;
+  ctx.beginPath();ctx.arc(0,0,size*(.006+.002*pulse),0,tau);ctx.fill();
   ctx.restore();
 }
 
@@ -765,7 +794,7 @@ function paint(time){
   const sceneData=document.documentElement.dataset;
   const sceneIndex=String(chapter), sceneProgress=progress.toFixed(3);
   if(sceneData.scene!==sceneIndex){
-    sceneData.horizon=chapter===7?'orbit':'';
+    sceneData.horizon=chapter===7?'burst':'';
     sceneData.scene=sceneIndex;
   }
   if(sceneData.progress!==sceneProgress)sceneData.progress=sceneProgress;

@@ -81,8 +81,8 @@ function activity(animated){
     text(53,111,'Public contributions',18,'#c3ccdf','system-ui,sans-serif')+
     text(1068-range.length*8.05,73,range,16,'#a4adbf','system-ui,sans-serif');
 }
-scene('activity-radiance','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(true));
-scene('activity-radiance-still','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(false));
+scene('activity-radiance-encounters','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(true));
+scene('activity-radiance-still-encounters','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(false));
 
 const bytes=Object.values(langs.bytes).reduce((a,b)=>a+b,0);
 const named=Object.entries(langs.bytes).filter(([,size])=>size>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
@@ -91,17 +91,30 @@ const remainder=bytes-named.reduce((sum,[,size])=>sum+size,0);
 const spectrum=remainder>0?[...named,['Other',remainder]]:named;
 const filamentX=u=>50+1020*u;
 const filamentY=u=>228-63*u+23*Math.sin(u*11)-13*Math.sin(u*21);
-function filamentPath(strand){
-  const samples=Array.from({length:57},(_,i)=>{
-    const u=i/56, spread=(strand-17.5)/17.5;
+function filamentPath(strand,phase=null){
+  const steps=phase===null?56:36;
+  const samples=Array.from({length:steps+1},(_,i)=>{
+    const u=i/steps, spread=(strand-17.5)/17.5;
     const drift=Math.sin(u*17+spread*5)*spread*14;
-    return filamentX(u).toFixed(1)+','+(filamentY(u)+spread*(10+14*Math.sin(Math.PI*u))+drift).toFixed(1);
+    const knot=(u-.10)*Math.max(1,spectrum.length-1)/.80;
+    const anchored=Math.min(1,Math.abs(knot-Math.round(knot))*5);
+    const fold=phase===null?0:Math.sin(u*23-phase+spread*.8)*7*anchored*(.35+Math.abs(spread));
+    return filamentX(u).toFixed(1)+','+(filamentY(u)+spread*(10+14*Math.sin(Math.PI*u))+drift+fold).toFixed(1);
   });
   return 'M'+samples.join('L');
 }
 function languageFilament(animated,artOnly){
   let art=spaceLayer(1120,328,{animated,quiet:true})+'<defs><linearGradient id="silk"><stop stop-color="#71412c" stop-opacity=".15"/><stop offset=".23" stop-color="#efa76b"/><stop offset=".53" stop-color="#f3c9ad"/><stop offset=".76" stop-color="#9bd5fa"/><stop offset="1" stop-color="#476a9d" stop-opacity=".24"/></linearGradient></defs>';
   art+='<ellipse cx="516" cy="211" rx="491" ry="104" fill="url(#dust)" opacity=".67"/>';
+  art+='<defs><radialGradient id="galactic-band"><stop stop-color="#b4abc8" stop-opacity=".23"/><stop offset=".28" stop-color="#676cac" stop-opacity=".21"/><stop offset=".63" stop-color="#38385a" stop-opacity=".13"/><stop offset="1" stop-color="#160e20" stop-opacity="0"/></radialGradient></defs>';
+  art+='<ellipse cx="580" cy="202" rx="565" ry="78" transform="rotate(-12 580 202)" fill="url(#galactic-band)"/>';
+  art+='<ellipse cx="642" cy="183" rx="338" ry="38" transform="rotate(-12 642 183)" fill="url(#galactic-band)"/>';
+  for(let i=0;i<310;i++){
+    const x=(i*97.371)%1120;
+    const entry=(Math.sin(i*41.23)*43758.5)%1, placement=(Math.sin(i*87.2)*18739.8)%1;
+    const y=294-x*.175+Math.sin(x*.012)*9+Math.sign(entry)*Math.abs(entry)**2*(20+Math.abs(placement)*62);
+    art+=star(x,y,.24+Math.abs(entry)*.52,i%5?'#a8bee9':'#e7bca8',.12+Math.abs(placement)*.34);
+  }
   for(let i=0;i<145;i++){
     const x=(i*271.7)%1120,y=112+(i*47.23)%199;
     art+=star(x,y,.38+(i%8)*.08,i%7?'#a7c8e5':'#f7b68d',.12+(i%9)*.031);
@@ -112,6 +125,12 @@ function languageFilament(animated,artOnly){
     if(animated&&i%5===0){
       art+='<path d="'+d+'" fill="none" stroke="url(#silk)" stroke-width="1.8" stroke-linecap="round" pathLength="100" stroke-dasharray="8 92" opacity=".55"><animate attributeName="stroke-dashoffset" from="8" to="-92" begin="-'+(i*.39).toFixed(2)+'s" dur="8s" repeatCount="indefinite"/></path>';
     }
+  }
+  for(let i=0;i<7;i++){
+    const strand=3+i*5;
+    const frames=Array.from({length:8},(_,frame)=>filamentPath(strand,frame*Math.PI/4));
+    const motion=animated?'<animate attributeName="d" values="'+frames.concat(frames[0]).join(';')+'" dur="8.4s" begin="-'+(i*.32).toFixed(2)+'s" repeatCount="indefinite"/>':'';
+    art+='<path d="'+frames[0]+'" fill="none" stroke="url(#silk)" stroke-width="1.13" opacity=".60">'+motion+'</path>';
   }
   spectrum.forEach(([name,size],i)=>{
     const u=.10+i*(.80/Math.max(1,spectrum.length-1)), x=filamentX(u), y=filamentY(u);
@@ -130,10 +149,10 @@ function languageFilament(animated,artOnly){
   return art;
 }
 const languageDescription=spectrum.map(([name,size])=>name+' '+(100*size/bytes).toFixed(1)+'%').join(', ');
-scene('language-filament','Most-used languages',languageDescription,328,languageFilament(true,false));
-scene('language-filament-still','Most-used languages',languageDescription,328,languageFilament(false,false));
-scene('language-current','Language filament',languageDescription,322,languageFilament(true,true),93);
-scene('language-current-still','Language filament',languageDescription,322,languageFilament(false,true),93);
+scene('language-filament-milky-way','Most-used languages',languageDescription,328,languageFilament(true,false));
+scene('language-filament-still-milky-way','Most-used languages',languageDescription,328,languageFilament(false,false));
+scene('language-current-milky-way','Language filament',languageDescription,322,languageFilament(true,true),93);
+scene('language-current-still-milky-way','Language filament',languageDescription,322,languageFilament(false,true),93);
 if(process.argv.includes('--data-only'))process.exit(0);
 
 // Fixed seed keeps the existing Gravity and Event Horizon plates reproducible.

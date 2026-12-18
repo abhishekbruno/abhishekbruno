@@ -8,6 +8,7 @@ export const events = [
     "description": "An interactive Japanese history exhibition with a scroll-driven katana forging sequence.",
     "date": "2026-11-02",
     "url": "https://github.com/abhishekbruno/bushido-chronicles",
+    "website": "https://abhishekbruno.github.io/bushido-chronicles/",
     "position": 0.09,
     "significance": 1,
     "status": "Public repository"
@@ -47,6 +48,7 @@ export const events = [
     "description": "Uses an interactive 3D presentation to explore engineering projects.",
     "date": "2026-11-22",
     "url": "https://github.com/abhishekbruno/portfolio",
+    "website": "https://abhishekbruno.github.io/portfolio/",
     "position": 0.46199999999999997,
     "significance": 1,
     "status": "Public repository"

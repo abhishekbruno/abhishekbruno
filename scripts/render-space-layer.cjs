@@ -19,6 +19,14 @@ function spaceLayer(width,height,{animated=true,quiet=false}={}){
   }
   if(animated){
     for(let i=0;i<3;i++){
+      const x=width*(.18+i*.30), y=height*(.65-i*.17), delay=i*3.45;
+      art+='<g transform="translate('+x+' '+y+')">';
+      for(const direction of [-1,1]){
+        art+='<circle r="1.2" fill="#dceeff" opacity="0"><animateTransform attributeName="transform" type="translate" values="'+(-28*direction)+' '+(-11*direction)+';0 0;'+(22*direction)+' '+(-16*direction)+';'+(22*direction)+' '+(-16*direction)+'" keyTimes="0;.37;.67;1" dur="12s" begin="-'+delay+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.72;.75;0;0" keyTimes="0;.20;.41;.68;1" dur="12s" begin="-'+delay+'s" repeatCount="indefinite"/></circle>';
+      }
+      art+='<circle r="0" fill="none" stroke="#b9ddf8" stroke-width=".75"><animate attributeName="r" values="0;0;8;8" keyTimes="0;.37;.56;1" dur="12s" begin="-'+delay+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;.67;0;0" keyTimes="0;.37;.40;.56;1" dur="12s" begin="-'+delay+'s" repeatCount="indefinite"/></circle></g>';
+    }
+    for(let i=0;i<3;i++){
       const offset=i*5.4, x=width*(.12+i*.29), y=height*(.17+i*.18);
       art+='<g transform="translate('+x+' '+y+')"><g opacity="0"><path d="M-55 -26L0 0" stroke="url(#meteor-tail)" stroke-width="1.3"/><circle r="1.2" fill="#e1f3ff"/>'+
         '<animateTransform attributeName="transform" type="translate" values="0 0;95 45;95 45" keyTimes="0;.11;1" dur="17s" begin="-'+offset+'s" repeatCount="indefinite"/>'+
@@ -34,13 +42,13 @@ if(require.main===module){
   const creative=path.join(root,'creative','cosmogenesis');
   const docs=path.join(root,'docs','cosmogenesis');
   const variants=[
-    [creative,'accretion-clockwise-optimized','accretion-deep-space',1120,468,true,true],
-    [creative,'chronos-preview-silk-branches','chronos-deep-space',1120,380,true,false],
-    [creative,'chronos-preview-still-silk-branches','chronos-deep-space-still',1120,380,false,false],
-    [creative,'antigravity-gateway-silk-core','antigravity-deep-space',1120,360,true,true],
-    [creative,'antigravity-gateway-still-silk-core','antigravity-deep-space-still',1120,360,false,true],
-    [docs,'antigravity-orbit-core','antigravity-orbit-space',1120,360,true,true],
-    [docs,'antigravity-orbit-still-core','antigravity-orbit-space-still',1120,360,false,true]
+    [creative,'accretion-clockwise-optimized','accretion-deep-space-encounters',1120,468,true,true],
+    [creative,'chronos-preview-silk-branches','chronos-deep-space-encounters',1120,380,true,false],
+    [creative,'chronos-preview-still-silk-branches','chronos-deep-space-still-encounters',1120,380,false,false],
+    [creative,'antigravity-gateway-silk-core','antigravity-deep-space-encounters',1120,360,true,true],
+    [creative,'antigravity-gateway-still-silk-core','antigravity-deep-space-still-encounters',1120,360,false,true],
+    [docs,'antigravity-orbit-core','antigravity-orbit-space-encounters',1120,360,true,true],
+    [docs,'antigravity-orbit-still-core','antigravity-orbit-space-still-encounters',1120,360,false,true]
   ];
   for(const [dir,source,target,w,h,animated,quiet] of variants){
     const original=fs.readFileSync(path.join(dir,source+'.svg'),'utf8');
@@ -49,8 +57,4 @@ if(require.main===module){
     const result=original.replace(backdrop,base=>base+spaceLayer(w,h,{animated,quiet}));
     fs.writeFileSync(path.join(dir,target+'.svg'),result);
   }
-  const finale=fs.readFileSync(path.join(creative,'event-horizon-clockwise.webp')).toString('base64');
-  fs.writeFileSync(path.join(creative,'event-horizon-space.svg'),
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1008 249" role="img" aria-label="Still creating"><image width="1008" height="249" href="data:image/webp;base64,'+
-    finale+'"/>'+spaceLayer(1008,249,{quiet:true})+'</svg>\n');
 }

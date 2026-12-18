@@ -59,7 +59,9 @@ function refreshPanel(index){
   panel.querySelector('h3').textContent=event.title;
   panel.querySelector('.chronos-description').textContent=event.description;
   panel.querySelector('.chronos-tech').textContent=event.technologies+' · '+event.status;
-  panel.querySelector('a').href=event.url;
+  const destination=panel.querySelector('.chronos-repo');
+  destination.href=event.website||event.url;
+  destination.textContent=event.website?'Visit live site ↗':'Repository ↗';
   branchButton.textContent=branch?'Show all branches':'Follow '+event.branch.toLowerCase();
   branchButton.setAttribute('aria-pressed',String(Boolean(branch)));
   buttons.forEach(({item},i)=>{
