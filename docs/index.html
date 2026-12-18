@@ -199,7 +199,7 @@ body:has(#motion-control[aria-pressed="true"]) .pinned-paused{display:block}
 </ul></section>
 <section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title">
 <div class="finale-visual">
-  <img class="finale-fallback" src="cosmogenesis/stellar-polar-jets-still.svg" width="754" height="350" alt="A blue-white stellar core firing two polar jets through an expanding remnant." loading="lazy">
+  <img class="finale-fallback" src="cosmogenesis/stellar-ejecta-still.svg" width="754" height="350" alt="A blue-white stellar core firing two polar jets through an expanding remnant." loading="lazy">
   <div id="stellar-react"></div>
 </div>
 <div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Visit my portfolio ↗</a></div></section>
@@ -809,7 +809,7 @@ const finale=document.querySelector('#event-horizon');
 const loadFinale=new IntersectionObserver(([entry],observer)=>{
   if(!entry.isIntersecting)return;
   observer.disconnect();
-  import('./cosmogenesis/stellar-polar-jets.js').catch(()=>{});
+  import('./cosmogenesis/stellar-ejecta.js').catch(()=>{});
 },{rootMargin:'420px'});
 loadFinale.observe(finale);
 </script>

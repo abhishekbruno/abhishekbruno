@@ -26,6 +26,31 @@ function gradient(id,stops,attributes={}){
   return h('radialGradient',{id,...attributes},stops.map(([offset,stopColor,stopOpacity])=>h('stop',{key:offset,offset,stopColor,stopOpacity})));
 }
 
+function ejectaCloud(id,fill){
+  const clouds=Array.from({length:76},(_,i)=>{
+    const angle=seed(i+907)*TAU;
+    const distance=24+seed(i+123)**.61*171;
+    const theta=angle+.14*Math.sin(angle*3);
+    const heat=seed(i+521);
+    const r=8+seed(i+414)**1.46*45;
+    const x=Math.cos(theta)*distance,y=Math.sin(theta)*distance*.60;
+    const color=distance>128?(heat>.46?'ash':'copper'):(heat>.41?'plasma':'copper');
+    return h('ellipse',{key:i,cx:x,cy:y,rx:r*1.34,ry:r*.71,
+      transform:'rotate('+(angle*180/Math.PI+16)+' '+x+' '+y+')',
+      fill:fill(color),opacity:.21+heat*.48});
+  });
+  const rims=Array.from({length:35},(_,i)=>{
+    const angle=seed(i+992)*TAU;
+    const reach=56+seed(i+407)*143;
+    const x=Math.cos(angle)*reach,y=Math.sin(angle)*reach*.58;
+    const curl=(seed(i+514)-.5)*39;
+    const d='M'+(x*.32).toFixed(1)+' '+(y*.28).toFixed(1)+
+      ' Q'+(x*.60-y*.16+curl).toFixed(1)+' '+(y*.68+x*.13).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1);
+    return h('path',{key:i,d,fill:'none',stroke:fill(i%3?'ember':'ion'),strokeWidth:1.1+seed(i+81)*3.05,opacity:.12+seed(i+19)*.35});
+  });
+  return h('g',{filter:'url(#'+id('ripples')+')'},...clouds,...rims);
+}
+
 function polarJet(sign,fill,animated){
   const strands=Array.from({length:13},(_,index)=>{
     const fan=index-6;
@@ -84,6 +109,12 @@ export function StellarRemnant({prefix='remnant',animated=true,cover=false}){
   return h('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:cover?'0 0 1120 350':'366 0 754 350',role:'img',
     'aria-label':'A blue-white stellar core emits energy from both poles amid glowing ejecta and expanding shock fronts',className:'stellar-remnant'},
     h('defs',null,
+      h('filter',{id:id('ripples'),filterUnits:'userSpaceOnUse',x:-275,y:-175,width:550,height:350,colorInterpolationFilters:'sRGB'},
+        h('feTurbulence',{type:'fractalNoise',baseFrequency:'.039 .054',numOctaves:3,seed:17,result:'folds'}),
+        h('feDisplacementMap',{in:'SourceGraphic',in2:'folds',scale:19,xChannelSelector:'R',yChannelSelector:'G'})),
+      gradient(id('plasma'),[[0,'#eae2f5',.72],[.17,'#afc8ff',.52],[.50,'#6c68c5',.26],[1,'#312b69',0]]),
+      gradient(id('copper'),[[0,'#ffe1bb',.57],[.22,'#e39172',.37],[.56,'#8c4866',.26],[1,'#542938',0]]),
+      gradient(id('ash'),[[0,'#c1b9ec',.48],[.24,'#666da0',.31],[.59,'#43426b',.20],[1,'#252344',0]]),
       gradient(id('blue'),[[0,'#cedeef',.37],[.18,'#91a4f4',.31],[.44,'#6373ae',.15],[1,'#313b73',0]]),
       gradient(id('warm'),[[0,'#efb58d',.44],[.30,'#996079',.24],[.69,'#522d51',.09],[1,'#321f47',0]]),
       gradient(id('core'),[[0,'#ffffff',1],[.10,'#f3faff',1],[.19,'#bae0ff',.86],[.38,'#8fa8ff',.55],[.70,'#827acf',.12],[1,'#615297',0]]),
@@ -98,17 +129,22 @@ export function StellarRemnant({prefix='remnant',animated=true,cover=false}){
       h('ellipse',{cx:15,cy:-5,rx:247,ry:93,fill:fill('blue'),opacity:.86}),
       h('ellipse',{cx:35,cy:-27,rx:172,ry:66,fill:fill('warm'),opacity:.38,transform:'rotate(26)'}),
       h('ellipse',{cx:-43,cy:15,rx:162,ry:59,fill:fill('blue'),opacity:.55,transform:'rotate(13)'}),
-      ...extent.map((scale,i)=>h('path',{key:i,d:shockPath(183*scale,i*1.6),fill:'none',stroke:fill(i%2?'ember':'ion'),strokeWidth:1.05,opacity:.45})),
-      ...extent.slice(0,3).map((scale,i)=>h('path',{key:'wave'+i,d:shockPath(183*scale,i*2),fill:'none',stroke:i%2?'#eab29d':'#c0d6fa',strokeWidth:1.2,opacity:0},
-        animated?h('animateTransform',{attributeName:'transform',type:'scale',values:'.25;1.3',dur:'7.8s',begin:(-i*2.6)+'s',repeatCount:'indefinite'}):null,
-        animated?animate('opacity','0;.62;.20;0',7.8,-i*2.6,'0;.18;.68;1'):null)),
+      ejectaCloud(id,fill),
+      ...extent.map((scale,i)=>h('path',{key:i,d:shockPath(183*scale,i*1.6),fill:'none',
+        stroke:fill(i%2?'ember':'ion'),strokeWidth:1.8,pathLength:100,
+        strokeDasharray:'16 3 9 19 13 6 10 24',strokeDashoffset:i*11,opacity:.38})),
+      ...extent.slice(0,3).map((scale,i)=>h('path',{key:'wave'+i,d:shockPath(183*scale,i*2),fill:'none',
+        stroke:fill(i%2?'ember':'ion'),strokeWidth:2.35,pathLength:100,strokeDasharray:'24 9 15 6 18 28',strokeDashoffset:i*18,opacity:0},
+        animated?h('animateTransform',{attributeName:'transform',type:'scale',values:'.29;.91;1.29',
+          keyTimes:'0;.50;1',dur:'7.8s',begin:(-i*2.6)+'s',repeatCount:'indefinite'}):null,
+        animated?animate('opacity','0;.74;.37;0',7.8,-i*2.6,'0;.19;.67;1'):null)),
       ...filaments,...dust,
       h('path',{d:'M-245 27C-140 19 -55 4 0 0S120-15 251-30L138-14 0 2-145 22Z',fill:fill('beam'),opacity:.62}),
       polarJet(1,fill,animated),polarJet(-1,fill,animated),
       h('circle',{r:51,fill:fill('core')},animated?animate('r','45;60;51;45',3.8,0,'0;.20;.60;1'):null),
       h('ellipse',{rx:10,ry:15,fill:fill('core'),opacity:.97}),
       h('circle',{r:6.1,fill:'#d0e8ff',opacity:.52},animated?animate('r','5;9;6;5',3.8,0,'0;.20;.60;1'):null),
-      h('path',{d:'M-21 0H21M0-16V16',stroke:'#fff4eb',strokeWidth:1,opacity:.72}),
+      h('path',{d:'M-21 0Q-6-1 0-2Q6-1 21 0Q6 1 0 2Q-6 1-21 0Z',fill:'#fff5ed',opacity:.55}),
       h('circle',{r:4.3,fill:'#fffdf6'},animated?animate('r','3.7;5.5;4.3;3.7',3.8,0,'0;.20;.60;1'):null)),
     cover?h('g',{fontFamily:'system-ui,sans-serif'},
       h('text',{x:55,y:162,fill:'#f4f1fb',fontSize:44,fontWeight:550},'STILL CREATING'),
