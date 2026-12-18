@@ -52,6 +52,18 @@ footer p+p{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.letter{transform:none!important;opacity:1!important}}
 @media(max-width:600px){.exhibit{padding-bottom:5px}.exhibit h2{font-size:clamp(2rem,8.5vw,3rem)}}
 
+ .activity-section .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.activity-section{padding-block-end:clamp(40px,13svh,130px)}
+.language-section{min-height:78svh;display:grid;align-items:center;padding:clamp(28px,7vw,96px);background:radial-gradient(ellipse at 70% 44%,#121625,#06070d 60%,#030306);position:relative}
+.language-frame{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,4vw,54px);align-items:center;width:min(1110px,100%);margin:auto}
+.language-frame h2{font:500 clamp(2rem,5vw,4rem)/1.05 system-ui,sans-serif;text-transform:none;letter-spacing:-.06em;margin-bottom:.75rem}
+.language-frame p{color:#b8bfd0;font-size:.89rem}
+.language-values{padding:0;margin:1.5rem 0 0;list-style:none;max-width:520px}
+.language-values li{display:grid;grid-template-columns:minmax(94px,1fr) 1.2fr 52px;gap:.6rem;align-items:center;border-top:1px solid #253048;padding:.72rem 0;font-size:.86rem}
+.language-values li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.language-values meter{width:100%;height:8px;accent-color:#87cddd}
+.language-sphere{width:100%;height:auto}
+@media(max-width:700px){.language-frame{grid-template-columns:1fr}.language-section{min-height:0}.language-sphere{max-height:34vh}}
 </style>
 <link rel="stylesheet" href="cosmogenesis/exhibition.css">
 <link rel="stylesheet" href="cosmogenesis/chronos.css">
@@ -118,7 +130,17 @@ footer p+p{margin-top:6px}
 <details><summary>Inspection gateway</summary><p>The gateway checks the editor identity and forwards allowlisted read-only tool calls over loopback.</p></details>
 <details><summary>Unreal Editor</summary><p>The native MCP plugin exposes editor toolsets. The repository reports discovery of the read-only world-state extension. Scene, Blueprint, and gameplay acceptance remain in progress.</p></details>
 </div></section>
-<section class="chapter shell further cosmic-web" id="cosmic-web" aria-labelledby="cosmic-web-title"><div class="exhibit"><h2 id="cosmic-web-title">The cosmic web</h2><p>Contribution Universe · one point per day.</p><p id="period">279 public contributions · 2025-12-19 through 2026-12-18 UTC.</p><p id="details">18 public repositories · 0 stars · snapshot 2026-12-18 UTC.</p><label for="day">Inspect a calendar day</label> <input id="day" type="range" min="0" max="364" value="364"> <output id="day-value" for="day"></output><p><a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">Public GitHub calendar ↗</a></p></div></section>
+<section class="chapter shell activity-section" id="cosmic-web" aria-labelledby="cosmic-web-title">
+<div class="exhibit"><h2 id="cosmic-web-title" class="sr-only">GitHub contribution activity</h2>
+<p id="period">318 public contributions · 2025-12-19 through 2026-12-18 UTC.</p>
+<label for="day">Explore a day</label> <input id="day" type="range" min="0" max="364" value="364"> <output id="day-value" for="day"></output>
+<p><a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">GitHub contribution calendar ↗</a></p></div></section>
+<section class="language-section" id="languages" aria-labelledby="languages-title"><div class="language-frame">
+<div><h2 id="languages-title">Languages I use</h2><p>Share of code bytes across owned public repositories.</p>
+<ul class="language-values" id="language-values"><li><span>Python</span><meter min="0" max="100" value="62.86" aria-label="Python percentage"></meter><span>62.9%</span></li><li><span>JavaScript</span><meter min="0" max="100" value="18.33" aria-label="JavaScript percentage"></meter><span>18.3%</span></li><li><span>CSS</span><meter min="0" max="100" value="5.29" aria-label="CSS percentage"></meter><span>5.3%</span></li><li><span>HTML</span><meter min="0" max="100" value="4.49" aria-label="HTML percentage"></meter><span>4.5%</span></li><li><span>Rust</span><meter min="0" max="100" value="2.77" aria-label="Rust percentage"></meter><span>2.8%</span></li></ul></div>
+<svg class="language-sphere" viewBox="0 0 480 270" aria-hidden="true"><defs><radialGradient id="language-dust"><stop stop-color="#333a68" stop-opacity=".62"/><stop offset="1" stop-color="#0a0b16" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="240" cy="135" rx="223" ry="130" fill="url(#language-dust)"/><g id="language-orbits" transform="translate(240 135) rotate(-23)"></g><circle cx="240" cy="135" r="4" fill="#dceeff"/></svg>
+</div></section>
 <section class="chapter shell further multiverse" id="multiverse" aria-labelledby="multiverse-title"><div class="exhibit"><h2 id="multiverse-title">Multiverse</h2><p>Three project worlds with different engineering problems.</p><ul class="evidence worlds"><li><a href="https://github.com/abhishekbruno/unreal-game-dev-sdk">Unreal Game Development SDK</a><span>Rust tooling, capability tracking, and guarded editor workflows.</span></li><li><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Experimental Windows workspace for local desktop sessions.</span></li><li><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive React and Three.js presentation.</span></li></ul></div></section>
 <section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title"><div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Get in touch through the portfolio ↗</a></div></section>
 </main>
@@ -236,28 +258,82 @@ function blackHole(x,y,radius,t,intensity){
 }
 
 const chapters=[...document.querySelectorAll('.chapter')];
-const days=[{"date":"2025-12-19","count":0},{"date":"2025-12-20","count":0},{"date":"2025-12-21","count":0},{"date":"2025-12-22","count":0},{"date":"2025-12-23","count":0},{"date":"2025-12-24","count":0},{"date":"2025-12-25","count":0},{"date":"2025-12-26","count":0},{"date":"2025-12-27","count":0},{"date":"2025-12-28","count":0},{"date":"2025-12-29","count":0},{"date":"2025-12-30","count":0},{"date":"2025-12-31","count":0},{"date":"2026-01-01","count":0},{"date":"2026-01-02","count":0},{"date":"2026-01-03","count":0},{"date":"2026-01-04","count":0},{"date":"2026-01-05","count":0},{"date":"2026-01-06","count":0},{"date":"2026-01-07","count":0},{"date":"2026-01-08","count":0},{"date":"2026-01-09","count":0},{"date":"2026-01-10","count":0},{"date":"2026-01-11","count":0},{"date":"2026-01-12","count":0},{"date":"2026-01-13","count":0},{"date":"2026-01-14","count":0},{"date":"2026-01-15","count":0},{"date":"2026-01-16","count":0},{"date":"2026-01-17","count":0},{"date":"2026-01-18","count":0},{"date":"2026-01-19","count":0},{"date":"2026-01-20","count":0},{"date":"2026-01-21","count":0},{"date":"2026-01-22","count":0},{"date":"2026-01-23","count":0},{"date":"2026-01-24","count":0},{"date":"2026-01-25","count":0},{"date":"2026-01-26","count":5},{"date":"2026-01-27","count":2},{"date":"2026-01-28","count":1},{"date":"2026-01-29","count":4},{"date":"2026-01-30","count":2},{"date":"2026-01-31","count":0},{"date":"2026-02-01","count":0},{"date":"2026-02-02","count":0},{"date":"2026-02-03","count":0},{"date":"2026-02-04","count":0},{"date":"2026-02-05","count":0},{"date":"2026-02-06","count":0},{"date":"2026-02-07","count":5},{"date":"2026-02-08","count":0},{"date":"2026-02-09","count":0},{"date":"2026-02-10","count":0},{"date":"2026-02-11","count":0},{"date":"2026-02-12","count":0},{"date":"2026-02-13","count":0},{"date":"2026-02-14","count":0},{"date":"2026-02-15","count":0},{"date":"2026-02-16","count":0},{"date":"2026-02-17","count":0},{"date":"2026-02-18","count":0},{"date":"2026-02-19","count":0},{"date":"2026-02-20","count":0},{"date":"2026-02-21","count":0},{"date":"2026-02-22","count":0},{"date":"2026-02-23","count":0},{"date":"2026-02-24","count":0},{"date":"2026-02-25","count":0},{"date":"2026-02-26","count":0},{"date":"2026-02-27","count":0},{"date":"2026-02-28","count":0},{"date":"2026-03-01","count":0},{"date":"2026-03-02","count":0},{"date":"2026-03-03","count":0},{"date":"2026-03-04","count":0},{"date":"2026-03-05","count":0},{"date":"2026-03-06","count":0},{"date":"2026-03-07","count":0},{"date":"2026-03-08","count":0},{"date":"2026-03-09","count":0},{"date":"2026-03-10","count":0},{"date":"2026-03-11","count":0},{"date":"2026-03-12","count":0},{"date":"2026-03-13","count":0},{"date":"2026-03-14","count":0},{"date":"2026-03-15","count":0},{"date":"2026-03-16","count":0},{"date":"2026-03-17","count":0},{"date":"2026-03-18","count":0},{"date":"2026-03-19","count":0},{"date":"2026-03-20","count":0},{"date":"2026-03-21","count":0},{"date":"2026-03-22","count":0},{"date":"2026-03-23","count":2},{"date":"2026-03-24","count":2},{"date":"2026-03-25","count":0},{"date":"2026-03-26","count":0},{"date":"2026-03-27","count":2},{"date":"2026-03-28","count":0},{"date":"2026-03-29","count":0},{"date":"2026-03-30","count":0},{"date":"2026-03-31","count":0},{"date":"2026-04-01","count":0},{"date":"2026-04-02","count":0},{"date":"2026-04-03","count":0},{"date":"2026-04-04","count":0},{"date":"2026-04-05","count":0},{"date":"2026-04-06","count":0},{"date":"2026-04-07","count":0},{"date":"2026-04-08","count":0},{"date":"2026-04-09","count":0},{"date":"2026-04-10","count":0},{"date":"2026-04-11","count":0},{"date":"2026-04-12","count":0},{"date":"2026-04-13","count":0},{"date":"2026-04-14","count":0},{"date":"2026-04-15","count":0},{"date":"2026-04-16","count":1},{"date":"2026-04-17","count":0},{"date":"2026-04-18","count":0},{"date":"2026-04-19","count":0},{"date":"2026-04-20","count":0},{"date":"2026-04-21","count":0},{"date":"2026-04-22","count":0},{"date":"2026-04-23","count":0},{"date":"2026-04-24","count":0},{"date":"2026-04-25","count":0},{"date":"2026-04-26","count":0},{"date":"2026-04-27","count":0},{"date":"2026-04-28","count":0},{"date":"2026-04-29","count":0},{"date":"2026-04-30","count":0},{"date":"2026-05-01","count":0},{"date":"2026-05-02","count":0},{"date":"2026-05-03","count":0},{"date":"2026-05-04","count":0},{"date":"2026-05-05","count":0},{"date":"2026-05-06","count":0},{"date":"2026-05-07","count":0},{"date":"2026-05-08","count":0},{"date":"2026-05-09","count":0},{"date":"2026-05-10","count":0},{"date":"2026-05-11","count":0},{"date":"2026-05-12","count":0},{"date":"2026-05-13","count":0},{"date":"2026-05-14","count":0},{"date":"2026-05-15","count":0},{"date":"2026-05-16","count":0},{"date":"2026-05-17","count":0},{"date":"2026-05-18","count":0},{"date":"2026-05-19","count":0},{"date":"2026-05-20","count":0},{"date":"2026-05-21","count":0},{"date":"2026-05-22","count":0},{"date":"2026-05-23","count":0},{"date":"2026-05-24","count":0},{"date":"2026-05-25","count":0},{"date":"2026-05-26","count":0},{"date":"2026-05-27","count":0},{"date":"2026-05-28","count":0},{"date":"2026-05-29","count":0},{"date":"2026-05-30","count":0},{"date":"2026-05-31","count":0},{"date":"2026-06-01","count":0},{"date":"2026-06-02","count":0},{"date":"2026-06-03","count":0},{"date":"2026-06-04","count":0},{"date":"2026-06-05","count":0},{"date":"2026-06-06","count":0},{"date":"2026-06-07","count":0},{"date":"2026-06-08","count":0},{"date":"2026-06-09","count":0},{"date":"2026-06-10","count":0},{"date":"2026-06-11","count":0},{"date":"2026-06-12","count":0},{"date":"2026-06-13","count":0},{"date":"2026-06-14","count":0},{"date":"2026-06-15","count":0},{"date":"2026-06-16","count":0},{"date":"2026-06-17","count":0},{"date":"2026-06-18","count":0},{"date":"2026-06-19","count":0},{"date":"2026-06-20","count":0},{"date":"2026-06-21","count":0},{"date":"2026-06-22","count":0},{"date":"2026-06-23","count":0},{"date":"2026-06-24","count":0},{"date":"2026-06-25","count":0},{"date":"2026-06-26","count":0},{"date":"2026-06-27","count":0},{"date":"2026-06-28","count":0},{"date":"2026-06-29","count":0},{"date":"2026-06-30","count":0},{"date":"2026-07-01","count":0},{"date":"2026-07-02","count":0},{"date":"2026-07-03","count":0},{"date":"2026-07-04","count":0},{"date":"2026-07-05","count":0},{"date":"2026-07-06","count":0},{"date":"2026-07-07","count":0},{"date":"2026-07-08","count":0},{"date":"2026-07-09","count":0},{"date":"2026-07-10","count":0},{"date":"2026-07-11","count":0},{"date":"2026-07-12","count":0},{"date":"2026-07-13","count":0},{"date":"2026-07-14","count":0},{"date":"2026-07-15","count":0},{"date":"2026-07-16","count":0},{"date":"2026-07-17","count":0},{"date":"2026-07-18","count":0},{"date":"2026-07-19","count":0},{"date":"2026-07-20","count":0},{"date":"2026-07-21","count":0},{"date":"2026-07-22","count":0},{"date":"2026-07-23","count":0},{"date":"2026-07-24","count":0},{"date":"2026-07-25","count":0},{"date":"2026-07-26","count":0},{"date":"2026-07-27","count":0},{"date":"2026-07-28","count":0},{"date":"2026-07-29","count":0},{"date":"2026-07-30","count":0},{"date":"2026-07-31","count":0},{"date":"2026-08-01","count":0},{"date":"2026-08-02","count":0},{"date":"2026-08-03","count":0},{"date":"2026-08-04","count":0},{"date":"2026-08-05","count":0},{"date":"2026-08-06","count":0},{"date":"2026-08-07","count":0},{"date":"2026-08-08","count":0},{"date":"2026-08-09","count":0},{"date":"2026-08-10","count":0},{"date":"2026-08-11","count":0},{"date":"2026-08-12","count":0},{"date":"2026-08-13","count":0},{"date":"2026-08-14","count":0},{"date":"2026-08-15","count":0},{"date":"2026-08-16","count":0},{"date":"2026-08-17","count":0},{"date":"2026-08-18","count":0},{"date":"2026-08-19","count":0},{"date":"2026-08-20","count":0},{"date":"2026-08-21","count":0},{"date":"2026-08-22","count":0},{"date":"2026-08-23","count":0},{"date":"2026-08-24","count":0},{"date":"2026-08-25","count":0},{"date":"2026-08-26","count":0},{"date":"2026-08-27","count":0},{"date":"2026-08-28","count":0},{"date":"2026-08-29","count":0},{"date":"2026-08-30","count":0},{"date":"2026-08-31","count":0},{"date":"2026-09-01","count":0},{"date":"2026-09-02","count":0},{"date":"2026-09-03","count":0},{"date":"2026-09-04","count":0},{"date":"2026-09-05","count":0},{"date":"2026-09-06","count":0},{"date":"2026-09-07","count":0},{"date":"2026-09-08","count":0},{"date":"2026-09-09","count":0},{"date":"2026-09-10","count":0},{"date":"2026-09-11","count":0},{"date":"2026-09-12","count":0},{"date":"2026-09-13","count":0},{"date":"2026-09-14","count":0},{"date":"2026-09-15","count":0},{"date":"2026-09-16","count":0},{"date":"2026-09-17","count":0},{"date":"2026-09-18","count":0},{"date":"2026-09-19","count":0},{"date":"2026-09-20","count":0},{"date":"2026-09-21","count":0},{"date":"2026-09-22","count":0},{"date":"2026-09-23","count":0},{"date":"2026-09-24","count":0},{"date":"2026-09-25","count":0},{"date":"2026-09-26","count":0},{"date":"2026-09-27","count":0},{"date":"2026-09-28","count":0},{"date":"2026-09-29","count":0},{"date":"2026-09-30","count":0},{"date":"2026-10-01","count":1},{"date":"2026-10-02","count":2},{"date":"2026-10-03","count":2},{"date":"2026-10-04","count":0},{"date":"2026-10-05","count":0},{"date":"2026-10-06","count":0},{"date":"2026-10-07","count":0},{"date":"2026-10-08","count":0},{"date":"2026-10-09","count":0},{"date":"2026-10-10","count":0},{"date":"2026-10-11","count":0},{"date":"2026-10-12","count":0},{"date":"2026-10-13","count":0},{"date":"2026-10-14","count":0},{"date":"2026-10-15","count":0},{"date":"2026-10-16","count":0},{"date":"2026-10-17","count":0},{"date":"2026-10-18","count":0},{"date":"2026-10-19","count":0},{"date":"2026-10-20","count":1},{"date":"2026-10-21","count":1},{"date":"2026-10-22","count":0},{"date":"2026-10-23","count":0},{"date":"2026-10-24","count":0},{"date":"2026-10-25","count":3},{"date":"2026-10-26","count":0},{"date":"2026-10-27","count":3},{"date":"2026-10-28","count":2},{"date":"2026-10-29","count":0},{"date":"2026-10-30","count":0},{"date":"2026-10-31","count":0},{"date":"2026-11-01","count":3},{"date":"2026-11-02","count":6},{"date":"2026-11-03","count":14},{"date":"2026-11-04","count":6},{"date":"2026-11-05","count":0},{"date":"2026-11-06","count":0},{"date":"2026-11-07","count":0},{"date":"2026-11-08","count":0},{"date":"2026-11-09","count":0},{"date":"2026-11-10","count":0},{"date":"2026-11-11","count":0},{"date":"2026-11-12","count":0},{"date":"2026-11-13","count":5},{"date":"2026-11-14","count":1},{"date":"2026-11-15","count":1},{"date":"2026-11-16","count":2},{"date":"2026-11-17","count":0},{"date":"2026-11-18","count":0},{"date":"2026-11-19","count":0},{"date":"2026-11-20","count":1},{"date":"2026-11-21","count":21},{"date":"2026-11-22","count":9},{"date":"2026-11-23","count":2},{"date":"2026-11-24","count":3},{"date":"2026-11-25","count":1},{"date":"2026-11-26","count":0},{"date":"2026-11-27","count":1},{"date":"2026-11-28","count":0},{"date":"2026-11-29","count":6},{"date":"2026-11-30","count":0},{"date":"2026-12-01","count":0},{"date":"2026-12-02","count":0},{"date":"2026-12-03","count":6},{"date":"2026-12-04","count":1},{"date":"2026-12-05","count":4},{"date":"2026-12-06","count":0},{"date":"2026-12-07","count":11},{"date":"2026-12-08","count":71},{"date":"2026-12-09","count":6},{"date":"2026-12-10","count":0},{"date":"2026-12-11","count":0},{"date":"2026-12-12","count":12},{"date":"2026-12-13","count":1},{"date":"2026-12-14","count":17},{"date":"2026-12-15","count":5},{"date":"2026-12-16","count":12},{"date":"2026-12-17","count":8},{"date":"2026-12-18","count":2}];
+const days=[{"date":"2025-12-19","count":0},{"date":"2025-12-20","count":0},{"date":"2025-12-21","count":0},{"date":"2025-12-22","count":0},{"date":"2025-12-23","count":0},{"date":"2025-12-24","count":0},{"date":"2025-12-25","count":0},{"date":"2025-12-26","count":0},{"date":"2025-12-27","count":0},{"date":"2025-12-28","count":0},{"date":"2025-12-29","count":0},{"date":"2025-12-30","count":0},{"date":"2025-12-31","count":0},{"date":"2026-01-01","count":0},{"date":"2026-01-02","count":0},{"date":"2026-01-03","count":0},{"date":"2026-01-04","count":0},{"date":"2026-01-05","count":0},{"date":"2026-01-06","count":0},{"date":"2026-01-07","count":0},{"date":"2026-01-08","count":0},{"date":"2026-01-09","count":0},{"date":"2026-01-10","count":0},{"date":"2026-01-11","count":0},{"date":"2026-01-12","count":0},{"date":"2026-01-13","count":0},{"date":"2026-01-14","count":0},{"date":"2026-01-15","count":0},{"date":"2026-01-16","count":0},{"date":"2026-01-17","count":0},{"date":"2026-01-18","count":0},{"date":"2026-01-19","count":0},{"date":"2026-01-20","count":0},{"date":"2026-01-21","count":0},{"date":"2026-01-22","count":0},{"date":"2026-01-23","count":0},{"date":"2026-01-24","count":0},{"date":"2026-01-25","count":0},{"date":"2026-01-26","count":5},{"date":"2026-01-27","count":2},{"date":"2026-01-28","count":1},{"date":"2026-01-29","count":4},{"date":"2026-01-30","count":2},{"date":"2026-01-31","count":0},{"date":"2026-02-01","count":0},{"date":"2026-02-02","count":0},{"date":"2026-02-03","count":0},{"date":"2026-02-04","count":0},{"date":"2026-02-05","count":0},{"date":"2026-02-06","count":0},{"date":"2026-02-07","count":5},{"date":"2026-02-08","count":0},{"date":"2026-02-09","count":0},{"date":"2026-02-10","count":0},{"date":"2026-02-11","count":0},{"date":"2026-02-12","count":0},{"date":"2026-02-13","count":0},{"date":"2026-02-14","count":0},{"date":"2026-02-15","count":0},{"date":"2026-02-16","count":0},{"date":"2026-02-17","count":0},{"date":"2026-02-18","count":0},{"date":"2026-02-19","count":0},{"date":"2026-02-20","count":0},{"date":"2026-02-21","count":0},{"date":"2026-02-22","count":0},{"date":"2026-02-23","count":0},{"date":"2026-02-24","count":0},{"date":"2026-02-25","count":0},{"date":"2026-02-26","count":0},{"date":"2026-02-27","count":0},{"date":"2026-02-28","count":0},{"date":"2026-03-01","count":0},{"date":"2026-03-02","count":0},{"date":"2026-03-03","count":0},{"date":"2026-03-04","count":0},{"date":"2026-03-05","count":0},{"date":"2026-03-06","count":0},{"date":"2026-03-07","count":0},{"date":"2026-03-08","count":0},{"date":"2026-03-09","count":0},{"date":"2026-03-10","count":0},{"date":"2026-03-11","count":0},{"date":"2026-03-12","count":0},{"date":"2026-03-13","count":0},{"date":"2026-03-14","count":0},{"date":"2026-03-15","count":0},{"date":"2026-03-16","count":0},{"date":"2026-03-17","count":0},{"date":"2026-03-18","count":0},{"date":"2026-03-19","count":0},{"date":"2026-03-20","count":0},{"date":"2026-03-21","count":0},{"date":"2026-03-22","count":0},{"date":"2026-03-23","count":2},{"date":"2026-03-24","count":2},{"date":"2026-03-25","count":0},{"date":"2026-03-26","count":0},{"date":"2026-03-27","count":2},{"date":"2026-03-28","count":0},{"date":"2026-03-29","count":0},{"date":"2026-03-30","count":0},{"date":"2026-03-31","count":0},{"date":"2026-04-01","count":0},{"date":"2026-04-02","count":0},{"date":"2026-04-03","count":0},{"date":"2026-04-04","count":0},{"date":"2026-04-05","count":0},{"date":"2026-04-06","count":0},{"date":"2026-04-07","count":0},{"date":"2026-04-08","count":0},{"date":"2026-04-09","count":0},{"date":"2026-04-10","count":0},{"date":"2026-04-11","count":0},{"date":"2026-04-12","count":0},{"date":"2026-04-13","count":0},{"date":"2026-04-14","count":0},{"date":"2026-04-15","count":0},{"date":"2026-04-16","count":1},{"date":"2026-04-17","count":0},{"date":"2026-04-18","count":0},{"date":"2026-04-19","count":0},{"date":"2026-04-20","count":0},{"date":"2026-04-21","count":0},{"date":"2026-04-22","count":0},{"date":"2026-04-23","count":0},{"date":"2026-04-24","count":0},{"date":"2026-04-25","count":0},{"date":"2026-04-26","count":0},{"date":"2026-04-27","count":0},{"date":"2026-04-28","count":0},{"date":"2026-04-29","count":0},{"date":"2026-04-30","count":0},{"date":"2026-05-01","count":0},{"date":"2026-05-02","count":0},{"date":"2026-05-03","count":0},{"date":"2026-05-04","count":0},{"date":"2026-05-05","count":0},{"date":"2026-05-06","count":0},{"date":"2026-05-07","count":0},{"date":"2026-05-08","count":0},{"date":"2026-05-09","count":0},{"date":"2026-05-10","count":0},{"date":"2026-05-11","count":0},{"date":"2026-05-12","count":0},{"date":"2026-05-13","count":0},{"date":"2026-05-14","count":0},{"date":"2026-05-15","count":0},{"date":"2026-05-16","count":0},{"date":"2026-05-17","count":0},{"date":"2026-05-18","count":0},{"date":"2026-05-19","count":0},{"date":"2026-05-20","count":0},{"date":"2026-05-21","count":0},{"date":"2026-05-22","count":0},{"date":"2026-05-23","count":0},{"date":"2026-05-24","count":0},{"date":"2026-05-25","count":0},{"date":"2026-05-26","count":0},{"date":"2026-05-27","count":0},{"date":"2026-05-28","count":0},{"date":"2026-05-29","count":0},{"date":"2026-05-30","count":0},{"date":"2026-05-31","count":0},{"date":"2026-06-01","count":0},{"date":"2026-06-02","count":0},{"date":"2026-06-03","count":0},{"date":"2026-06-04","count":0},{"date":"2026-06-05","count":0},{"date":"2026-06-06","count":0},{"date":"2026-06-07","count":0},{"date":"2026-06-08","count":0},{"date":"2026-06-09","count":0},{"date":"2026-06-10","count":0},{"date":"2026-06-11","count":0},{"date":"2026-06-12","count":0},{"date":"2026-06-13","count":0},{"date":"2026-06-14","count":0},{"date":"2026-06-15","count":0},{"date":"2026-06-16","count":0},{"date":"2026-06-17","count":0},{"date":"2026-06-18","count":0},{"date":"2026-06-19","count":0},{"date":"2026-06-20","count":0},{"date":"2026-06-21","count":0},{"date":"2026-06-22","count":0},{"date":"2026-06-23","count":0},{"date":"2026-06-24","count":0},{"date":"2026-06-25","count":0},{"date":"2026-06-26","count":0},{"date":"2026-06-27","count":0},{"date":"2026-06-28","count":0},{"date":"2026-06-29","count":0},{"date":"2026-06-30","count":0},{"date":"2026-07-01","count":0},{"date":"2026-07-02","count":0},{"date":"2026-07-03","count":0},{"date":"2026-07-04","count":0},{"date":"2026-07-05","count":0},{"date":"2026-07-06","count":0},{"date":"2026-07-07","count":0},{"date":"2026-07-08","count":0},{"date":"2026-07-09","count":0},{"date":"2026-07-10","count":0},{"date":"2026-07-11","count":0},{"date":"2026-07-12","count":0},{"date":"2026-07-13","count":0},{"date":"2026-07-14","count":0},{"date":"2026-07-15","count":0},{"date":"2026-07-16","count":0},{"date":"2026-07-17","count":0},{"date":"2026-07-18","count":0},{"date":"2026-07-19","count":0},{"date":"2026-07-20","count":0},{"date":"2026-07-21","count":0},{"date":"2026-07-22","count":0},{"date":"2026-07-23","count":0},{"date":"2026-07-24","count":0},{"date":"2026-07-25","count":0},{"date":"2026-07-26","count":0},{"date":"2026-07-27","count":0},{"date":"2026-07-28","count":0},{"date":"2026-07-29","count":0},{"date":"2026-07-30","count":0},{"date":"2026-07-31","count":0},{"date":"2026-08-01","count":0},{"date":"2026-08-02","count":0},{"date":"2026-08-03","count":0},{"date":"2026-08-04","count":0},{"date":"2026-08-05","count":0},{"date":"2026-08-06","count":0},{"date":"2026-08-07","count":0},{"date":"2026-08-08","count":0},{"date":"2026-08-09","count":0},{"date":"2026-08-10","count":0},{"date":"2026-08-11","count":0},{"date":"2026-08-12","count":0},{"date":"2026-08-13","count":0},{"date":"2026-08-14","count":0},{"date":"2026-08-15","count":0},{"date":"2026-08-16","count":0},{"date":"2026-08-17","count":0},{"date":"2026-08-18","count":0},{"date":"2026-08-19","count":0},{"date":"2026-08-20","count":0},{"date":"2026-08-21","count":0},{"date":"2026-08-22","count":0},{"date":"2026-08-23","count":0},{"date":"2026-08-24","count":0},{"date":"2026-08-25","count":0},{"date":"2026-08-26","count":0},{"date":"2026-08-27","count":0},{"date":"2026-08-28","count":0},{"date":"2026-08-29","count":0},{"date":"2026-08-30","count":0},{"date":"2026-08-31","count":0},{"date":"2026-09-01","count":0},{"date":"2026-09-02","count":0},{"date":"2026-09-03","count":0},{"date":"2026-09-04","count":0},{"date":"2026-09-05","count":0},{"date":"2026-09-06","count":0},{"date":"2026-09-07","count":0},{"date":"2026-09-08","count":0},{"date":"2026-09-09","count":0},{"date":"2026-09-10","count":0},{"date":"2026-09-11","count":0},{"date":"2026-09-12","count":0},{"date":"2026-09-13","count":0},{"date":"2026-09-14","count":0},{"date":"2026-09-15","count":0},{"date":"2026-09-16","count":0},{"date":"2026-09-17","count":0},{"date":"2026-09-18","count":0},{"date":"2026-09-19","count":0},{"date":"2026-09-20","count":0},{"date":"2026-09-21","count":0},{"date":"2026-09-22","count":0},{"date":"2026-09-23","count":0},{"date":"2026-09-24","count":0},{"date":"2026-09-25","count":0},{"date":"2026-09-26","count":0},{"date":"2026-09-27","count":0},{"date":"2026-09-28","count":0},{"date":"2026-09-29","count":0},{"date":"2026-09-30","count":0},{"date":"2026-10-01","count":1},{"date":"2026-10-02","count":2},{"date":"2026-10-03","count":2},{"date":"2026-10-04","count":0},{"date":"2026-10-05","count":0},{"date":"2026-10-06","count":0},{"date":"2026-10-07","count":0},{"date":"2026-10-08","count":0},{"date":"2026-10-09","count":0},{"date":"2026-10-10","count":0},{"date":"2026-10-11","count":0},{"date":"2026-10-12","count":0},{"date":"2026-10-13","count":0},{"date":"2026-10-14","count":0},{"date":"2026-10-15","count":0},{"date":"2026-10-16","count":0},{"date":"2026-10-17","count":0},{"date":"2026-10-18","count":0},{"date":"2026-10-19","count":0},{"date":"2026-10-20","count":1},{"date":"2026-10-21","count":1},{"date":"2026-10-22","count":0},{"date":"2026-10-23","count":0},{"date":"2026-10-24","count":0},{"date":"2026-10-25","count":3},{"date":"2026-10-26","count":0},{"date":"2026-10-27","count":3},{"date":"2026-10-28","count":2},{"date":"2026-10-29","count":0},{"date":"2026-10-30","count":0},{"date":"2026-10-31","count":0},{"date":"2026-11-01","count":3},{"date":"2026-11-02","count":6},{"date":"2026-11-03","count":14},{"date":"2026-11-04","count":6},{"date":"2026-11-05","count":0},{"date":"2026-11-06","count":0},{"date":"2026-11-07","count":0},{"date":"2026-11-08","count":0},{"date":"2026-11-09","count":0},{"date":"2026-11-10","count":0},{"date":"2026-11-11","count":0},{"date":"2026-11-12","count":0},{"date":"2026-11-13","count":5},{"date":"2026-11-14","count":1},{"date":"2026-11-15","count":1},{"date":"2026-11-16","count":2},{"date":"2026-11-17","count":0},{"date":"2026-11-18","count":0},{"date":"2026-11-19","count":0},{"date":"2026-11-20","count":1},{"date":"2026-11-21","count":21},{"date":"2026-11-22","count":9},{"date":"2026-11-23","count":2},{"date":"2026-11-24","count":3},{"date":"2026-11-25","count":1},{"date":"2026-11-26","count":0},{"date":"2026-11-27","count":1},{"date":"2026-11-28","count":0},{"date":"2026-11-29","count":6},{"date":"2026-11-30","count":0},{"date":"2026-12-01","count":0},{"date":"2026-12-02","count":0},{"date":"2026-12-03","count":6},{"date":"2026-12-04","count":1},{"date":"2026-12-05","count":4},{"date":"2026-12-06","count":0},{"date":"2026-12-07","count":11},{"date":"2026-12-08","count":71},{"date":"2026-12-09","count":6},{"date":"2026-12-10","count":0},{"date":"2026-12-11","count":0},{"date":"2026-12-12","count":12},{"date":"2026-12-13","count":1},{"date":"2026-12-14","count":17},{"date":"2026-12-15","count":5},{"date":"2026-12-16","count":12},{"date":"2026-12-17","count":8},{"date":"2026-12-18","count":41}];
 const dayInput=document.querySelector('#day');
 function reportDay(){
   const day=days[Number(dayInput.value)];
   document.querySelector('#day-value').value=day.date+' UTC · '+day.count+' contributions';
 }
-dayInput.addEventListener('input',reportDay);
+dayInput.addEventListener('input',()=>{reportDay();request();});
 reportDay();
+const dataURL='https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/data/';
+const refreshInterval=5*60*60*1000;
+let lastPublicCheck=-Infinity;
+const languageColors=['#7dddf2','#ffc88e','#cbaef7','#91c4ac','#a1bafb'];
+
+function drawLanguageOrbits(){
+  const svg=document.querySelector('#language-orbits');
+  svg.replaceChildren();
+  document.querySelectorAll('#language-values meter').forEach((meter,i)=>{
+    for(const track of [true,false]){
+      const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      ring.setAttribute('rx',String(60+i*29));
+      ring.setAttribute('ry',String(22+i*11));
+      ring.setAttribute('pathLength','100');
+      ring.setAttribute('fill','none');
+      ring.setAttribute('stroke',languageColors[i]);
+      if(track)ring.setAttribute('opacity','.19');
+      else{
+        ring.setAttribute('stroke-width','2.4');
+        ring.setAttribute('stroke-linecap','round');
+        ring.setAttribute('stroke-dasharray',meter.value+' 100');
+      }
+      svg.append(ring);
+    }
+  });
+}
+drawLanguageOrbits();
+
+function refreshPublicData(){
+  if(location.protocol!=='https:'||document.hidden||Date.now()-lastPublicCheck<refreshInterval)return;
+  lastPublicCheck=Date.now();
+  const snapshot=name=>fetch(dataURL+name+'.json',{cache:'no-cache'}).then(response=>response.ok?response.json():null);
+  snapshot('contributions').then(data=>{
+    if(!Array.isArray(data?.days)||data.days.length!==365||!data.days.every(day=>
+      /^\d{4}-\d{2}-\d{2}$/.test(day.date)&&Number.isSafeInteger(day.count)&&day.count>=0))return;
+    const selected=days[Number(dayInput.value)].date;
+    const latest=Number(dayInput.value)===364;
+    days.splice(0,days.length,...data.days);
+    if(!latest)dayInput.value=Math.max(0,days.findIndex(day=>day.date===selected));
+    const total=days.reduce((count,day)=>count+day.count,0);
+    document.querySelector('#period').textContent=total+' public contributions · '+days[0].date+' through '+days.at(-1).date+' UTC.';
+    reportDay();request();
+  }).catch(()=>{});
+  snapshot('languages').then(data=>{
+    const entries=Object.entries(data?.bytes||{});
+    if(!entries.length||entries.some(([,value])=>!Number.isSafeInteger(value)||value<0))return;
+    const total=entries.reduce((sum,[,value])=>sum+value,0);
+    if(!total)return;
+    const rows=entries.filter(([,value])=>value>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const list=document.querySelector('#language-values');
+    list.replaceChildren(...rows.map(([name,value])=>{
+      const row=document.createElement('li'), label=document.createElement('span');
+      const meter=document.createElement('meter'), percent=document.createElement('span');
+      const share=100*value/total;
+      label.textContent=name;meter.max=100;meter.value=share;
+      meter.setAttribute('aria-label',name+' percentage');percent.textContent=share.toFixed(1)+'%';
+      row.append(label,meter,percent);return row;
+    }));
+    drawLanguageOrbits();
+  }).catch(()=>{});
+}
+refreshPublicData();
 if(location.protocol==='https:'){
-  fetch('https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/data/contributions.json')
-    .then(response=>response.ok?response.json():null)
-    .then(snapshot=>{
-      if(!Array.isArray(snapshot?.days)||snapshot.days.length!==365||!snapshot.days.every(day=>
-        /^\d{4}-\d{2}-\d{2}$/.test(day.date)&&Number.isSafeInteger(day.count)&&day.count>=0))return;
-      days.splice(0,days.length,...snapshot.days);
-      const total=days.reduce((count,day)=>count+day.count,0);
-      document.querySelector('#period').textContent=total+' public contributions · '+days[0].date+' through '+days.at(-1).date+' UTC.';
-      reportDay();request();
-    }).catch(()=>{});
+  setInterval(refreshPublicData,refreshInterval);
+  document.addEventListener('visibilitychange',refreshPublicData);
 }
 const falling=chapters.map((section,index)=>{
-  if(index===0||section.matches('.chronos,.antigravity'))return [];
+  if(index===0||section.matches('.chronos,.antigravity,.activity-section'))return [];
   const heading=section.querySelector('h2');
   heading.setAttribute('aria-label',heading.textContent.trim());
   const candidates=index===1?[...heading.children]:[];
@@ -460,6 +536,7 @@ function paint(time){
   if(state.chapter===3){canvas.style.visibility="hidden";return;}
   if(canvas.style.visibility)canvas.style.visibility="";
   const {chapter,progress}=state;
+  const activityVisible=chapter===5&&document.querySelector("#cosmic-web").getBoundingClientRect().bottom>0;
   const stationary=reduced.matches||paused;
   const delta=lastFrame?clip(time-lastFrame,0,34):16;
   lastFrame=time;
@@ -540,7 +617,7 @@ function paint(time){
   ctx.beginPath();
   // Once the letters resolve, keep the ambient stars and let the real text carry the name.
   const settledName=typographyAvailable&&solid===1;
-  for(let i=0;i<count;i+=settledName?6:1){
+  for(let i=0;i<(chapter===5?0:count);i+=settledName?6:1){
     const k=i*7;
     const angle=points[k], radius=points[k+1], z=points[k+2], strand=points[k+3];
     const speck=points[k+4], tint=points[k+5], interval=points[k+6];
@@ -609,8 +686,6 @@ function paint(time){
       alpha*=.37;
     }
     const color=tint>.982?6:tint>.87?5:tint>.70?4:tint>.52?3:tint>.26?2:1;
-    if(chapter===5&&i%4!==0)continue;
-    if(chapter===5)alpha*=.19;
     const key=color*5+Math.min(4,Math.floor(alpha*7));
     const j=i*2;
     const parallax=(z-.44)*size*.048;
@@ -640,17 +715,37 @@ function paint(time){
     ctx.fill();
   }
   ctx.globalAlpha=1;
-  if(chapter===5){
-    const colors=['#38374a','#61759b','#60c3e2','#d2f0ff','#ffb65c'];
-    const left=w*.09, horizontal=w*.82/52, gap=Math.min(21,h*.027);
+  if(chapter===5&&activityVisible){
+    const colors=['#3c435d','#8599bd','#84d2e9','#e0f5ff','#ffc78f'];
+    const left=w*.075, span=w*.85/52, gap=Math.min(24,h*.036);
+    const point=index=>{
+      const week=Math.floor(index/7);
+      return [left+week*span,h*.265+index%7*gap+Math.sin(week*.17)*gap*.95];
+    };
+    const selected=Number(dayInput.value);
+    let previous=-9;
+    ctx.strokeStyle='#85acc9';ctx.globalAlpha=.26;ctx.lineWidth=.8;ctx.beginPath();
     days.forEach(({count},index)=>{
-      const level=[1,3,6,10].filter(n=>count>=n).length;
-      const x=left+Math.floor(index/7)*horizontal;
-      const y=h*.24+(index%7)*gap;
-      ctx.globalAlpha=stationary?1:Math.max(.25,ease(p*1.6-index/520));
-      ctx.fillStyle=colors[level];ctx.beginPath();ctx.arc(x,y,.9+level*.47,0,tau);ctx.fill();
+      if(!count)return;
+      if(index-previous<=8){
+        const [x,y]=point(previous),[nx,ny]=point(index);
+        ctx.moveTo(x,y);ctx.quadraticCurveTo((x+nx)/2,Math.min(y,ny)-gap*.4,nx,ny);
+      }
+      previous=index;
     });
-    ctx.globalAlpha=1;
+    ctx.stroke();ctx.globalAlpha=1;
+    days.forEach(({count},index)=>{
+      const level=Number(count>0)+Number(count>=3)+Number(count>=6)+Number(count>=10);
+      const [x,y]=point(index);
+      const radius=(.85+level*.52)*(w<620?.71:1);
+      ctx.fillStyle=colors[level];ctx.beginPath();ctx.arc(x,y,radius,0,tau);ctx.fill();
+      if(index===selected||level>=3&&!stationary){
+        const phase=index===selected?0:(orbitTime*.24+index*.151)%1;
+        ctx.globalAlpha=index===selected?.91:.55*(1-phase);
+        ctx.strokeStyle=colors[Math.max(level,2)];ctx.beginPath();
+        ctx.arc(x,y,radius+2+phase*5,0,tau);ctx.stroke();ctx.globalAlpha=1;
+      }
+    });
   }
   positionsReady=true;
   const sceneData=document.documentElement.dataset;
@@ -669,7 +764,7 @@ function paint(time){
       sample=0;cost=0;
     }
   }
-  if(!stationary&&(chapter===0||chapter===1||chapter===7||(!fastUntil||time>=fastUntil)&&residual>.18||
+  if(!stationary&&(chapter===0||chapter===1||activityVisible||chapter===7||(!fastUntil||time>=fastUntil)&&residual>.18||
       (chapter===1&&Math.abs(nameFlow-progress)>.001)))request();
 }
 function request(){

@@ -32,10 +32,15 @@
 > **[Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge).** A Windows plugin and Python bridge for Unreal Engine 5.8+. The repository reports discovery of the read-only world-state extension. See the [runtime checkpoint](https://github.com/abhishekbruno/unreal-antigravity-bridge/blob/main/docs/integration/RUNTIME_CHECKPOINT.md) for acceptance status.
 
 <a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">
-  <img width="100%" src="assets/generated/cosmogenesis/contribution-universe.svg" alt="Contribution Universe showing 365 days of public activity, the reporting window, and language byte shares.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/activity-stars-still.svg">
+    <img width="100%" src="assets/generated/cosmogenesis/activity-stars.svg" alt="A star map showing 365 days of GitHub public contributions.">
+  </picture>
 </a>
 
-> **The Cosmic Web.** Each point represents a day in the verified public contribution snapshot. Brighter points mark higher activity. [Read the GitHub calendar ↗](https://github.com/abhishekbruno?tab=overview#js-contribution-activity)
+<a href="https://abhishekbruno.github.io/abhishekbruno/#languages">
+  <img width="100%" src="assets/generated/cosmogenesis/language-orbits.svg" alt="Most-used languages and their percentages by bytes across owned public repositories.">
+</a>
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/horizon.svg">

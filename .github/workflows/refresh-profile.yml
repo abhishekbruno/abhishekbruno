@@ -1,7 +1,7 @@
 name: Refresh public profile
 on:
   schedule:
-    - cron: '19 * * * *'
+    - cron: '19 0,5,10,15,20 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,32 +12,15 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Check the five-hour UTC interval
-        id: cadence
-        shell: bash
-        env:
-          EVENT: ${{ github.event_name }}
-        run: |
-          hour=$(( $(date -u +%s) / 3600 ))
-          if [[ "$EVENT" == workflow_dispatch ]] || (( hour % 5 == 0 )); then
-            echo "refresh=true" >> "$GITHUB_OUTPUT"
-          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        if: steps.cadence.outputs.refresh == 'true'
-      - if: steps.cadence.outputs.refresh == 'true'
-        run: python3 -m unittest discover -s tests -v
-      - if: steps.cadence.outputs.refresh == 'true'
-        env:
+      - run: python3 -m unittest discover -s tests -v
+      - env:
           AMBER_GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/fetch_github.py
-      - if: steps.cadence.outputs.refresh == 'true'
-        run: python3 scripts/build.py --assets-only
-      - if: steps.cadence.outputs.refresh == 'true'
-        run: node scripts/render-monolith.cjs --city-only
-      - if: steps.cadence.outputs.refresh == 'true'
-        run: node scripts/render-cosmogenesis.cjs --data-only
+      - run: python3 scripts/build.py --assets-only
+      - run: node scripts/render-monolith.cjs --city-only
+      - run: node scripts/render-cosmogenesis.cjs --data-only
       - name: Commit meaningful public snapshot changes
-        if: steps.cadence.outputs.refresh == 'true'
         shell: bash
         run: |
           git add -- data assets/generated

@@ -5,7 +5,6 @@ const output=path.join(root,'assets','generated','cosmogenesis');
 fs.mkdirSync(output,{recursive:true});
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,'data',name+'.json'),'utf8'));
 const data=read('contributions');
-const profile=read('profile');
 const langs=read('languages');
 const days=data.days;
 if(!Array.isArray(days)||days.length!==365||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Number.isSafeInteger(d.count)&&d.count>=0)){
@@ -33,21 +32,52 @@ function heading(name,sub){
     (sub?text(53,130,sub,17,'#bec0d0','system-ui,sans-serif'):'');
 }
 const range=days[0].date+' — '+days.at(-1).date+' UTC';
-let chart=heading('THE COSMIC WEB',data.total+' public contributions   /   '+range);
-const colors=['#45445d','#818bb3','#65cbe8','#d5f1ff','#ffbb74'];
-days.forEach(({date,count},index)=>{
-  const x=54+Math.floor(index/7)*19.45,y=181+index%7*16.1;
-  const band=[1,3,6,10].filter(n=>count>=n).length;
-  const radius=[1.46,2.6,3.15,3.9,4.6][band];
-  chart+='<g><title>'+escape(date)+' · '+count+' contributions</title>'+
-    (band>2?star(x,y,9,'url(#ion)'):'')+star(x,y,radius,colors[band])+'</g>';
-});
+const colors=['#343b55','#7e93b8','#82d2e9','#def6ff','#ffc790'];
+const coordinates=index=>{
+  const column=Math.floor(index/7), row=index%7;
+  return [54+column*19.45,136+row*19+Math.sin(column*.17)*21];
+};
+function activity(animated){
+  let chart='<ellipse cx="698" cy="171" rx="435" ry="141" fill="url(#dust)" opacity=".48"/>';
+  const active=days.flatMap((day,i)=>day.count>0?[i]:[]);
+  for(let i=1;i<active.length;i++){
+    const prev=active[i-1], next=active[i];
+    if(next-prev>8)continue;
+    const [x,y]=coordinates(prev), [nx,ny]=coordinates(next);
+    chart+='<path d="M'+x+' '+y+' Q'+((x+nx)/2)+' '+(Math.min(y,ny)-8)+' '+nx+' '+ny+'" fill="none" stroke="#86b2d8" stroke-width=".7" opacity=".28"/>';
+  }
+  days.forEach(({date,count},index)=>{
+    const [x,y]=coordinates(index);
+    const band=[1,3,6,10].filter(n=>count>=n).length;
+    const radius=[.85,1.85,2.55,3.3,4.3][band];
+    chart+='<g><title>'+escape(date)+' · '+count+' contributions</title>'+
+      (band>=3?star(x,y,13,'url(#ion)'):'')+star(x,y,radius,colors[band])+
+      (animated&&band>=3?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="none" stroke="'+colors[band]+'" stroke-width=".8"><animate attributeName="r" values="5;13;13" dur="5.7s" begin="-'+(index%17*.31).toFixed(2)+'s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;0" dur="5.7s" begin="-'+(index%17*.31).toFixed(2)+'s" repeatCount="indefinite"/></circle>':'')+'</g>';
+  });
+  return chart+text(52,54,data.total+' public contributions',27,'#e8f0ff','system-ui,sans-serif')+
+    text(52,80,range,15,'#a4adbf','system-ui,sans-serif')+
+    text(52,308,'One star per day · brighter stars mark more activity',15,'#a4adbf','system-ui,sans-serif');
+}
+scene('activity-stars','Public contribution activity',data.total+' contributions over 365 days, '+range,335,activity(true));
+scene('activity-stars-still','Public contribution activity',data.total+' contributions over 365 days, '+range,335,activity(false));
+
 const bytes=Object.values(langs.bytes).reduce((a,b)=>a+b,0);
-const named=Object.entries(langs.bytes).sort((a,b)=>b[1]-a[1]).slice(0,4);
-chart+=text(52,316,'Contributions per day: 0 · 1–2 · 3–5 · 6–9 · 10+',15,'#b8bacd','system-ui,sans-serif')+
-  text(52,345,profile.repositories+' public repositories · '+profile.stars+' stars · Updated '+profile.refreshed.slice(0,10)+' UTC',15,'#d6d8e6','system-ui,sans-serif')+
-  text(52,371,named.map(([name,n])=>name+' '+(bytes?100*n/bytes:0).toFixed(1)+'%').join('  ·  ')+' of owned public repository bytes',15,'#b8bacd','system-ui,sans-serif');
-scene('contribution-universe','The Contribution Universe',data.total+' contributions over 365 days, '+range,391,chart);
+const named=Object.entries(langs.bytes).filter(([,size])=>size>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
+const languageColors=['#7dddf2','#ffc88e','#cbaef7','#91c4ac','#a1bafb'];
+let languageChart=heading('Languages I use','Share of code bytes across owned public repositories');
+languageChart+='<ellipse cx="810" cy="175" rx="270" ry="155" fill="url(#dust)"/>';
+named.forEach(([name,size],index)=>{
+  const share=100*size/bytes, y=178+index*38, radius=42+index*20, color=languageColors[index];
+  const fraction=share/100;
+  languageChart+=text(53,y,name,19,'#edf3ff','system-ui,sans-serif')+
+    '<path d="M245 '+(y-6)+'H443" stroke="#242a3c" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M245 '+(y-6)+'h'+(198*fraction).toFixed(2)+'" stroke="'+color+'" stroke-width="3" stroke-linecap="round"/>'+
+    text(466,y,share.toFixed(1)+'%',17,color,'system-ui,sans-serif')+
+    '<g transform="translate(813 215) rotate(-22)"><ellipse rx="'+(radius*1.65)+'" ry="'+(radius*.73)+'" fill="none" stroke="'+color+'" opacity=".2"/>'+
+    '<ellipse rx="'+(radius*1.65)+'" ry="'+(radius*.73)+'" pathLength="100" stroke-dasharray="'+share.toFixed(2)+' 100" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round"/></g>';
+});
+if(!named.length)languageChart+=text(53,178,'No public language bytes available',19,'#a4adbf','system-ui,sans-serif');
+scene('language-orbits','Most-used languages',named.map(([name,size])=>name+' '+(100*size/bytes).toFixed(1)+'%').join(', '),390,languageChart);
 if(process.argv.includes('--data-only'))process.exit(0);
 
 // Fixed seed keeps the existing Gravity and Event Horizon plates reproducible.
