@@ -105,14 +105,22 @@ for i in range(195):
     strands.append((line,gradient,opacity,width))
 
 NUMBER = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)")
-WAVE_STEPS = 10
-WAVE_DURATION = 6.8
-WAVE_PHASES = [2*pi*i/WAVE_STEPS for i in range(WAVE_STEPS)]+[0]
+WAVE_STEPS = 16
+WAVE_DURATION = 5.6
+WAVE_PHASES = [i/WAVE_STEPS for i in range(WAVE_STEPS)]+[0]
 
 def ripple(x,phase):
     u=x/WIDTH
-    envelope=.71+.29*sin(pi*max(0,min(1,u)))
-    return envelope*(19*sin(u*10.9-phase)+1.8*sin(u*21.8-phase*2+.8))
+    # A single wave packet travels beyond both edges so the loop begins and ends flat.
+    front=-.48+phase*1.96
+    delta=u-front
+    if abs(delta)>=.35:
+        return 0
+    edge=max(0,min(1,(.35-abs(delta))/.06))
+    edge=edge*edge*(3-2*edge)
+    crest=-49*exp(-((delta-.052)/.113)**2)
+    trough=24*exp(-((delta+.103)/.13)**2)
+    return (crest+trough)*edge
 
 def bend_line(line,phase):
     index=0
@@ -209,5 +217,5 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("spacetime-rift-flow.svg",True),("spacetime-rift-still.svg",False)):
+for name,animated in (("spacetime-rift-crossing.svg",True),("spacetime-rift-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")

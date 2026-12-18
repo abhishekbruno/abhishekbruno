@@ -149,8 +149,13 @@ riftPlate.width=1120;riftPlate.height=373;
 const plateContext=riftPlate.getContext('2d');
 let plateReady=false;
 function riftOffset(u,phase){
-  return (.71+.29*Math.sin(Math.PI*clip(u)))*
-    (19*Math.sin(u*10.9-phase)+1.8*Math.sin(u*21.8-phase*2+.8));
+  const front=-.48+phase*1.96;
+  const delta=u-front;
+  if(Math.abs(delta)>=.35)return 0;
+  const edge=ease((.35-Math.abs(delta))/.06);
+  const crest=-49*Math.exp(-(((delta-.052)/.113)**2));
+  const trough=24*Math.exp(-(((delta+.103)/.13)**2));
+  return (crest+trough)*edge;
 }
 function paintRift(time,stationary){
   riftContext.clearRect(0,0,1120,373);
@@ -543,7 +548,7 @@ function paint(time){
   filamentLinks.hidden=!filament;
   if(filament&&filamentArt.complete&&filamentArt.naturalWidth){
     const {left,top,width,height}=filament;
-    const phase=orbitTime*tau/6.8;
+    const phase=(orbitTime/5.6)%1;
     const offset=u=>stationary?0:riftOffset(u,phase)*height/373;
     paintRift(orbitTime,stationary);
     ctx.globalAlpha=.95;
