@@ -117,11 +117,20 @@ def draw(animated):
     if animated:
         for i,(offset,phase) in enumerate(((-.055,.63),(-.034,2.84),(-.018,4.14),
                                            (.006,1.45),(.025,3.42),(.046,5.51),(.069,.26))):
-            # A fixed streamline carries the current left to right. Its geometry never morphs.
+            # Only the highlight paths sway as the current travels downstream.
             line=path(-.11,1.12,offset,phase,.024,53)
             gradient="ion" if i in (1,4,6) else "copper"
             cycle=6.7+i*.70
             start=-(i*1.07+.8)
+            amplitude=1.24+i%3*.37
+            period=2.7+i*.16
+            pieces.append(
+                '<g><animateTransform attributeName="transform" type="translate" '
+                f'values="0 0;.32 {amplitude:.2f};0 0;-.32 {-amplitude:.2f};0 0" '
+                'keyTimes="0;.25;.5;.75;1" calcMode="spline" '
+                'keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" '
+                f'begin="-{i*.34:.2f}s" dur="{period:.2f}s" repeatCount="indefinite"/>'
+            )
             for step,(length,thickness,opacity) in enumerate((
                 (.840,.87,.13),(.29,2.8,.16),(.115,1.22,.57),(.045,.64,.76),
             )):
@@ -132,6 +141,7 @@ def draw(animated):
                     f'stroke-dasharray="{length:.3f} {1-length:.3f}">'
                     f'<animate attributeName="stroke-dashoffset" from="0" to="-1" '
                     f'begin="{shift:.2f}s" dur="{cycle:.2f}s" repeatCount="indefinite"/></path>')
+            pieces.append('</g>')
     pieces.append('</g>')
     for i,(x,y,label,role,color) in enumerate(PROJECTS):
         cx=x*WIDTH
@@ -144,5 +154,5 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("project-filament-current.svg",True),("project-filament-still.svg",False)):
+for name,animated in (("project-filament-ripple.svg",True),("project-filament-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")

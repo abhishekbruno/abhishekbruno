@@ -523,6 +523,9 @@ function paint(time){
       riverCurrent.forEach((stream,i)=>{
         const length=1120;
         const phase=orbitTime*(84-i*5.8)+i*152;
+        const ripple=tau*(orbitTime+i*.34)/(2.7+i*.16);
+        ctx.save();
+        ctx.translate(.32*Math.sin(ripple),(1.24+i%3*.37)*Math.sin(ripple));
         ctx.setLineDash([length*.29,length*.71]);
         ctx.lineDashOffset=-phase;
         ctx.lineWidth=2.75;
@@ -538,6 +541,7 @@ function paint(time){
         ctx.lineWidth=.65;
         ctx.globalAlpha=.64;
         ctx.stroke(stream);
+        ctx.restore();
       });
       ctx.restore();
     }

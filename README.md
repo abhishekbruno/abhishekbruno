@@ -13,7 +13,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/project-filament-still.svg">
-  <img width="100%" src="creative/cosmogenesis/project-filament-current.svg" alt="A luminous current flows through three project points: Unreal Codex Bridge, TRIAD, and Portfolio.">
+  <img width="100%" src="creative/cosmogenesis/project-filament-ripple.svg" alt="A luminous current flows through three project points: Unreal Codex Bridge, TRIAD, and Portfolio.">
 </picture>
 
 > **What I build.** [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) connects Codex to Unreal Editor. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local desktop sessions. [Portfolio](https://github.com/abhishekbruno/portfolio) demonstrates my interactive web work.
