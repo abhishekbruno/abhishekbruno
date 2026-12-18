@@ -135,7 +135,7 @@ const horizonArt=new Image();
 horizonArt.src='cosmogenesis/black-hole-key-art.webp';
 horizonArt.addEventListener('load',()=>request());
 const filamentArt=new Image();
-filamentArt.src='cosmogenesis/project-filament-still.svg';
+filamentArt.src='cosmogenesis/cosmic-drift-still.svg';
 filamentArt.addEventListener('load',()=>request());
 const filamentHeights=[.59,.73,.68,.715,.71,.52,.41,.23,.17];
 function filamentY(u){
@@ -519,16 +519,32 @@ function paint(time){
         const progress=(orbitTime*(.096+channel*.016)+channel*.23)%1;
         const tone=channel%2?'#ffe3bd':'#7facd4';
         ctx.strokeStyle=tone;
-        ctx.globalAlpha=.29*Math.sin(progress*Math.PI);
+        ctx.globalAlpha=.41*Math.sin(progress*Math.PI);
         ctx.lineWidth=.62+channel*.12;
         ctx.beginPath();
         for(let k=0;k<=20;k++){
           const u=clip(progress-.045+k*.0045);
           const x=left+width*u;
-          const bend=Math.sin(u*32+channel*1.7)*height*.016;
+          const bend=(Math.sin(u*24-orbitTime*.76+channel*1.7)*.027+Math.sin(u*51-orbitTime*1.29)*.008)*height;
           const y=top+filamentY(u)*height+bend;
           if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
         }
+        ctx.stroke();
+      }
+      for(let tone=0;tone<2;tone++){
+        ctx.strokeStyle=tone?'#a9daff':'#f6bd8b';
+        ctx.lineWidth=.85;
+        ctx.beginPath();
+        for(let i=0;i<20;i++){
+          const j=tone*20+i;
+          const u=(points[j*7+3]+orbitTime*(.043+points[j*7+2]*.029))%1;
+          const bend=(points[j*7+4]-.5)*height*.27+
+            Math.sin(u*24-orbitTime*.75+j*.63)*height*.026;
+          const tail=Math.max(0,u-.003-points[j*7+5]*.009);
+          ctx.moveTo(left+width*tail,top+height*filamentY(tail)+bend);
+          ctx.lineTo(left+width*u,top+height*filamentY(u)+bend);
+        }
+        ctx.globalAlpha=tone?.31:.39;
         ctx.stroke();
       }
       ctx.restore();

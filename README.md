@@ -12,8 +12,8 @@
 > I build developer tools, automate Unreal Editor workflows, and create real-time 3D experiences.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/project-filament-still.svg">
-  <img width="100%" src="creative/cosmogenesis/project-filament.svg" alt="A copper-blue filament connects three labeled point sources: Unreal Codex Bridge, TRIAD, and Portfolio.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/cosmic-drift-still.svg">
+  <img width="100%" src="creative/cosmogenesis/cosmic-drift.svg" alt="A cosmic wave connects three labeled projects: Unreal Codex Bridge for editor automation, TRIAD for local desktop sessions, and Portfolio for interactive 3D.">
 </picture>
 
 > **What I build.** [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) connects Codex to Unreal Editor. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local desktop sessions. [Portfolio](https://github.com/abhishekbruno/portfolio) demonstrates my interactive web work.
