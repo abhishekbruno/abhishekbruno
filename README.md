@@ -2,10 +2,11 @@
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/monolith/stage-0-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/generated/monolith/stage-0-light.svg">
-  <img width="100%" src="assets/generated/monolith/stage-0-dark.svg" alt="Abhishek Bruno. An original ribbed monolith rendered from authored 3D geometry.">
-</picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/monolith-motion/opening-light.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/monolith-motion/opening-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="assets/monolith-motion/opening-light-motion.webp">
+    <img width="100%" src="assets/monolith-motion/opening-dark-motion.webp" alt="Abhishek Bruno. Light moves across a monumental titanium structure as the title and blueprint markings appear.">
+  </picture>
 </a>
 
 > **00 · The Monolith.** I build developer tools for Unreal Editor, MCP workflows, Python automation, and interactive web applications. **[Explore the interactive exhibition ↗](https://abhishekbruno.github.io/abhishekbruno/)**
@@ -27,9 +28,8 @@
 > **02 · The Blueprint.** Python automation, client and editor integration, protocol tooling, and interactive UI. The [Unreal Game Development SDK](https://github.com/abhishekbruno/unreal-game-dev-sdk) brings Rust tooling and capability tracking to Unreal workflows.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/monolith/stage-3-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/generated/monolith/stage-3-light.svg">
-  <img width="100%" src="assets/generated/monolith/stage-3-dark.svg" alt="Exploded conceptual assembly for the Unreal Codex Bridge.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/monolith-motion/machinery.webp">
+  <img width="100%" src="assets/monolith-motion/machinery-motion.webp" alt="Cinematic exploded assembly for the Unreal Codex Bridge, with five components traced in blueprint blue.">
 </picture>
 
 > **03 · The Machinery.** [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) connects Codex to native editor tools over loopback MCP. Session identity and editor-state checks guard operations. The experimental project documents Windows verification on Unreal Engine 5.8.4. [Read the architecture ↗](https://github.com/abhishekbruno/unreal-codex-bridge/blob/main/docs/architecture.md)

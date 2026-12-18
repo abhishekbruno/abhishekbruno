@@ -7,6 +7,13 @@
 :root{color-scheme:dark;--bg:#09090b;--panel:#202124;--text:#f2efe8;--muted:#afb0b2;--line:#3b4147;--signal:#64d8ff}
 :root[data-theme=light]{color-scheme:light;--bg:#e9e6df;--panel:#d0cdc6;--text:#131313;--muted:#575b60;--line:#a4a39f;--signal:#195c91}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}a{color:var(--signal);text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:4px}main,header,footer{max-width:846px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}header strong,.kicker,nav,small{font: .78rem/1.45 Consolas,monospace;letter-spacing:.06em}button{color:var(--text);background:var(--panel);padding:7px 12px;border:1px solid var(--line);font:inherit;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.chapter{position:relative;scroll-margin-top:12px;padding:21px 0 34px;border-top:1px solid var(--line)}.kicker{color:var(--signal)}h1,h2,p{margin:0 0 8px}h1,h2{font-family:Bahnschrift,system-ui,sans-serif;line-height:.92;font-weight:750;letter-spacing:-.06em}h1{font-size:clamp(2.9rem,10vw,6.2rem)}h2{font-size:clamp(2.1rem,7vw,4.6rem)}.drawing{background:var(--panel);display:block;width:100%;height:auto;border-block:1px solid var(--line);margin:16px 0 9px;touch-action:pan-y}.drawing[tabindex]{cursor:ew-resize}.hint{color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:8px 0 0;padding:0}.scene-diagram{padding:9px 0;border-block:1px solid var(--line);font: .82rem/1.5 Consolas,monospace}
+
+.cinema{position:relative;overflow:hidden;background:#121416;border-block:1px solid var(--line);margin:15px 0 19px;isolation:isolate}
+.cinema picture,.cinema img{display:block;width:100%;height:auto}
+.cinema img{transform:scale(1.03) translateY(var(--camera-y,0));transform-origin:center;will-change:transform}
+.cinema::after{content:"";position:absolute;pointer-events:none;inset:0;opacity:var(--sweep,0);background:linear-gradient(115deg,transparent 30%,#64d8ff35 50%,transparent 67%);transform:translateX(var(--sweep-x,0))}
+.drawing{transform:translateY(var(--drawing-y,0));will-change:transform}
+@media(prefers-reduced-motion:reduce){.cinema img,.drawing,.cinema::after{transform:none;will-change:auto}}
 </style>
 <body>
 <header><strong>THE ARCHITECT × MONOLITH</strong><button id="theme" type="button" aria-pressed="false">Light theme</button></header>
@@ -22,22 +29,33 @@ studio[5].boxes=city(calendar);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const drawings=[...document.querySelectorAll('.drawing')];
 const angles=drawings.map(()=>.67);
-const settled=drawings.map(()=>false);
+const cinema=[...document.querySelectorAll('.cinema')];
 let pending=false;
 const dayControl=document.querySelector('#plot-day');
 const dayValue=document.querySelector('#plot-value');
 function draw(){
   pending=false;
+  cinema.forEach(plate=>{
+    const rect=plate.getBoundingClientRect();
+    const phase=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));
+    const neutral=reduced.matches;
+    plate.style.setProperty('--camera-y',neutral?'0px':((phase-.5)*23)+'px');
+    plate.style.setProperty('--sweep',neutral?'0':String(Math.sin(phase*Math.PI)*.66));
+    plate.style.setProperty('--sweep-x',((phase-.5)*110)+'%');
+  });
   drawings.forEach((svg,index)=>{
     const top=svg.getBoundingClientRect().top;
     if(top>innerHeight+550 || svg.getBoundingClientRect().bottom < -550) return;
-    const animated=index<6||index===7;
-    const entered=Math.max(0,Math.min(1,(innerHeight*.89-top)/(innerHeight*.50)));
-    const progress=reduced.matches||settled[index]||!animated ? 1 : entered;
-    if(progress===1) settled[index]=true;
+    const rect=svg.getBoundingClientRect();
+    const enter=Math.max(0,Math.min(1,(innerHeight*.98-top)/(innerHeight*.46)));
+    const exit=Math.max(0,Math.min(1,(innerHeight*.29-rect.bottom)/(innerHeight*.30)));
+    const progress=reduced.matches?1:Math.min(enter,1-exit);
+    svg.style.setProperty('--drawing-y',reduced.matches?'0px':((1-enter)*20-exit*24)+'px');
+    svg.dataset.exit=exit.toFixed(3);
     svg.dataset.reveal=progress.toFixed(3);
     const theme=document.documentElement.dataset.theme||'dark';
-    const yaw=angles[index]-(index===0&&!reduced.matches?.24*(1-progress):0);
+    const orbit=[.27,.08,.14,.10,.17,.16,.21,.31][index];
+    const yaw=angles[index]-(reduced.matches?0:orbit*(1-progress))+(reduced.matches?0:exit*.19);
     const state=[progress,yaw,theme].join('/');
     if(svg.dataset.state===state) return;
     svg.dataset.state=state;
@@ -76,6 +94,9 @@ theme.addEventListener('click',()=>{
   document.documentElement.dataset.theme=light?'light':'dark';
   theme.setAttribute('aria-pressed',String(light));
   theme.textContent=light?'Dark theme':'Light theme';
+  const hero=document.querySelector('#stage-0 .cinema img');
+  hero.src=hero.dataset[light?'light':'dark'];
+  hero.parentElement.querySelector('source').srcset=light?'cinematic/opening-light.webp':'cinematic/opening-dark.webp';
   schedule();
 });
 function showDay(){

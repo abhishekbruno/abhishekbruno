@@ -1,6 +1,6 @@
 # Architect × Monolith
 
-The profile shows native theme-aware SVG plates. The Pages exhibition projects the same original geometry with moveable cameras and scroll-linked transitions. The public contribution calendar drives an architectural city. An empty plot represents zero contributions. The three populated bands are 1–3, 4–9, and 10 or more contributions.
+The profile opens with theme-aware animated WebP cinematics and uses SVG plates for the architectural studies. The README provides still alternatives for reduced motion. The browser exhibition links entrance and exit effects directly to scroll position while captions stay readable. The Pages exhibition projects the same original geometry with moveable cameras and scroll-linked transitions. The public contribution calendar drives an architectural city. An empty plot represents zero contributions. The three populated bands are 1–3, 4–9, and 10 or more contributions.
 
 ## Reproduce
 
@@ -20,3 +20,7 @@ Unreal Engine 5.8.4 was discovered locally. The isolated editor commandlet attem
 The machinery represents the experimental [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge). The documented path uses Codex, loopback HTTP/SSE, Unreal's native MCP plugin, and editor toolsets. The lifecycle and identity layer guards editor operations. See the [bridge architecture](https://github.com/abhishekbruno/unreal-codex-bridge/blob/main/docs/architecture.md) for the component boundaries.
 
 The Foundation presents three sourced engineering tracks. Professional milestone dates require evidence beyond repository creation records.
+
+## Cinematic layer
+
+The original photographic-style material studies and machinery plate were composed with camera passes, animated inspection marks, and typed title reveals. Render them with `python creative/monolith/cinematic.py` on Windows with Pillow, NumPy, and the system fonts, then rerun the Node generator. These are layered conceptual cinematics. The editable engineering models and interactive diagrams are maintained separately.

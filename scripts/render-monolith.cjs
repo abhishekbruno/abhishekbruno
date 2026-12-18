@@ -90,6 +90,7 @@ const sections=studio.map((stage,i)=>{
  return '<section id="stage-'+i+'" class="chapter"><p class="kicker">'+String(i).padStart(2,'0')+' / '+stage.name+'</p>'
   +(i===0?'<h1>Abhishek Bruno</h1>':'<h2>'+names[i]+'</h2>')
   +'<p'+(i===5?' id="calendar-period"':'')+'>'+esc(descriptions[i])+'</p>'
+  +((i===0||i===3)?'<div class="cinema"><picture><source media="(prefers-reduced-motion: reduce)" srcset="cinematic/'+(i===0?'opening-dark':'machinery')+'.webp"><img src="cinematic/'+(i===0?'opening-dark-motion':'machinery-motion')+'.webp" '+(i===0?'data-dark="cinematic/opening-dark-motion.webp" data-light="cinematic/opening-light-motion.webp" ':'loading="lazy" ')+'width="840" height="390" alt="'+(i===0?'Architectural light sweeps across the monolith':'Machinery cutaway marked with five assembly components')+'"></picture></div>':'')
   +'<svg class="drawing" viewBox="0 0 1120 '+height+'" tabindex="0" role="img" aria-label="3D massing study for '+names[i]+'">'+lines('surface-'+i)+'<g>'+isometry(stage.boxes,{width,height,stage:i}).replaceAll('#surface','#surface-'+i)+'</g></svg>'
   +(i===3?'<p class="scene-diagram">Codex client → Loopback HTTP/SSE → Unreal MCP plugin → Editor tools<br>Python lifecycle and identity checks guard editor operations.</p>':'')
   +(i===5?'<p class="scene-diagram">Empty plot · 0 contributions. Concrete · 1–3. Blueprint · 4–9. Vermilion · 10 or more. Focus the calendar and use left or right arrows to inspect dates.</p><label for="plot-day">Calendar day</label> <input type="range" id="plot-day" min="0" max="364" value="364"> <output id="plot-value" for="plot-day"></output>':'')
@@ -103,3 +104,7 @@ template=template.replace('@@NAV@@',nav).replace('@@CHAPTERS@@',sections)
 fs.mkdirSync(file('docs'),{recursive:true});
 fs.writeFileSync(file('docs','index.html'),template.replaceAll('\r\n','\n'));
 fs.writeFileSync(file('docs','.nojekyll'),'');
+fs.mkdirSync(file('docs','cinematic'),{recursive:true});
+for(const item of fs.readdirSync(file('assets','monolith-motion'))){
+  if(item.endsWith('.webp')) fs.copyFileSync(file('assets','monolith-motion',item),file('docs','cinematic',item));
+}
