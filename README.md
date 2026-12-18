@@ -3,7 +3,7 @@
 <a href="https://abhishekbruno.github.io/abhishekbruno/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/about-bruno-still.webp">
-    <img width="100%" src="creative/cosmogenesis/accretion-clockwise-optimized.svg" alt="Cosmogenesis. Abhishek Bruno. Particles leave the rotating black hole's accretion disk and form the letters of his name.">
+    <img width="100%" src="creative/cosmogenesis/accretion-deep-space.svg" alt="Cosmogenesis. Abhishek Bruno. Particles leave the rotating black hole's accretion disk and form the letters of his name.">
   </picture>
 </a>
 
@@ -13,8 +13,8 @@
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#constellation">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/chronos-preview-still-silk-branches.svg">
-  <img width="100%" src="creative/cosmogenesis/chronos-preview-silk-branches.svg" alt="Chronos, The Continuum. Seven luminous tears mark public project repositories, ordered by creation date.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/chronos-deep-space-still.svg">
+  <img width="100%" src="creative/cosmogenesis/chronos-deep-space.svg" alt="Chronos, The Continuum. Seven luminous tears mark public project repositories, ordered by creation date.">
 </picture>
 </a>
 
@@ -24,8 +24,8 @@
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#gravity">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/antigravity-gateway-still-silk-core.svg">
-    <img width="100%" src="creative/cosmogenesis/antigravity-gateway-silk-core.svg" alt="Unreal Antigravity Bridge. Google Antigravity connects through a read-only inspection gateway to Unreal Editor’s native MCP toolsets.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/antigravity-deep-space-still.svg">
+    <img width="100%" src="creative/cosmogenesis/antigravity-deep-space.svg" alt="Unreal Antigravity Bridge. Google Antigravity connects through a read-only inspection gateway to Unreal Editor’s native MCP toolsets.">
   </picture>
 </a>
 
@@ -33,18 +33,21 @@
 
 <a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/activity-skyline-still.svg">
-    <img width="100%" src="assets/generated/cosmogenesis/activity-skyline.svg" alt="A timeline showing 365 days of GitHub public contributions. Taller peaks mark busier days.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/activity-radiance-still.svg">
+    <img width="100%" src="assets/generated/cosmogenesis/activity-radiance.svg" alt="A timeline showing 365 days of GitHub public contributions. Taller peaks mark busier days.">
   </picture>
 </a>
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#languages">
-  <img width="100%" src="assets/generated/cosmogenesis/language-spectrum.svg" alt="Most-used languages and their percentages by bytes across owned public repositories.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/language-filament-still.svg">
+    <img width="100%" src="assets/generated/cosmogenesis/language-filament.svg" alt="A cosmic filament marking the most-used languages and their percentages by bytes across owned public repositories.">
+  </picture>
 </a>
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/horizon.svg">
-  <img width="100%" src="creative/cosmogenesis/event-horizon-clockwise.webp" alt="Still Creating. Dust slowly orbits the tilted cosmic horizon.">
+  <img width="100%" src="creative/cosmogenesis/event-horizon-space.svg" alt="Still Creating. Dust slowly orbits the tilted cosmic horizon.">
 </picture>
 
 > **Event Horizon.** [Unreal Game Development SDK](https://github.com/abhishekbruno/unreal-game-dev-sdk) develops Rust tools and guarded Unreal workflows. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local sessions. [Portfolio](https://abhishekbruno.github.io/portfolio/) is an interactive React and Three.js exhibition. [Get in touch ↗](https://abhishekbruno.github.io/portfolio/)

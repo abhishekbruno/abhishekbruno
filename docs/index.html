@@ -58,8 +58,11 @@ footer p+p{margin-top:6px}
 .language-frame{width:min(1100px,100%);margin:auto}
 .language-frame h2{font:500 clamp(2rem,5vw,4rem)/1.05 system-ui,sans-serif;text-transform:none;letter-spacing:-.06em;margin-bottom:.65rem}
 .language-frame p{color:#b8bfd0;font-size:.9rem}
-.language-spectrum{display:flex;min-height:clamp(30px,6vw,65px);margin:clamp(26px,4vw,45px) 0 0;overflow:hidden;border-radius:2px;box-shadow:0 0 44px #7896cc26}
-.language-spectrum span{background:linear-gradient(#ffffff38,transparent 36%,#0a0d211e 75%,#0a0d2150),var(--language-color);flex-grow:var(--language-share);flex-basis:0}
+.language-current{display:block;margin:.5rem 0 0}
+.language-current img{display:block;width:100%;height:auto}
+.language-current-paused{display:none}
+body:has(#motion-control[aria-pressed="true"]) .language-current{display:none}
+body:has(#motion-control[aria-pressed="true"]) .language-current-paused{display:block}
 .language-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:clamp(18px,3vw,32px) 0 0;list-style:none;column-gap:clamp(12px,4vw,48px)}
 .language-values li{display:flex;gap:.64rem;align-items:center;justify-content:space-between;border-top:1px solid #2c364e;padding:.9rem 0;font-size:.92rem;min-width:0}
 .language-values li span:first-child{overflow-wrap:anywhere}
@@ -123,10 +126,10 @@ footer p+p{margin-top:6px}
 <a href="https://github.com/abhishekbruno/unreal-antigravity-bridge/blob/main/docs/integration/RUNTIME_CHECKPOINT.md">Runtime checkpoint ↗</a>
 </nav></div>
 <picture class="antigravity-illustration">
-<source media="(prefers-reduced-motion: reduce)" srcset="cosmogenesis/antigravity-orbit-still-core.svg">
-<img src="cosmogenesis/antigravity-orbit-core.svg" alt="" width="655" height="360" decoding="async" loading="lazy">
+<source media="(prefers-reduced-motion: reduce)" srcset="cosmogenesis/antigravity-orbit-space-still.svg">
+<img src="cosmogenesis/antigravity-orbit-space.svg" alt="" width="655" height="360" decoding="async" loading="lazy">
 </picture>
-<picture class="antigravity-illustration antigravity-paused"><img src="cosmogenesis/antigravity-orbit-still-core.svg" alt="" width="655" height="360" decoding="async" loading="lazy"></picture></div>
+<picture class="antigravity-illustration antigravity-paused"><img src="cosmogenesis/antigravity-orbit-space-still.svg" alt="" width="655" height="360" decoding="async" loading="lazy"></picture></div>
 <div class="antigravity-stages" aria-label="Bridge architecture">
 <details><summary>Google Antigravity</summary><p>Antigravity connects to the Python gateway over stdio MCP.</p></details>
 <details><summary>Inspection gateway</summary><p>The gateway checks the editor identity and forwards allowlisted read-only tool calls over loopback.</p></details>
@@ -139,12 +142,18 @@ footer p+p{margin-top:6px}
 <p><a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">GitHub contribution calendar ↗</a></p></div></section>
 <section class="language-section" id="languages" aria-labelledby="languages-title"><div class="language-frame">
 <h2 id="languages-title">Languages I use</h2><p>Share of code bytes across owned public repositories.</p>
-<div class="language-spectrum" id="language-spectrum" aria-hidden="true"><span style="--language-color:#8be0f0;--language-share:0.62860147"></span><span style="--language-color:#ffc491;--language-share:0.18334372"></span><span style="--language-color:#c8aff0;--language-share:0.05285848"></span><span style="--language-color:#9aced0;--language-share:0.04493032"></span><span style="--language-color:#91aaff;--language-share:0.02768643"></span><span style="--language-color:#8190ac;--language-share:0.06257957"></span></div><ul class="language-values" id="language-values"><li style="--language-color:#8be0f0"><span>Python</span><span>62.9%</span></li><li style="--language-color:#ffc491"><span>JavaScript</span><span>18.3%</span></li><li style="--language-color:#c8aff0"><span>CSS</span><span>5.3%</span></li><li style="--language-color:#9aced0"><span>HTML</span><span>4.5%</span></li><li style="--language-color:#91aaff"><span>Rust</span><span>2.8%</span></li><li style="--language-color:#8190ac"><span>Other</span><span>6.3%</span></li></ul>
+<picture class="language-current">
+<source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/assets/generated/cosmogenesis/language-current-still.svg">
+<img src="https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/assets/generated/cosmogenesis/language-current.svg" alt="" width="1120" height="229" loading="lazy">
+</picture>
+<picture class="language-current language-current-paused"><img src="https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/assets/generated/cosmogenesis/language-current-still.svg" alt="" width="1120" height="229" loading="lazy"></picture>
+<ul class="language-values" id="language-values"><li style="--language-color:#ffbf82"><span>Python</span><span>62.9%</span></li><li style="--language-color:#e9ab91"><span>JavaScript</span><span>18.3%</span></li><li style="--language-color:#e5c1bc"><span>CSS</span><span>5.3%</span></li><li style="--language-color:#aecfeb"><span>HTML</span><span>4.5%</span></li><li style="--language-color:#86c6ed"><span>Rust</span><span>2.8%</span></li><li style="--language-color:#91a4c7"><span>Other</span><span>6.3%</span></li></ul>
 </div></section>
 <section class="chapter shell further multiverse" id="multiverse" aria-labelledby="multiverse-title"><div class="exhibit"><h2 id="multiverse-title">Multiverse</h2><p>Three project worlds with different engineering problems.</p><ul class="evidence worlds"><li><a href="https://github.com/abhishekbruno/unreal-game-dev-sdk">Unreal Game Development SDK</a><span>Rust tooling, capability tracking, and guarded editor workflows.</span></li><li><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Experimental Windows workspace for local desktop sessions.</span></li><li><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive React and Three.js presentation.</span></li></ul></div></section>
 <section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title"><div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Get in touch through the portfolio ↗</a></div></section>
 </main>
 <footer><div class="shell"><p>Cosmogenesis — Ex Nihilo · Abhishek Bruno</p><p>A shared starfield spans the exhibition. The final horizon continues to orbit.</p></div></footer>
+<script src="cosmogenesis/space-weather.js"></script>
 <script>
 'use strict';
 const canvas=document.querySelector('#field');
@@ -269,25 +278,20 @@ reportDay();
 const dataURL='https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/data/';
 const refreshInterval=5*60*60*1000;
 let lastPublicCheck=-Infinity;
-const languageColors=['#8be0f0','#ffc491','#c8aff0','#9aced0','#91aaff','#8190ac'];
+const languageColors=['#ffbf82','#e9ab91','#e5c1bc','#aecfeb','#86c6ed','#91a4c7'];
 
-function renderLanguageSpectrum(entries,total){
+function renderLanguageLegend(entries,total){
   const ranked=entries.filter(([,value])=>value>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const remainder=total-ranked.reduce((sum,[,size])=>sum+size,0);
   if(remainder>0)ranked.push(['Other',remainder]);
-  const bars=[],rows=[];
+  const rows=[];
   ranked.forEach(([name,size],index)=>{
     const color=languageColors[index], share=size/total;
-    const bar=document.createElement('span');
-    bar.style.setProperty('--language-color',color);
-    bar.style.setProperty('--language-share',share);
-    bars.push(bar);
     const row=document.createElement('li'), label=document.createElement('span'), percent=document.createElement('span');
     row.style.setProperty('--language-color',color);
     label.textContent=name;percent.textContent=(share*100).toFixed(1)+'%';
     row.append(label,percent);rows.push(row);
   });
-  document.querySelector('#language-spectrum').replaceChildren(...bars);
   document.querySelector('#language-values').replaceChildren(...rows);
 }
 function refreshPublicData(){
@@ -310,7 +314,7 @@ function refreshPublicData(){
     if(!entries.length||entries.some(([,value])=>!Number.isSafeInteger(value)||value<0))return;
     const total=entries.reduce((sum,[,value])=>sum+value,0);
     if(!total)return;
-    renderLanguageSpectrum(entries,total);
+    renderLanguageLegend(entries,total);
   }).catch(()=>{});
 }
 refreshPublicData();
@@ -554,6 +558,7 @@ function paint(time){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#030306';ctx.fillRect(0,0,w,h);
   drawDepthField(travel,cameraX,cameraY);
+  window.drawSpaceWeather?.(ctx,w,h,stationary?0:orbitTime,travel,!stationary);
   const luminosity=.38+.16*Math.cos(travel*.66);
   light(cx,cy,size*.68,'rgba(44,27,91,'+luminosity*.31+')','rgba(4,4,13,0)');
   light(cx-size*.22,cy+size*.02,size*.5,'rgba(9,78,119,'+luminosity*.18+')','rgba(2,5,9,0)');
@@ -733,10 +738,25 @@ function paint(time){
       ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,y);ctx.stroke();
       ctx.globalAlpha=1;ctx.fillStyle=color;
       ctx.beginPath();ctx.arc(x,y,count>=10?2.8:1.6,0,tau);ctx.fill();
-      if(index===selected||count>=10&&!stationary){
-        const phase=index===selected?0:(orbitTime*.24+index*.151)%1;
-        ctx.globalAlpha=index===selected?.91:.45*(1-phase);
-        ctx.beginPath();ctx.arc(x,y,4+phase*7,0,tau);ctx.stroke();ctx.globalAlpha=1;
+      if(index===selected){
+        ctx.globalAlpha=.88;ctx.beginPath();ctx.arc(x,y,4,0,tau);ctx.stroke();ctx.globalAlpha=1;
+      }
+      if(count){
+        const intensity=count>=10?3:count>=4?2:1;
+        const halo=stationary?.14:.11+.065*Math.sin(orbitTime*2.3+index);
+        ctx.globalAlpha=halo;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,4+intensity*1.4,0,tau);ctx.fill();
+        if(!stationary){
+          const wave=(orbitTime*.23+index*.163)%1;
+          ctx.globalAlpha=.42*(1-wave);
+          ctx.beginPath();ctx.arc(x,y,3+wave*(5+intensity*2),0,tau);ctx.stroke();
+          for(let particle=0;particle<intensity;particle++){
+            const lift=(orbitTime*(.32-particle*.047)+index*.19+particle*.31)%1;
+            ctx.globalAlpha=Math.sin(Math.PI*lift)*.85;
+            const drift=Math.sin(lift*4+index)*lift*3+(particle-1)*1.4;
+            ctx.beginPath();ctx.arc(x+drift,y-lift*(18+intensity*5+particle*5),.85+particle*.18,0,tau);ctx.fill();
+          }
+        }
+        ctx.globalAlpha=1;
       }
     });
     ctx.textAlign='start';
@@ -758,7 +778,7 @@ function paint(time){
       sample=0;cost=0;
     }
   }
-  if(!stationary&&(chapter===0||chapter===1||activityVisible||chapter===7||(!fastUntil||time>=fastUntil)&&residual>.18||
+  if(!stationary&&(chapter===0||chapter===1||chapter===4||activityVisible||chapter===7||(!fastUntil||time>=fastUntil)&&residual>.18||
       (chapter===1&&Math.abs(nameFlow-progress)>.001)))request();
 }
 function request(){

@@ -324,6 +324,7 @@ function draw(time){
   ctx.setTransform(scale,0,0,scale,0,0);
   ctx.fillStyle='#030409';ctx.fillRect(0,0,width,height);
   ctx.drawImage(nebula,-width*(.04+flight*.08),0,width*1.18,height);
+  window.drawSpaceWeather?.(ctx,width,height,staticFrame?0:clock,flight,!staticFrame);
   stars.forEach(([x,y,z],i)=>{
     const shift=flight*(.02+z*.22);
     const px=((x+1-shift)%1)*width;

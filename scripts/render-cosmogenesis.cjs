@@ -1,4 +1,5 @@
 const fs=require('node:fs');
+const spaceLayer=require('./render-space-layer.cjs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const output=path.join(root,'assets','generated','cosmogenesis');
@@ -18,9 +19,9 @@ function text(x,y,s,size=19,fill='#f1f3ff',family='monospace'){
 function star(x,y,r,fill='#a6c8ff',opacity=1){
   return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+fill+'" opacity="'+opacity.toFixed(2)+'"/>';
 }
-function scene(id,label,description,height,content){
+function scene(id,label,description,height,content,top=0){
   fs.writeFileSync(path.join(output,id+'.svg'),
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 '+height+'" role="img" aria-labelledby="title desc">'+
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 '+top+' 1120 '+(height-top)+'" role="img" aria-labelledby="title desc">'+
     '<title id="title">'+escape(label)+'</title><desc id="desc">'+escape(description)+'</desc>'+
     '<defs><radialGradient id="dust"><stop stop-color="#29306d" stop-opacity=".48"/><stop offset="1" stop-color="#05050a" stop-opacity="0"/></radialGradient>'+
     '<radialGradient id="ion"><stop stop-color="#84e1ff" stop-opacity=".57"/><stop offset=".25" stop-color="#425a9e" stop-opacity=".24"/><stop offset="1" stop-color="#05050a" stop-opacity="0"/></radialGradient></defs>'+
@@ -38,7 +39,7 @@ const xAt=index=>startX+index*plotWidth/364;
 const heightAt=count=>Math.log1p(count)/Math.log1p(maxCount)*135;
 
 function activity(animated){
-  let chart='<defs><linearGradient id="rise" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9de8fb" stop-opacity=".43"/><stop offset="1" stop-color="#475c98" stop-opacity=".03"/></linearGradient></defs>';
+  let chart=spaceLayer(1120,334,{animated,quiet:true})+'<defs><linearGradient id="rise" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9de8fb" stop-opacity=".43"/><stop offset="1" stop-color="#475c98" stop-opacity=".03"/></linearGradient></defs>';
   chart+='<ellipse cx="839" cy="193" rx="298" ry="128" fill="url(#dust)" opacity=".66"/>';
   const weeks=Array.from({length:53},(_,week)=>{
     const start=week*7, slice=days.slice(start,start+7);
@@ -52,9 +53,23 @@ function activity(animated){
     if(!count)return;
     const x=xAt(index), y=base-heightAt(count);
     const color=count>=10?'#ffd19e':count>=4?'#a6e5f4':'#7bafd9';
+    const intensity=count>=10?3:count>=4?2:1;
+    const glow='<circle cx="'+x+'" cy="'+y+'" r="'+(5+intensity*2.7)+'" fill="url(#ion)"/>';
+    let emissions='';
+    if(animated){
+      for(let i=0;i<intensity;i++){
+        const duration=(2.8+i*.66).toFixed(2), delay=((index%19)*.17+i*.83).toFixed(2);
+        emissions+='<circle cx="'+(x+(i-1)*1.6)+'" cy="'+y+'" r="'+(1+i*.20)+'" fill="'+color+'" opacity="0">'+
+          '<animate attributeName="cy" values="'+y+';'+(y-18-intensity*6-i*5)+'" dur="'+duration+'s" begin="-'+delay+'s" repeatCount="indefinite"/>'+
+          '<animate attributeName="opacity" values="0;.88;.52;0" keyTimes="0;.15;.65;1" dur="'+duration+'s" begin="-'+delay+'s" repeatCount="indefinite"/></circle>';
+      }
+      const duration=(3.9+(index%5)*.18).toFixed(2), delay=(index%13*.33).toFixed(2);
+      emissions+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="none" stroke="'+color+'" stroke-width=".7">'+
+        '<animate attributeName="r" values="3;'+(7+intensity*3)+';'+(7+intensity*3)+'" dur="'+duration+'s" begin="-'+delay+'s" repeatCount="indefinite"/>'+
+        '<animate attributeName="opacity" values=".52;0;0" dur="'+duration+'s" begin="-'+delay+'s" repeatCount="indefinite"/></circle>';
+    }
     chart+='<g><title>'+escape(date)+' · '+count+' contributions</title><path d="M'+x.toFixed(1)+' '+base+'V'+y.toFixed(1)+'" stroke="'+color+'" opacity=".61" stroke-width="'+(count>=10?1.7:1)+'"/>'+
-      star(x,y,count>=10?2.75:1.5,color)+
-      (animated&&count>=10?'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="none" stroke="'+color+'" stroke-width=".8"><animate attributeName="r" values="3.5;10;10" dur="5.2s" begin="-'+(index%13*.37).toFixed(2)+'s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;0" dur="5.2s" begin="-'+(index%13*.37).toFixed(2)+'s" repeatCount="indefinite"/></circle>':'')+'</g>';
+      glow+star(x,y,count>=10?2.75:1.5,color)+emissions+'</g>';
   });
   days.forEach(({date},index)=>{
     if(!date.endsWith('-01')||![1,4,7,10].includes(Number(date.slice(5,7)))||index<8||index>344)return;
@@ -66,33 +81,59 @@ function activity(animated){
     text(53,111,'Public contributions',18,'#c3ccdf','system-ui,sans-serif')+
     text(1068-range.length*8.05,73,range,16,'#a4adbf','system-ui,sans-serif');
 }
-scene('activity-skyline','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(true));
-scene('activity-skyline-still','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(false));
+scene('activity-radiance','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(true));
+scene('activity-radiance-still','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(false));
 
 const bytes=Object.values(langs.bytes).reduce((a,b)=>a+b,0);
 const named=Object.entries(langs.bytes).filter(([,size])=>size>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
-const languageColors=['#8be0f0','#ffc491','#c8aff0','#9aced0','#91aaff'];
+const languageColors=['#ffbf82','#e9ab91','#e5c1bc','#aecfeb','#86c6ed','#91a4c7'];
 const remainder=bytes-named.reduce((sum,[,size])=>sum+size,0);
 const spectrum=remainder>0?[...named,['Other',remainder]]:named;
-let languageChart='<ellipse cx="756" cy="133" rx="408" ry="126" fill="url(#dust)" opacity=".73"/>';
-languageChart+=text(52,73,'Languages I use',43,'#f2f4ff','system-ui,sans-serif')+
-  text(54,104,'Share of code bytes in owned public repositories',17,'#aeb8ce','system-ui,sans-serif');
-let cursor=52;
-spectrum.forEach(([name,size],i)=>{
-  const span=1016*size/bytes;
-  const shade=languageColors[i]||'#53607c';
-  languageChart+='<rect x="'+cursor.toFixed(2)+'" y="143" width="'+span.toFixed(2)+'" height="52" fill="'+shade+'"><title>'+escape(name)+' · '+(100*size/bytes).toFixed(1)+'%</title></rect>';
-  cursor+=span;
-});
-if(bytes)languageChart+='<path d="M52 144H1068" stroke="#fff" stroke-opacity=".45"/><path d="M52 188H1068" stroke="#0a0d1b" stroke-opacity=".16" stroke-width="12"/>';
-spectrum.forEach(([name,size],i)=>{
-  const x=54+i%3*340, y=245+Math.floor(i/3)*62;
-  const shade=languageColors[i]||'#8792aa';
-  languageChart+=star(x+5,y-5,4,shade)+text(x+23,y,name,18,'#eef3ff','system-ui,sans-serif')+
-    text(x+174,y,(100*size/bytes).toFixed(1)+'%',24,shade,'system-ui,sans-serif');
-});
-if(!spectrum.length)languageChart+=text(52,164,'No public language bytes available',19,'#a4adbf','system-ui,sans-serif');
-scene('language-spectrum','Most-used languages',spectrum.map(([name,size])=>name+' '+(100*size/bytes).toFixed(1)+'%').join(', '),350,languageChart);
+const filamentX=u=>50+1020*u;
+const filamentY=u=>228-63*u+23*Math.sin(u*11)-13*Math.sin(u*21);
+function filamentPath(strand){
+  const samples=Array.from({length:57},(_,i)=>{
+    const u=i/56, spread=(strand-17.5)/17.5;
+    const drift=Math.sin(u*17+spread*5)*spread*14;
+    return filamentX(u).toFixed(1)+','+(filamentY(u)+spread*(10+14*Math.sin(Math.PI*u))+drift).toFixed(1);
+  });
+  return 'M'+samples.join('L');
+}
+function languageFilament(animated,artOnly){
+  let art=spaceLayer(1120,328,{animated,quiet:true})+'<defs><linearGradient id="silk"><stop stop-color="#71412c" stop-opacity=".15"/><stop offset=".23" stop-color="#efa76b"/><stop offset=".53" stop-color="#f3c9ad"/><stop offset=".76" stop-color="#9bd5fa"/><stop offset="1" stop-color="#476a9d" stop-opacity=".24"/></linearGradient></defs>';
+  art+='<ellipse cx="516" cy="211" rx="491" ry="104" fill="url(#dust)" opacity=".67"/>';
+  for(let i=0;i<145;i++){
+    const x=(i*271.7)%1120,y=112+(i*47.23)%199;
+    art+=star(x,y,.38+(i%8)*.08,i%7?'#a7c8e5':'#f7b68d',.12+(i%9)*.031);
+  }
+  for(let i=0;i<36;i++){
+    const d=filamentPath(i), core=1-Math.abs(i-17.5)/18;
+    art+='<path d="'+d+'" fill="none" stroke="url(#silk)" opacity="'+(.06+core*.21).toFixed(2)+'" stroke-width="'+(.45+core*.95).toFixed(2)+'"/>';
+    if(animated&&i%5===0){
+      art+='<path d="'+d+'" fill="none" stroke="url(#silk)" stroke-width="1.8" stroke-linecap="round" pathLength="100" stroke-dasharray="8 92" opacity=".55"><animate attributeName="stroke-dashoffset" from="8" to="-92" begin="-'+(i*.39).toFixed(2)+'s" dur="8s" repeatCount="indefinite"/></path>';
+    }
+  }
+  spectrum.forEach(([name,size],i)=>{
+    const u=.10+i*(.80/Math.max(1,spectrum.length-1)), x=filamentX(u), y=filamentY(u);
+    const share=size/bytes, shade=languageColors[i], radius=2.7+7*Math.sqrt(share);
+    const labelY=y+(i%2?-44:53);
+    art+='<path d="M'+x+' '+y+'V'+(labelY+(i%2?9:-16))+'" stroke="'+shade+'" opacity=".38"/>'+
+      star(x,y,radius*3.3,'url(#ion)')+star(x,y,radius,shade)+star(x,y,radius*.33,'#fff4df');
+    if(animated)art+='<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="none" stroke="'+shade+'" stroke-width=".8"><animate attributeName="r" values="'+radius+';'+radius*2.6+';'+radius*2.6+'" dur="5.6s" begin="-'+(i*.79).toFixed(2)+'s" repeatCount="indefinite"/><animate attributeName="opacity" values=".54;0;0" dur="5.6s" begin="-'+(i*.79).toFixed(2)+'s" repeatCount="indefinite"/></circle>';
+    if(!artOnly){
+      art+='<g text-anchor="middle">'+text(x,labelY,name,18,'#eff1fb','system-ui,sans-serif')+
+        text(x,labelY+20,(share*100).toFixed(1)+'%',15,shade,'system-ui,sans-serif')+'</g>';
+    }
+  });
+  if(!artOnly)art+=text(53,64,'Languages I use',41,'#f4f0f1','system-ui,sans-serif')+
+    text(54,92,'Share of code bytes across owned public repositories',16,'#aeb8ce','system-ui,sans-serif');
+  return art;
+}
+const languageDescription=spectrum.map(([name,size])=>name+' '+(100*size/bytes).toFixed(1)+'%').join(', ');
+scene('language-filament','Most-used languages',languageDescription,328,languageFilament(true,false));
+scene('language-filament-still','Most-used languages',languageDescription,328,languageFilament(false,false));
+scene('language-current','Language filament',languageDescription,322,languageFilament(true,true),93);
+scene('language-current-still','Language filament',languageDescription,322,languageFilament(false,true),93);
 if(process.argv.includes('--data-only'))process.exit(0);
 
 // Fixed seed keeps the existing Gravity and Event Horizon plates reproducible.
