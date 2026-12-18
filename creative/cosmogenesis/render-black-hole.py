@@ -43,45 +43,79 @@ for y2 in range(107,291,4):
         if ink[y2,x2]>170 and rng.random()<.66:
             glyph_particles.append((x2,y2,rng.uniform(-46,46),rng.random(),rng.random()))
 
+def ease(value):
+    value=max(0,min(value,1))
+    return value**3*(10-15*value+6*value**2)
+
+def disk_point(a,radius):
+    xx=math.cos(a)*radius
+    yy=math.sin(a)*radius*.24
+    return (width*.728+xx*math.cos(-.26)-yy*math.sin(-.26),
+            height*.505+xx*math.sin(-.26)+yy*math.cos(-.26))
+
+def trail(u,start_x,start_y,gx,gy,drift):
+    q=1-u
+    ctrl_x1=start_x*.73+gx*.27
+    ctrl_x2=start_x*.21+gx*.79
+    ctrl_y1=start_y-28+drift*.3
+    ctrl_y2=min(gy-55,start_y-60)+drift*.55
+    return (q*q*q*start_x+3*q*q*u*ctrl_x1+3*q*u*u*ctrl_x2+u*u*u*gx,
+            q*q*q*start_y+3*q*q*u*ctrl_y1+3*q*u*u*ctrl_y2+u*u*u*gy)
+
 def compose(phase, animated=False):
-    shear = .12*np.sin(angle*3-phase-radius*.023)+.09*np.sin(angle*6-2*phase+radius*.046)
+    shear = .19*np.sin(angle*3-phase-radius*.023)+.13*np.sin(angle*6-2*phase+radius*.046)
     lights = source*(1+(mask*shear)[...,None]) if animated else source
     frame = Image.fromarray(np.uint8(np.clip(lights,0,255)))
     d = ImageDraw.Draw(frame,"RGBA")
     if animated:
         for a,radius2,point,seed in particles:
-            # Integer harmonics keep the loop seamless while neighboring radii shear.
-            orbit=a+phase*(2 if radius2<150 else 1)
-            xx=math.cos(orbit)*radius2
-            yy=math.sin(orbit)*radius2*.24
-            px=width*.728+xx*math.cos(-.26)-yy*math.sin(-.26)
-            py=height*.505+xx*math.sin(-.26)+yy*math.cos(-.26)
-            if py<height*.459 and (px-width*.729)**2+(py-height*.458)**2<80**2:
+            rate=3 if radius2<123 else 2 if radius2<184 else 1
+            orbit=a+phase*rate
+            px,py=disk_point(orbit,radius2)
+            if math.sin(orbit)<0 and (px-width*.729)**2+(py-height*.458)**2<80**2:
                 continue
-            weight=(.38+.62*max(0,math.sin(orbit)))*seed
-            c=(255,185,110,round(154*weight)) if seed>.26 else (142,225,244,round(140*weight))
-            d.line((px,py,px+point*3,py-1),fill=c,width=1)
-    d.multiline_text(title_position,title,font=title_font,fill="#f1f3ff",spacing=-6)
-    if animated:
+            weight=(.42+.58*max(0,math.sin(orbit)))*seed
+            c=(255,193,122,round(218*weight)) if seed>.20 else (142,225,244,round(165*weight))
+            length=(.028+point*.024)
+            tx,ty=disk_point(orbit-length,radius2)
+            d.line((tx,ty,px,py),fill=c,width=1 if seed<.76 else 2)
+        moment=phase/math.tau
+        titleColumn=np.clip((x-50)/386,0,1)
+        titleRow=np.where(y<186,0,.048)
+        letterDelay=.38+titleColumn*.16+titleRow
+        arrive=np.clip((moment-letterDelay)/.135,0,1)
+        arrive=arrive**2*(3-2*arrive)
+        end=ease((.992-moment)/.13)
+        title_alpha=Image.fromarray(np.uint8(ink*arrive*end))
+        frame.paste((241,243,255),(0,0),title_alpha)
         for gx,gy,drift,timing,tint in glyph_particles:
-            phase2=(phase/math.tau+timing)%1
-            progress=min(1,phase2/.73)
-            smooth=progress**3*(10-15*progress+6*progress**2)
-            x0=gx+drift*(1-smooth)+math.sin(math.pi*smooth)*drift*.30
-            y0=(8+38*tint)+(gy-(8+38*tint))*smooth
-            glow=math.sin(math.pi*min(1,phase2/.86))**.62
-            alpha=round(glow*(122+108*tint))
+            group=min(1,max(0,(gx-50)/386))
+            launched=.083+group*.145+(.046 if gy>=186 else 0)+timing*.10
+            travel=(moment-launched)/(.342+timing*.075)
+            if travel<=0 or travel>=1.14:
+                continue
+            source_x,source_y=disk_point(math.pi-.18+timing*.39,150+73*tint)
+            u=ease(travel)
+            px,py=trail(u,source_x,source_y,gx,gy,drift)
+            prior=max(0,u-(.024+.041*(1-u)))
+            tx,ty=trail(prior,source_x,source_y,gx,gy,drift)
+            intensity=ease(travel/.13)*ease((1.14-travel)/.31)
+            alpha=round(intensity*(113+126*tint))
             if alpha<9:continue
-            tail=(3+9*(1-smooth))*glow
-            d.line((x0,y0-tail,x0,y0),fill=(96,184,248,alpha//2),width=1)
-            d.ellipse((x0-.8,y0-.8,x0+.8,y0+.8),fill=(195,234,255,alpha))
+            warm=(255,197,129,alpha)
+            cold=(171,225,255,alpha)
+            c=warm if u<.38 else cold
+            d.line((tx,ty,px,py),fill=(*c[:3],alpha//2),width=1)
+            d.ellipse((px-.85,py-.85,px+.85,py+.85),fill=c)
+    else:
+        d.multiline_text(title_position,title,font=title_font,fill="#f1f3ff",spacing=-6)
     d.text((60,306),"Software engineering · Developer tools · Real-time 3D",font=font("bahnschrift.ttf",21),fill="#b9bdd0")
     return frame
 
 compose(0).save(root/"about-bruno-still.webp","WEBP",quality=91,method=6)
-frames=[compose(i/40*math.tau,True) for i in range(40)]
-frames[0].save(root/"about-bruno-motion.webp","WEBP",save_all=True,append_images=frames[1:],
-    duration=92,loop=0,quality=83,method=5)
+frames=[compose(i/58*math.tau,True) for i in range(58)]
+frames[0].save(root/"accretion-to-name.webp","WEBP",save_all=True,append_images=frames[1:],
+    duration=82,loop=0,quality=82,method=5)
 
 def render_horizon(phase):
     size = (1008,249)

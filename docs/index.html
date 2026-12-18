@@ -158,11 +158,11 @@ function blackHole(x,y,radius,t,intensity){
     for(let j=0;j<43;j++){
       const k=i*43+j, radial=points[k*7+1];
       const r=radius*(1.02+radial*1.6);
-      const a=points[k*7]+t*(.58/(.62+radial*1.65));
+      const a=points[k*7]+t*(1.14/(.62+radial*1.65));
       const px=Math.cos(a)*r;
       const py=Math.sin(a)*r*edge-(Math.sin(a)<0?radius*Math.pow(-Math.sin(a),1.7)*.53:0);
       if(Math.sin(a)<0&&Math.hypot(px,py)<radius*.56)continue;
-      const length=radius*(.010+radial*.025);
+      const length=radius*(.017+radial*.032);
       ctx.moveTo(px,py);
       ctx.lineTo(px-Math.sin(a)*length,py+Math.cos(a)*length*edge);
     }
@@ -420,6 +420,12 @@ function paint(time){
     if(forming>.005)blackHole(cx,cy,radius,stationary?2.0:orbitTime,.21+forming*.79);
     else light(cx,cy,15,'rgba(239,245,255,.65)','rgba(69,108,187,0)');
   }
+  const forgeX=w*(w>640?.77:.67), forgeY=h*(w>640?.30:.25);
+  const forgeRadius=size*(w>640?.117:.13);
+  if(chapter===1){
+    const sourceGlow=stationary?.37:1-.80*smoother((nameFlow-.24)/.53);
+    blackHole(forgeX,forgeY,forgeRadius,stationary?2.0:orbitTime,sourceGlow);
+  }
   if(chapter===2){
     const linked=ease((p-.25)/.65);
     clusterCenters.forEach(([x,y],i)=>{
@@ -482,12 +488,16 @@ function paint(time){
       const [gx,gy,letter]=typography[Math.floor(strand*typography.length)];
       const f=stationary?1:smoother((nameFlow+.14-letter*.0108)/.38);
       const targetX=bounds.left+gx,targetY=bounds.top+gy;
-      const bend=Math.sin(f*Math.PI)*size*.077*(interval-.48);
-      const startX=targetX+(interval-.50)*size*.28;
-      const startY=Math.max(-90,bounds.top-size*(.34+z*.46));
-      const driftWeight=smoother((nameFlow+.17)/.23);
-      x=mix(mix(x,startX,driftWeight),targetX,f)+bend;
-      y=mix(mix(y,startY,driftWeight),targetY,f*f);
+      const a=Math.PI-.19+strand*.42;
+      const r=forgeRadius*(1.20+interval*.74);
+      const diskX=Math.cos(a)*r,diskY=Math.sin(a)*r*.30;
+      const startX=forgeX+diskX*Math.cos(-.31)-diskY*Math.sin(-.31);
+      const startY=forgeY+diskX*Math.sin(-.31)+diskY*Math.cos(-.31);
+      const q=1-f, bend=(interval-.48)*size*.085;
+      const c1x=mix(startX,targetX,.30),c2x=mix(startX,targetX,.78);
+      const c1y=startY-size*.035+bend,c2y=Math.min(startY,targetY)-size*.12+bend;
+      x=q*q*q*startX+3*q*q*f*c1x+3*q*f*f*c2x+f*f*f*targetX;
+      y=q*q*q*startY+3*q*q*f*c1y+3*q*f*f*c2y+f*f*f*targetY;
       if(f>.08&&f<.98&&!stationary&&time>=fastUntil){
         ctx.moveTo(x,y-(4+12*z)*Math.sin(Math.PI*f));
         ctx.lineTo(x,y);
@@ -587,7 +597,7 @@ function paint(time){
       sample=0;cost=0;
     }
   }
-  if(!stationary&&(chapter===0||chapter===7||(!fastUntil||time>=fastUntil)&&residual>.18||
+  if(!stationary&&(chapter===0||chapter===1||chapter===7||(!fastUntil||time>=fastUntil)&&residual>.18||
       (chapter===1&&Math.abs(nameFlow-progress)>.001)))request();
 }
 function request(){
