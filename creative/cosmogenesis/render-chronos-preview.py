@@ -109,5 +109,5 @@ def compose(animate):
 
 
 if __name__ == "__main__":
-    for animate, filename in [(True,"chronos-preview.svg"),(False,"chronos-preview-still.svg")]:
+    for animate, filename in [(True,"chronos-preview-silk.svg"),(False,"chronos-preview-still-silk.svg")]:
         (Path(__file__).parent / filename).write_text(compose(animate),encoding="utf-8")

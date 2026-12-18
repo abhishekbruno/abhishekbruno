@@ -59,8 +59,8 @@ def document(art_only=False, animated=True):
 
 
 if __name__ == "__main__":
-    for art_only, animated, target in ((False, True, ART/"antigravity-gateway.svg"),
-                                      (False, False, ART/"antigravity-gateway-still.svg"),
+    for art_only, animated, target in ((False, True, ART/"antigravity-gateway-silk.svg"),
+                                      (False, False, ART/"antigravity-gateway-still-silk.svg"),
                                       (True, True, WEB/"antigravity-orbit.svg"),
                                       (True, False, WEB/"antigravity-orbit-still.svg")):
         target.write_text(document(art_only,animated),encoding="utf-8")
