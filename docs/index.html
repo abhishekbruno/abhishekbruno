@@ -144,13 +144,21 @@ const projectKnots=[[.40,.73],[.66,.47],[.875,.23]];
 const riftSurface=document.createElement('canvas');
 riftSurface.width=1120;riftSurface.height=373;
 const riftContext=riftSurface.getContext('2d');
+const riftPlate=document.createElement('canvas');
+riftPlate.width=1120;riftPlate.height=373;
+const plateContext=riftPlate.getContext('2d');
+let plateReady=false;
 function riftOffset(u,phase){
   return (.71+.29*Math.sin(Math.PI*clip(u)))*
-    (21*Math.sin(u*12.7-phase)+4.6*Math.sin(u*24.9-phase*2+.8));
+    (19*Math.sin(u*10.9-phase)+1.8*Math.sin(u*21.8-phase*2+.8));
 }
 function paintRift(time,stationary){
   riftContext.clearRect(0,0,1120,373);
-  riftContext.drawImage(filamentArt,0,0,1120,373);
+  if(!plateReady){
+    plateContext.drawImage(filamentArt,0,0,1120,373);
+    plateReady=true;
+  }
+  riftContext.drawImage(riftPlate,0,0);
   if(stationary)return;
   const spectrum=riftContext.createLinearGradient(0,0,1120,0);
   spectrum.addColorStop(0,'#bd5932');
@@ -535,14 +543,14 @@ function paint(time){
   filamentLinks.hidden=!filament;
   if(filament&&filamentArt.complete&&filamentArt.naturalWidth){
     const {left,top,width,height}=filament;
-    const phase=orbitTime*tau/5.8;
+    const phase=orbitTime*tau/6.8;
     const offset=u=>stationary?0:riftOffset(u,phase)*height/373;
     paintRift(orbitTime,stationary);
     ctx.globalAlpha=.95;
     if(stationary){
       ctx.drawImage(riftSurface,left,top,width,height);
     }else{
-      const divisions=w<680?52:88;
+      const divisions=w<680?50:74;
       for(let i=0;i<divisions;i++){
         const u=i/divisions,v=(i+1)/divisions;
         const x=left+width*u, segment=width/divisions;

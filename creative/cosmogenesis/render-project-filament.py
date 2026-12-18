@@ -105,12 +105,14 @@ for i in range(195):
     strands.append((line,gradient,opacity,width))
 
 NUMBER = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)")
-WAVE_PHASES = [0,pi/2,pi,pi*1.5,0]
+WAVE_STEPS = 10
+WAVE_DURATION = 6.8
+WAVE_PHASES = [2*pi*i/WAVE_STEPS for i in range(WAVE_STEPS)]+[0]
 
 def ripple(x,phase):
     u=x/WIDTH
     envelope=.71+.29*sin(pi*max(0,min(1,u)))
-    return envelope*(21*sin(u*12.7-phase)+4.6*sin(u*24.9-phase*2+.8))
+    return envelope*(19*sin(u*10.9-phase)+1.8*sin(u*21.8-phase*2+.8))
 
 def bend_line(line,phase):
     index=0
@@ -124,21 +126,33 @@ def bend_line(line,phase):
         return f"{float(match[0])+ripple(last_x,phase):.1f}"
     return NUMBER.sub(shift,line)
 
+def compact(line):
+    """Encode cubic segments relative to their start to keep the animation small."""
+    values=[float(num) for num in NUMBER.findall(line)]
+    x,y=values[:2]
+    def fmt(value):
+        return f"{value:.1f}".rstrip("0").rstrip(".") if abs(value)>=.05 else "0"
+    result="M"+fmt(x)+" "+fmt(y)+"c"
+    groups=[]
+    for i in range(2,len(values),6):
+        control=values[i:i+6]
+        groups.append(" ".join(fmt(value-(x if j%2==0 else y)) for j,value in enumerate(control)))
+        x,y=control[-2:]
+    return result+" ".join(groups)
+
 def bend_frames(line,animated):
     if not animated:
         return line,''
-    frames=[bend_line(line,p) for p in WAVE_PHASES]
+    frames=[compact(bend_line(line,p)) for p in WAVE_PHASES]
     return frames[0],(
-        f'<animate attributeName="d" values="{";".join(frames)}" dur="5.8s" '
-        'keyTimes="0;.25;.5;.75;1" calcMode="spline" '
-        'keySplines=".39 .13 .61 .87;.39 .13 .61 .87;.39 .13 .61 .87;.39 .13 .61 .87" repeatCount="indefinite"/>'
+        f'<animate attributeName="d" values="{";".join(frames)}" dur="{WAVE_DURATION}s" '
+        'calcMode="linear" repeatCount="indefinite"/>'
     )
 
 def anchored(x):
     offsets=";".join(f"0 {ripple(x,p):.1f}" for p in WAVE_PHASES)
     return (f'<animateTransform attributeName="transform" type="translate" values="{offsets}" '
-            'dur="5.8s" keyTimes="0;.25;.5;.75;1" calcMode="spline" '
-            'keySplines=".39 .13 .61 .87;.39 .13 .61 .87;.39 .13 .61 .87;.39 .13 .61 .87" repeatCount="indefinite"/>')
+            f'dur="{WAVE_DURATION}s" calcMode="linear" repeatCount="indefinite"/>')
 
 def draw(animated):
     pieces=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">',
@@ -195,5 +209,5 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("spacetime-rift.svg",True),("spacetime-rift-still.svg",False)):
+for name,animated in (("spacetime-rift-flow.svg",True),("spacetime-rift-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")
