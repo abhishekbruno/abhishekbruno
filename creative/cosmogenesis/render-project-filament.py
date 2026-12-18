@@ -115,8 +115,23 @@ def draw(animated):
     for line,gradient,opacity,width in strands:
         pieces.append(f'<path d="{line}" stroke="url(#{gradient})" stroke-width="{width:.2f}" opacity="{opacity:.3f}"/>')
     if animated:
-        for i,(line,gradient,_,_) in enumerate(strands[:14]):
-            pieces.append(f'<path d="{line}" pathLength="1" stroke="url(#{gradient})" stroke-width="{.66+i%3*.36:.2f}" opacity="{.33+i%4*.10:.2f}" stroke-dasharray=".031 .969"><animate attributeName="stroke-dashoffset" from="0" to="-1" begin="-{i*.57:.2f}s" dur="{7.0+i%5*1.15:.2f}s" repeatCount="indefinite"/></path>')
+        for i,(offset,phase) in enumerate(((-.055,.63),(-.034,2.84),(-.018,4.14),
+                                           (.006,1.45),(.025,3.42),(.046,5.51),(.069,.26))):
+            # A fixed streamline carries the current left to right. Its geometry never morphs.
+            line=path(-.11,1.12,offset,phase,.024,53)
+            gradient="ion" if i in (1,4,6) else "copper"
+            cycle=6.7+i*.70
+            start=-(i*1.07+.8)
+            for step,(length,thickness,opacity) in enumerate((
+                (.840,.87,.13),(.29,2.8,.16),(.115,1.22,.57),(.045,.64,.76),
+            )):
+                role=' class="river-current"' if step==2 else ''
+                shift=start-step*.12
+                pieces.append(f'<path{role} d="{line}" pathLength="1" stroke="url(#{gradient})" '
+                    f'stroke-width="{thickness}" opacity="{opacity}" '
+                    f'stroke-dasharray="{length:.3f} {1-length:.3f}">'
+                    f'<animate attributeName="stroke-dashoffset" from="0" to="-1" '
+                    f'begin="{shift:.2f}s" dur="{cycle:.2f}s" repeatCount="indefinite"/></path>')
     pieces.append('</g>')
     for i,(x,y,label,role,color) in enumerate(PROJECTS):
         cx=x*WIDTH
@@ -129,5 +144,5 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("project-filament.svg",True),("project-filament-still.svg",False)):
+for name,animated in (("project-filament-current.svg",True),("project-filament-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")
