@@ -1,4 +1,5 @@
 """Render the Antigravity Bridge artwork for GitHub and the hosted exhibit."""
+from math import cos, sin
 from pathlib import Path
 from random import Random
 
@@ -41,14 +42,27 @@ def document(art_only=False, animated=True):
                   '<ellipse cx="991" cy="111" rx="57" ry="71" fill="url(#rim)" opacity=".84"/>'])
     for index in range(9):
         x=749+index*8
+        y=169-index*2
+        radius=42+index*2
         color='url(#metal)' if index%3!=1 else '#af825e'
-        parts.append(f'<ellipse cx="{x}" cy="{169-index*2}" rx="{42+index*2.0:.1f}" ry="{108-index*1.9:.1f}" transform="rotate(23 {x} {169-index*2})" fill="none" stroke="{color}" stroke-width="{2.3 if index in (0,3,8) else .75}" opacity="{.94 if index in (0,3,8) else .51}"/>')
+        spin=""
+        if animated:
+            duration=5.4+index*.33
+            delay=index*.56
+            spin=(f'<animate attributeName="rx" values="{radius};{radius*.25:.1f};{radius};{radius*.25:.1f};{radius}" dur="{duration:.2f}s" begin="-{delay:.2f}s" repeatCount="indefinite"/>'
+                  f'<animateTransform attributeName="transform" type="rotate" from="{23+index*3} {x} {y}" to="{383+index*3} {x} {y}" dur="{duration*2:.2f}s" begin="-{delay:.2f}s" repeatCount="indefinite"/>')
+        parts.append(f'<ellipse cx="{x}" cy="{y}" rx="{radius}" ry="{108-index*1.9:.1f}" transform="rotate(23 {x} {y})" fill="none" stroke="{color}" stroke-width="{2.3 if index in (0,3,8) else .75}" opacity="{.94 if index in (0,3,8) else .51}">{spin}</ellipse>')
     parts += ['<circle cx="598" cy="204" r="43" fill="url(#core)"/>',
-              '<circle cx="989" cy="111" r="3.4" fill="#e6f6ff"/>',
-              '<circle cx="790" cy="153" r="4.3" fill="#fff2cf"/>',
-              '<circle cx="598" cy="204" r="2.9" fill="#fff2cf"/>']
+              '<circle cx="989" cy="111" r="3.4" fill="#e6f6ff"/>']
+    pulse = '<animate attributeName="r" values="33;42;33" dur="2.8s" repeatCount="indefinite"/>' if animated else ''
+    parts.append(f'<circle cx="790" cy="153" r="37" fill="url(#core)">{pulse}</circle>')
+    parts.append('<circle cx="790" cy="153" r="6.4" fill="#fff9dc"/><path d="M774 153h32m-16-14v28" stroke="#fff2c1" stroke-width=".8" opacity=".72"/>')
+    parts.append('<circle cx="598" cy="204" r="2.9" fill="#fff2cf"/>')
     if animated:
-        parts.append('<ellipse cx="790" cy="153" rx="4" ry="2" fill="none" stroke="#ebc99e" stroke-width=".8"><animate attributeName="rx" values="4;65" dur="5s" repeatCount="indefinite"/><animate attributeName="ry" values="2;91" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;.12;0" dur="5s" repeatCount="indefinite"/></ellipse>')
+        for i in range(5):
+            angle=i*1.2566
+            x,y=790+28*cos(angle),153+14*sin(angle)
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{1.65-i*.18:.2f}" fill="#ffe3b5"><animateTransform attributeName="transform" type="rotate" from="0 790 153" to="360 790 153" dur="{2.7+i*.28:.2f}s" begin="-{i*.47:.2f}s" repeatCount="indefinite"/></circle>')
     for x,y,offset,label in [(598,204,71,'GOOGLE ANTIGRAVITY'),(790,153,151,'INSPECTION GATEWAY'),(989,111,130,'UNREAL EDITOR')]:
         parts.append(f'<path d="M{x} {y+8}V{y+offset-14}" stroke="#998577" stroke-width=".65" opacity=".64"/><text x="{x}" y="{y+offset}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" letter-spacing="1.05" fill="#ead7c4" stroke="#090a11" stroke-width="3" paint-order="stroke">{label}</text>')
     if not art_only:
@@ -59,8 +73,8 @@ def document(art_only=False, animated=True):
 
 
 if __name__ == "__main__":
-    for art_only, animated, target in ((False, True, ART/"antigravity-gateway-silk.svg"),
-                                      (False, False, ART/"antigravity-gateway-still-silk.svg"),
-                                      (True, True, WEB/"antigravity-orbit.svg"),
-                                      (True, False, WEB/"antigravity-orbit-still.svg")):
+    for art_only, animated, target in ((False, True, ART/"antigravity-gateway-silk-core.svg"),
+                                      (False, False, ART/"antigravity-gateway-still-silk-core.svg"),
+                                      (True, True, WEB/"antigravity-orbit-core.svg"),
+                                      (True, False, WEB/"antigravity-orbit-still-core.svg")):
         target.write_text(document(art_only,animated),encoding="utf-8")

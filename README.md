@@ -24,8 +24,8 @@
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#gravity">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/antigravity-gateway-still-silk.svg">
-    <img width="100%" src="creative/cosmogenesis/antigravity-gateway-silk.svg" alt="Unreal Antigravity Bridge. Google Antigravity connects through a read-only inspection gateway to Unreal Editor’s native MCP toolsets.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/antigravity-gateway-still-silk-core.svg">
+    <img width="100%" src="creative/cosmogenesis/antigravity-gateway-silk-core.svg" alt="Unreal Antigravity Bridge. Google Antigravity connects through a read-only inspection gateway to Unreal Editor’s native MCP toolsets.">
   </picture>
 </a>
 
