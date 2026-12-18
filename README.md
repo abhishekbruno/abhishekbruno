@@ -1,61 +1,40 @@
-# Abhishek Bruno
+# Abhishek Bruno · The Living Comic
 
-![The Living Comic cover with a halftone concept portrait and Abhishek Bruno's name](assets/living-comic/cover.png)
+<a href="https://abhishekbruno.github.io/abhishekbruno/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/living-comic-v2/cover.webp">
+    <img width="100%" src="assets/living-comic-v2/cover.gif" alt="The Living Comic. Abhishek Bruno, developer tools for Unreal Editor, Python automation, and the interactive web.">
+  </picture>
+</a>
 
-I build developer tools for Unreal Editor workflows, Python automation, and interactive applications.
+**[Read the interactive comic ↗](https://abhishekbruno.github.io/abhishekbruno/)**
 
-**[Open the live V2 comic preview ↗](https://abhishekbruno.github.io/abhishekbruno/)**
+I build developer tools for Unreal Editor, Python automation, and interactive applications.
 
-[Flagship](#02--unreal-codex-bridge) · [Toolbox](#03--the-developer-arsenal) · [GitHub activity](#04--the-evidence) · [Projects](#05--the-project-collection) · [Contact](#06--to-be-continued)
+<img width="100%" src="assets/living-comic-v2/origin.webp" alt="Origin chapter. Three asymmetrical ink panels follow the character from an outdoor scene to a workstation and Unreal Editor.">
 
-## 01 / The origin story
+> **01 · The origin.** Three repository milestones in UTC: [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) opened on Nov 20, 2026, [TRIAD](https://github.com/abhishekbruno/triad-desktop) on Nov 21, and [Portfolio](https://github.com/abhishekbruno/portfolio) on Nov 22.
 
-| Repository milestone (UTC) | What I built |
-| --- | --- |
-| **20 Nov 2026** · [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) | A bridge from Codex to Unreal Editor for project inspection and editor automation. |
-| **21 Nov 2026** · [TRIAD](https://github.com/abhishekbruno/triad-desktop) | A Windows workspace for discovering desktop app windows and saving local sessions. |
-| **22 Nov 2026** · [Portfolio](https://github.com/abhishekbruno/portfolio) | A React portfolio with an interactive Three.js hero and project details. |
+<img width="100%" src="assets/living-comic-v2/flagship.webp" alt="An exploded illustration of three machine modules represents the Codex client, loopback MCP, and Unreal Editor.">
 
-Dates are the public repository creation dates.
+> **02 · The flagship.** The experimental bridge connects Codex to Unreal Editor over loopback MCP. It provides project inspection, SQLite indexing, and Blueprint authoring. The project documents verification on Unreal Engine 5.8.4 on Windows. [See the architecture and verification ↗](https://github.com/abhishekbruno/unreal-codex-bridge)
 
-## 02 / Unreal Codex Bridge
+<img width="100%" src="assets/living-comic-v2/arsenal.webp" alt="The arsenal shows Python on a laptop, React on a display, and Unreal Engine as workshop equipment.">
 
-![Comic concept panel illustrating connected systems](assets/living-comic/flagship.webp)
+> **03 · The arsenal.** Python and MCP for [editor automation](https://github.com/abhishekbruno/unreal-codex-bridge), PySide6 and SQLite for [local sessions](https://github.com/abhishekbruno/triad-desktop), and React and Three.js for [the web](https://github.com/abhishekbruno/portfolio).
 
-**Codex client → loopback MCP → verified editor session → Unreal Editor tools**
+<a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">
+  <img width="100%" src="assets/generated/comic-activity.svg" alt="The evidence. A comic-style printing plate showing the current saved public contribution count and daily activity over 365 days.">
+</a>
 
-The experimental bridge provides project inspection, SQLite indexing, and Blueprint authoring. Its repository documents a Windows verification run on Unreal Engine 5.8.4.
+> **04 · The engineering record.** Every ink square represents a day in the [public GitHub contribution calendar](https://github.com/abhishekbruno?tab=overview#js-contribution-activity). The print updates from the profile’s scheduled GitHub snapshot.
 
-[Explore the architecture and verification notes](https://github.com/abhishekbruno/unreal-codex-bridge)
+<img width="100%" src="assets/living-comic-v2/projects.webp" alt="Two illustrated episode covers for Portfolio and TRIAD.">
 
-## 03 / The developer arsenal
+> **05 · The collection.** [Portfolio](https://github.com/abhishekbruno/portfolio) brings React and Three.js to the web. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes Windows desktop sessions with PySide6 and SQLite.
 
-| Editor tooling | Local applications | Interactive web |
-| --- | --- | --- |
-| Unreal Engine · MCP · Python | Python · PySide6 · SQLite | React · Three.js |
+[Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge) · [MetaHuman](https://github.com/abhishekbruno/metahuman) · [Unreal–Colab Compute Bridge](https://github.com/abhishekbruno/unreal-colab-compute-bridge) · [Drug Discovery Phase 1](https://github.com/abhishekbruno/drug-discovery-phase1) · [Bushido Chronicles](https://abhishekbruno.github.io/bushido-chronicles/)
 
-## 04 / The evidence
+<img width="100%" src="assets/living-comic-v2/finale.webp" alt="A character looks across an industrial city at sunset. To be continued.">
 
-[![365 days of public contribution activity](assets/generated/contribution-heatmap.svg)](https://github.com/abhishekbruno?tab=overview#js-contribution-activity)
-
-![Public repository language-byte distribution](assets/generated/language-stack.svg)
-
-Language distribution covers owned public repositories, excluding forks and archives.
-
-## 05 / The project collection
-
-| Episode | Project |
-| --- | --- |
-| **01 · Editor integration** | [Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge) integrates Google Antigravity with Unreal Editor, with Blueprint tools and gameplay checks. |
-| **02 · Interactive web** | [Portfolio](https://abhishekbruno.github.io/portfolio/) is a React showcase with interactive 3D. [Bushido Chronicles](https://abhishekbruno.github.io/bushido-chronicles/) explores Japanese history. |
-| **03 · Desktop tools** | [TRIAD](https://github.com/abhishekbruno/triad-desktop) is an experimental Windows workspace for organizing local sessions. |
-| **04 · Research tooling** | [Drug Discovery Phase 1](https://github.com/abhishekbruno/drug-discovery-phase1) documents a reproducible CPU molecular docking workflow. |
-| **05 · Unreal experiments** | [MetaHuman](https://github.com/abhishekbruno/metahuman) provides local character-editing tools. [Unreal–Colab Compute Bridge](https://github.com/abhishekbruno/unreal-colab-compute-bridge) connects Unreal with Colab compute. |
-
-## 06 / To be continued
-
-![Comic concept artwork of a character overlooking a city skyline](assets/living-comic/finale.webp)
-
-[Get in touch through my portfolio](https://abhishekbruno.github.io/portfolio/) · [Read the live V2 comic preview](https://abhishekbruno.github.io/abhishekbruno/)
-
-<sub>Artwork from The Living Comic storyboard concept.</sub>
+> **06 · To be continued…** [Get in touch through my portfolio ↗](https://abhishekbruno.github.io/portfolio/)

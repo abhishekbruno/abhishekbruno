@@ -28,6 +28,50 @@ def svg(name,title,height,content):
     (OUT/f"{name}.svg").write_text(doc,encoding="utf-8")
 
 
+def comic_activity(activity):
+    """Print the verified calendar as an illustrated contribution panel."""
+    days = activity["days"]
+    palette = ("#cdb38a", "#b97654", "#a54b37", "#ac2921", "#382019")
+    cells = []
+    for index, day in enumerate(days):
+        count = day["count"]
+        band = sum(count >= threshold for threshold in (1, 3, 6, 10))
+        x, y = 335 + index // 7 * 11.8, 116 + index % 7 * 15
+        cells.append(
+            f'<rect x="{x:.1f}" y="{y}" width="10" height="12" fill="{palette[band]}">'
+            f'<title>{escape(day["date"])}: {count} contributions</title></rect>'
+        )
+    period = f'{days[0]["date"]} to {days[-1]["date"]}'
+    doc = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-labelledby="title desc">'
+        '<title id="title">The engineering record</title>'
+        f'<desc id="desc">{activity["total"]} public contributions from {period}.</desc>'
+        '<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">'
+        '<circle cx="2" cy="2" r="1" fill="#391d16"/></pattern>'
+        '<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse">'
+        '<path d="M0 9L9 0 M3 9L9 3" stroke="#381f18" stroke-width="0.9"/></pattern></defs>'
+        '<rect width="1000" height="260" fill="#e7c797"/>'
+        '<path d="M0 0H335L280 260H0Z" fill="#96291e"/>'
+        '<path d="M0 0H335L280 260H0Z" fill="url(#hatch)"/>'
+        '<path d="M313 12H988V248H267Z" fill="#f0d6a5" stroke="#221610" stroke-width="5"/>'
+        '<path d="M320 19H981V245H277Z" fill="url(#dots)" opacity=".16"/>'
+        '<rect x="320" y="94" width="652" height="132" fill="#e9ca9b" stroke="#321b13" stroke-width="2"/>'
+        '<g font-family="system-ui, sans-serif">'
+        + row("THE ENGINEERING", 24, 48, 25, "#fff0cb")
+        + row("RECORD", 24, 79, 36, "#fff0cb")
+        + '<path d="M19 97H261L244 188H19Z" fill="#281911" stroke="#f1cf92" stroke-width="3"/>'
+        + row(activity["total"], 37, 157, 61, "#f0d6a5")
+        + row("PUBLIC CONTRIBUTIONS", 38, 178, 14, "#f0d6a5")
+        + row("365 DAYS IN INK", 335, 54, 30, "#2a1911")
+        + row(period, 335, 80, 18, "#2a1911")
+        + "".join(cells)
+        + row("No activity → heavier ink for more contributions", 336, 242, 13, "#2a1911")
+        + '</g><rect x="3" y="3" width="994" height="254" fill="none" stroke="#21150e" stroke-width="6"/></svg>'
+    )
+    ElementTree.fromstring(doc)
+    (OUT / "comic-activity.svg").write_text(doc, encoding="utf-8")
+
+
 def build(*, assets_only=False):
     p, repos, activity, lang = [json.loads((ROOT/"data"/f"{key}.json").read_text(encoding="utf8")) for key in KEYS]
     if len(activity["days"]) != 365 or len(repos)!=p["repositories"]:
@@ -56,6 +100,7 @@ def build(*, assets_only=False):
     svg("contribution-heatmap","365 days of public contributions",222,
         row("Contribution activity",32,43,27)+''.join(tiles)+
         row(f'{activity["days"][0]["date"]}  to  {activity["days"][-1]["date"]}  ·  Public GitHub calendar',32,202,16))
+    comic_activity(activity)
     langs=sorted(lang["bytes"].items(),key=lambda x:-x[1])[:5]
     total=sum(lang["bytes"].values()) or 1
     bars=[]
@@ -75,14 +120,14 @@ def build(*, assets_only=False):
     svg("section-divider","AMBER section divider",18,'<path d="M35 9H965" stroke="#d97706" stroke-width="2"/>')
     svg("footer","AMBER footer",59,row("AMBER  /  Public GitHub data",30,37,18,"#fcd34d"))
     if assets_only:
-        print("Generated eight validated README SVG assets.")
+        print("Generated nine validated README SVG assets.")
         return
     dist=ROOT/"dist"
     dist.mkdir(exist_ok=True)
     for name in ("index.html","amber.css","amber.js"):
         shutil.copyfile(ROOT/"web"/name,dist/name)
     shutil.copytree(ROOT/"data",dist/"data",dirs_exist_ok=True,ignore=shutil.ignore_patterns("*.tmp"))
-    print("Verified eight SVG assets and built dist.")
+    print("Verified nine SVG assets and built dist.")
 
 
 if __name__=="__main__":
