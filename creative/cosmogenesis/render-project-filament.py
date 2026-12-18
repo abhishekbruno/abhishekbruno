@@ -162,11 +162,30 @@ def moving_details():
                             f'begin="-{i*1.87:.2f}s" dur="{duration:.2f}s" repeatCount="indefinite"/></path>')
     return ''.join(elements)+'</g>'
 
+BURSTS=[(188,98,34,"#82a9ea",12.8,2.1),(559,84,40,"#d98f87",15.7,7.4),(943,286,35,"#8fbce9",17.5,11.3)]
+
+def incursions(animated):
+    layers=['<g aria-hidden="true">']
+    for i,(x,y,r,color,duration,delay) in enumerate(BURSTS):
+        layers.append(f'<g transform="translate({x} {y})"><path d="M-36 19Q-9 14 -7 1Q-2 -13 35 -20 M-28 18Q-3 13 1 0Q6 -10 33 -18" fill="none" stroke="{color}" stroke-width=".65" opacity=".28"/><ellipse rx="{r}" ry="{r*.44:.1f}" fill="url(#cool)" opacity=".21"/>')
+        if animated:
+            timing=f'begin="-{delay}s" dur="{duration}s" repeatCount="indefinite"'
+            layers.append(f'<g opacity="0"><animate attributeName="opacity" values="0;.55;.36;0;0" keyTimes="0;.09;.22;.48;1" {timing}/><ellipse fill="none" rx="{r}" ry="{r*.61:.1f}" stroke="{color}" stroke-width=".7">')
+            layers.append(f'<animateTransform attributeName="transform" type="scale" values=".08;1.72;1.72" keyTimes="0;.48;1" {timing}/></ellipse><g>')
+            layers.append(f'<animateTransform attributeName="transform" type="scale" values=".12;1.42;1.42" keyTimes="0;.48;1" {timing}/>')
+            for j in range(19):
+                a=j*2.39996
+                radius=r*(.54+j%7*.13)
+                layers.append(f'<circle cx="{cos(a)*radius:.1f}" cy="{sin(a)*radius*.75:.1f}" r="{.50+j%4*.12:.2f}" fill="{color}"/>')
+            layers.append('</g></g>')
+        layers.append('</g>')
+    return ''.join(layers)+'</g>'
+
 def draw(animated):
     pieces=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">',
         '<title id="title">Projects in the stellar filament</title>',
         '<desc id="desc">Connected copper and blue filaments lead through three points, from left to right: Unreal Codex Bridge, TRIAD, Portfolio.</desc>',
-        defs,f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#030306"/>',haze,*sky,*background,
+        defs,f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#030306"/>',haze,*sky,incursions(animated),*background,
         '<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)">']
     for line,gradient,opacity,width in strands[:43:2]:
         pieces.append(f'<path d="{line}" stroke="url(#{gradient})" stroke-width="{width*5.2:.2f}" opacity="{opacity*.84:.3f}"/>')
@@ -174,8 +193,8 @@ def draw(animated):
     for line,gradient,opacity,width in strands:
         pieces.append(f'<path d="{line}" stroke="url(#{gradient})" stroke-width="{width:.2f}" opacity="{opacity:.3f}"/>')
     if animated:
-        for i,(line,gradient,_,_) in enumerate(strands[:14]):
-            pieces.append(f'<path d="{line}" pathLength="1" stroke="url(#{gradient})" stroke-width="{.66+i%3*.36:.2f}" opacity="{.33+i%4*.10:.2f}" stroke-dasharray=".031 .969"><animate attributeName="stroke-dashoffset" from="0" to="-1" begin="-{i*.57:.2f}s" dur="{7.0+i%5*1.15:.2f}s" repeatCount="indefinite"/></path>')
+        for i,(line,gradient,_,_) in enumerate(strands):
+            pieces.append(f'<path d="{line}" pathLength="1" stroke="url(#{gradient})" stroke-width="{.66+i%3*.36:.2f}" opacity="{.16+i%4*.06:.2f}" stroke-dasharray=".064 .936"><animate attributeName="stroke-dashoffset" from="0" to="-1" begin="-{i*.57:.2f}s" dur="{7.0+i%5*1.15:.2f}s" repeatCount="indefinite"/></path>')
     pieces.append('</g>')
     if animated:pieces.append(moving_details())
     for i,(x,y,label,role,color) in enumerate(PROJECTS):
@@ -189,10 +208,12 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("project-filament-deep-space.svg",True),("project-filament-deep-space-still.svg",False)):
+for name,animated in (("project-filament-incursions.svg",True),("project-filament-incursions-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")
 
 if __name__=="__main__":
     bundle={key:[[[round(x,2),round(y,2)] for x,y in points] for _,points in geometry]
             for key,geometry in (("dust",DUST),("flares",FLARES))}
+    bundle["strands"]=[line for line,*_ in strands]
+    bundle["bursts"]=BURSTS
     (ROOT/"filament-motion-tracks.json").write_text(json.dumps(bundle,separators=(",",":"))+"\n",encoding="utf8",newline="\n")
