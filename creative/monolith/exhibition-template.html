@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Architect × Monolith | Abhishek Bruno</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#202124;--text:#f2efe8;--muted:#afb0b2;--line:#3b4147;--signal:#64d8ff}
+:root[data-theme=light]{color-scheme:light;--bg:#e9e6df;--panel:#d0cdc6;--text:#131313;--muted:#575b60;--line:#a4a39f;--signal:#195c91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}a{color:var(--signal);text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:4px}main,header,footer{max-width:846px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}header strong,.kicker,nav,small{font: .78rem/1.45 Consolas,monospace;letter-spacing:.06em}button{color:var(--text);background:var(--panel);padding:7px 12px;border:1px solid var(--line);font:inherit;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.chapter{position:relative;scroll-margin-top:12px;padding:21px 0 34px;border-top:1px solid var(--line)}.kicker{color:var(--signal)}h1,h2,p{margin:0 0 8px}h1,h2{font-family:Bahnschrift,system-ui,sans-serif;line-height:.92;font-weight:750;letter-spacing:-.06em}h1{font-size:clamp(2.9rem,10vw,6.2rem)}h2{font-size:clamp(2.1rem,7vw,4.6rem)}.drawing{background:var(--panel);display:block;width:100%;height:auto;border-block:1px solid var(--line);margin:16px 0 9px;touch-action:pan-y}.drawing[tabindex]{cursor:ew-resize}.hint{color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:8px 0 0;padding:0}.scene-diagram{padding:9px 0;border-block:1px solid var(--line);font: .82rem/1.5 Consolas,monospace}
+</style>
+<body>
+<header><strong>THE ARCHITECT × MONOLITH</strong><button id="theme" type="button" aria-pressed="false">Light theme</button></header>
+<main>
+<nav aria-label="Exhibition stages">@@NAV@@</nav>
+@@CHAPTERS@@
+</main>
+<footer>Still building. Scroll to explore the exhibition. Drag a drawing or use the arrow keys to rotate its camera.</footer>
+<script>
+@@GEOMETRY@@
+const calendar=@@DAYS@@;
+studio[5].boxes=city(calendar);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const drawings=[...document.querySelectorAll('.drawing')];
+const angles=drawings.map(()=>.67);
+const settled=drawings.map(()=>false);
+let pending=false;
+const dayControl=document.querySelector('#plot-day');
+const dayValue=document.querySelector('#plot-value');
+function draw(){
+  pending=false;
+  drawings.forEach((svg,index)=>{
+    const top=svg.getBoundingClientRect().top;
+    if(top>innerHeight+550 || svg.getBoundingClientRect().bottom < -550) return;
+    const animated=index<6||index===7;
+    const entered=Math.max(0,Math.min(1,(innerHeight*.89-top)/(innerHeight*.50)));
+    const progress=reduced.matches||settled[index]||!animated ? 1 : entered;
+    if(progress===1) settled[index]=true;
+    svg.dataset.reveal=progress.toFixed(3);
+    const theme=document.documentElement.dataset.theme||'dark';
+    const yaw=angles[index]-(index===0&&!reduced.matches?.24*(1-progress):0);
+    const state=[progress,yaw,theme].join('/');
+    if(svg.dataset.state===state) return;
+    svg.dataset.state=state;
+    svg.querySelector('g').innerHTML=isometry(studio[index].boxes,{width:1120,height:@@DRAWHEIGHT@@,yaw,progress,stage:index,theme}).replaceAll('#surface','#surface-'+index);
+  });
+}
+function schedule(){
+  if(!pending){pending=true;requestAnimationFrame(draw);}
+}
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',schedule);
+reduced.addEventListener('change',schedule);
+drawings.forEach((svg,index)=>{
+  let last=null;
+  svg.addEventListener('pointerdown', event=>{
+    last=event.clientX;
+    svg.setPointerCapture(event.pointerId);
+  });
+  svg.addEventListener('pointermove',event=>{
+    if(last===null) return;
+    angles[index]+=(event.clientX-last)*.008;
+    last=event.clientX;
+    schedule();
+  });
+  for(const type of ['pointerup','pointercancel','lostpointercapture']) svg.addEventListener(type,()=>last=null);
+  svg.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight') return;
+    event.preventDefault();
+    angles[index]+=event.key==='ArrowLeft'?-.15:.15;
+    schedule();
+  });
+});
+const theme=document.querySelector('#theme');
+theme.addEventListener('click',()=>{
+  const light=document.documentElement.dataset.theme!=='light';
+  document.documentElement.dataset.theme=light?'light':'dark';
+  theme.setAttribute('aria-pressed',String(light));
+  theme.textContent=light?'Dark theme':'Light theme';
+  schedule();
+});
+function showDay(){
+  const {date,count}=calendar[Number(dayControl.value)];
+  dayValue.value=date+' UTC · '+count+' contributions';
+}
+dayControl.addEventListener('input',showDay);
+showDay();
+if(location.protocol==='https:'){
+  fetch('https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/data/contributions.json')
+    .then(response=>response.ok?response.json():null)
+    .then(snapshot=>{
+      const days=snapshot?.days;
+      if(!Array.isArray(days)||days.length!==365||!days.every(day=>
+        /^\d{4}-\d{2}-\d{2}$/.test(day.date)&&Number.isSafeInteger(day.count)&&day.count>=0)) return;
+      calendar.splice(0,calendar.length,...days);
+      studio[5].boxes=city(calendar);
+      drawings[5].dataset.state='';
+      const count=days.reduce((sum,day)=>sum+day.count,0);
+      document.querySelector('#calendar-period').textContent=count+' public contributions · '+
+        days[0].date+' through '+days.at(-1).date+' UTC · saved repository snapshot.';
+      showDay();
+      schedule();
+    }).catch(()=>{});
+}
+draw();
+</script>
+</body>
+</html>
