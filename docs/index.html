@@ -123,7 +123,7 @@ const horizonArt=new Image();
 horizonArt.src='cosmogenesis/black-hole-key-art.webp';
 horizonArt.addEventListener('load',()=>request());
 const filamentArt=new Image();
-filamentArt.src='cosmogenesis/stellar-filament.webp';
+filamentArt.src='cosmogenesis/filament-source.webp';
 filamentArt.addEventListener('load',()=>request());
 const filamentHeights=[.62,.71,.69,.73,.64,.51,.41,.27,.13];
 function filamentY(u){
@@ -487,8 +487,22 @@ function paint(time){
   const filament=chapter===3?filamentLayout():null;
   if(filament&&filamentArt.complete&&filamentArt.naturalWidth){
     const {left,top,width,height}=filament;
-    ctx.globalAlpha=.88;
-    ctx.drawImage(filamentArt,left,top,width,height);
+    ctx.globalAlpha=.91;
+    if(stationary){
+      ctx.drawImage(filamentArt,left,top,width,height);
+    }else{
+      const sourceWidth=filamentArt.naturalWidth, sourceHeight=filamentArt.naturalHeight;
+      const bands=w<680?35:56;
+      for(let i=0;i<bands;i++){
+        const u=i/bands;
+        const sx=sourceWidth*u;
+        const sw=Math.min(sourceWidth-sx,sourceWidth/bands+1.4);
+        const ripple=(Math.sin(orbitTime*1.75-u*14)*2.0+
+          Math.sin(orbitTime*3.1-u*22)*.87)*Math.sin(u*Math.PI);
+        ctx.drawImage(filamentArt,sx,0,sw,sourceHeight,
+          left+width*u,top+ripple,sw*width/sourceWidth,height);
+      }
+    }
     ctx.globalAlpha=1;
     ctx.save();
     ctx.globalCompositeOperation='screen';
@@ -499,6 +513,24 @@ function paint(time){
         'rgba(195,74,25,'+(strength*.28)+')','rgba(167,67,29,0)');
     }
     ctx.restore();
+    if(!stationary){
+      for(let i=0;i<3;i++){
+        ctx.beginPath();
+        for(let j=0;j<36;j++){
+          const n=i*36+j;
+          const u=(points[n*7+3]+orbitTime*(.080+.025*i))%1;
+          const band=(points[n*7+4]-.5)*height*.17;
+          const px=left+u*width,py=top+filamentY(u)*height+band;
+          const tail=Math.max(0,u-.009-points[n*7+2]*.005);
+          ctx.moveTo(left+tail*width,top+filamentY(tail)*height+band);
+          ctx.lineTo(px,py);
+        }
+        ctx.strokeStyle=['#ffd093','#e99753','#9ddcff'][i];
+        ctx.globalAlpha=[.64,.46,.49][i];
+        ctx.lineWidth=i===0?1.26:.8;ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+    }
   }
   if(chapter===4){
     const rr=size*(.06+.105*ease(p));light(w*.52,h*.31,rr*2,'rgba(242,172,96,.35)','rgba(28,14,30,0)');

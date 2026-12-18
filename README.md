@@ -12,8 +12,8 @@
 > I build developer tools, automate Unreal Editor workflows, and create real-time 3D experiences.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/stellar-filament.webp">
-  <img width="100%" src="creative/cosmogenesis/stellar-filament-living.svg" alt="Copper and blue stellar matter flows through three connected knots in deep space.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/filament-source.webp">
+  <img width="100%" src="creative/cosmogenesis/stellar-filament-advection.webp" alt="Copper and blue stellar matter flows through three connected knots in deep space.">
 </picture>
 
 > **What I build.** [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) connects Codex to Unreal Editor. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local desktop sessions. [Portfolio](https://github.com/abhishekbruno/portfolio) demonstrates my interactive web work.
