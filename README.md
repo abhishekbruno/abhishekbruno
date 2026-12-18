@@ -13,8 +13,8 @@
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#constellation">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/chronos-preview-still.svg">
-  <img width="100%" src="creative/cosmogenesis/chronos-preview.svg" alt="Chronos, The Continuum. Seven luminous tears mark public project repositories, ordered by creation date.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/chronos-preview-still.svg?v=silk">
+  <img width="100%" src="creative/cosmogenesis/chronos-preview.svg?v=silk" alt="Chronos, The Continuum. Seven luminous tears mark public project repositories, ordered by creation date.">
 </picture>
 </a>
 
@@ -24,8 +24,8 @@
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#gravity">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/antigravity-gateway-still.svg">
-    <img width="100%" src="creative/cosmogenesis/antigravity-gateway.svg" alt="Unreal Antigravity Bridge. Google Antigravity connects through a read-only inspection gateway to Unreal Editor’s native MCP toolsets.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/antigravity-gateway-still.svg?v=silk">
+    <img width="100%" src="creative/cosmogenesis/antigravity-gateway.svg?v=silk" alt="Unreal Antigravity Bridge. Google Antigravity connects through a read-only inspection gateway to Unreal Editor’s native MCP toolsets.">
   </picture>
 </a>
 

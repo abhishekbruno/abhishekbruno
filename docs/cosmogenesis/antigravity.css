@@ -3,7 +3,6 @@
 .antigravity-copy{padding:clamp(22px,5vw,68px);position:relative;z-index:1}
 .antigravity-copy h2{font-family:system-ui,sans-serif;text-transform:none;font-weight:540;font-size:clamp(2rem,4.5vw,4.85rem);line-height:.97;letter-spacing:-.058em;margin:.42em 0 .32em}
 .antigravity-copy p{color:#e1d6d4;max-width:39ch;font-size:.92rem}
-.antigravity-copy .antigravity-platform{color:#e3b994;letter-spacing:.065em;font-size:.72rem;text-transform:uppercase}
 .antigravity-copy nav{display:flex;flex-wrap:wrap;gap:.65rem 1.15rem;margin-top:1rem}
 .antigravity-copy a{color:#f4cf9f;font-size:.84rem}
 .antigravity-illustration{display:flex;align-self:stretch;align-items:center;overflow:hidden;background:#0a0b12}

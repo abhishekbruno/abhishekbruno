@@ -26,12 +26,17 @@ def document(art_only=False, animated=True):
     for _ in range(165):
         x,y=rng.uniform(start,1120),rng.uniform(4,355)
         parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rng.uniform(.23,1.1):.2f}" fill="#9ec3de" opacity="{rng.uniform(.07,.43):.2f}"/>')
-    for n in range(13):
-        y=180+(n-6)*3.8
-        d=f'M480,{y+65:.1f} C627,{y+65:.1f} 662,{y-37:.1f} 768,{y-25:.1f} S920,{y-38:.1f} 1120,{y-87:.1f}'
-        parts.append(f'<path d="{d}" fill="none" stroke="url(#beam)" stroke-width="{1.05 if n==6 else .58}" opacity="{.8 if n==6 else .27}"/>')
-        if animated and n%2==0:
-            parts.append(f'<circle r="{1.5 if n==6 else .9}" fill="#ffe3b1"><animateMotion path="{d}" begin="-{n*.47:.2f}s" dur="4.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.81;1" dur="4.6s" begin="-{n*.47:.2f}s" repeatCount="indefinite"/></circle>')
+    for n in range(25):
+        spread = (n-12)/12
+        d=(f'M480,{245+31*spread:.1f} C620,{247+38*spread:.1f} '
+           f'662,{126+24*spread:.1f} 768,{155+10*spread:.1f} '
+           f'S938,{144+24*spread:.1f} 1120,{88+27*spread:.1f}')
+        strength = 1-abs(spread)
+        parts.append(f'<path d="{d}" fill="none" stroke="url(#beam)" stroke-width="{.36+.88*strength:.2f}" opacity="{.08+.40*strength:.2f}"/>')
+        if animated and n%4==0:
+            duration=5.2+abs(spread)*2.6
+            delay=n*.41
+            parts.append(f'<path d="{d}" pathLength="100" fill="none" stroke="url(#beam)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="12 88" opacity=".58"><animate attributeName="stroke-dashoffset" from="14" to="-86" begin="-{delay:.2f}s" dur="{duration:.2f}s" repeatCount="indefinite"/></path>')
     parts.extend(['<ellipse cx="793" cy="160" rx="102" ry="143" fill="url(#core)" opacity=".58"/>',
                   '<ellipse cx="991" cy="111" rx="57" ry="71" fill="url(#rim)" opacity=".84"/>'])
     for index in range(9):
@@ -47,10 +52,9 @@ def document(art_only=False, animated=True):
     for x,y,offset,label in [(598,204,71,'GOOGLE ANTIGRAVITY'),(790,153,151,'INSPECTION GATEWAY'),(989,111,130,'UNREAL EDITOR')]:
         parts.append(f'<path d="M{x} {y+8}V{y+offset-14}" stroke="#998577" stroke-width=".65" opacity=".64"/><text x="{x}" y="{y+offset}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" letter-spacing="1.05" fill="#ead7c4" stroke="#090a11" stroke-width="3" paint-order="stroke">{label}</text>')
     if not art_only:
-        parts.append('''<g font-family="system-ui,sans-serif"><text x="50" y="107" fill="#eed2ac" font-size="15" letter-spacing="1.6">WINDOWS · UNREAL ENGINE 5.8+</text>
-<text x="46" y="178" fill="#fff4eb" font-size="48" font-weight="550" letter-spacing="-1.9">Unreal Antigravity</text>
-<text x="46" y="228" fill="#fff4eb" font-size="48" font-weight="550" letter-spacing="-1.9">Bridge</text>
-<text x="50" y="273" fill="#d3c6c0" font-size="17">Read-only inspection through native Unreal MCP</text></g>''')
+        parts.append('''<g font-family="system-ui,sans-serif"><text x="46" y="151" fill="#fff4eb" font-size="48" font-weight="550" letter-spacing="-1.9">Unreal Antigravity</text>
+<text x="46" y="201" fill="#fff4eb" font-size="48" font-weight="550" letter-spacing="-1.9">Bridge</text>
+<text x="50" y="248" fill="#d3c6c0" font-size="17">Read-only inspection through native Unreal MCP</text></g>''')
     return '\n'.join(parts+['</svg>',''])
 
 

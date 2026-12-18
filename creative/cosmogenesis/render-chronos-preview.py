@@ -22,7 +22,21 @@ def project(t, surge=0, phase=0):
 
 
 def path(points):
-    return "M"+"L".join(f"{x:.1f},{y:.1f}" for x,y in points)
+    first = points[0]
+    commands = [f"M{first[0]:.1f},{first[1]:.1f}"]
+    for (x,y),(nx,ny) in zip(points,points[1:]):
+        commands.append(f"Q{x:.1f},{y:.1f} {(nx+x)/2:.1f},{(ny+y)/2:.1f}")
+    x,y = points[-1]
+    commands.append(f"T{x:.1f},{y:.1f}")
+    return "".join(commands)
+
+
+def silk_fold(t, phase, layer):
+    # Fade displacement at the repository tears so the cloth never drags the markers.
+    distance = min(abs(t-event["position"]) for event in EVENTS)
+    anchor = min(1,distance/.036)
+    anchor = anchor*anchor*(3-2*anchor)
+    return anchor*(7.4*math.sin(t*22-phase)+2.4*math.sin(t*39-phase+layer*.25))
 
 
 def compose(animate):
@@ -42,12 +56,35 @@ def compose(animate):
         phase=rng.uniform(0, math.tau)
         spread=(rng.random()**1.75)*23
         points=[project(j/80,spread,phase) for j in range(81)]
-        d=path(points)
+        d="M"+"L".join(f"{x:.1f},{y:.1f}" for x,y in points)
         parts.append(f'<path d="{d}" fill="none" stroke="url(#s)" stroke-width="{rng.uniform(.31,1.1):.2f}" opacity="{rng.uniform(.055,.26):.2f}"/>')
         if animate and i%5==0:
             seconds=rng.uniform(5.8,12.5)
             offset=rng.uniform(0,seconds)
-            parts.append(f'<circle r="{rng.uniform(.62,1.2):.2f}" fill="#fbe0c3" opacity=".72"><animateMotion path="{d}" begin="-{offset:.2f}s" dur="{seconds:.2f}s" repeatCount="indefinite"/></circle>')
+            radius = rng.uniform(.62,1.2)
+            if i%10==0:
+                parts.append(f'<path d="{d}" pathLength="100" fill="none" stroke="url(#s)" stroke-width="{radius:.2f}" stroke-linecap="round" stroke-dasharray="8 92" opacity=".62"><animate attributeName="stroke-dashoffset" from="8" to="-92" dur="{seconds:.2f}s" begin="-{offset:.2f}s" repeatCount="indefinite"/></path>')
+            else:
+                parts.append(f'<circle r="{radius:.2f}" fill="#fbe0c3" opacity=".72"><animateMotion path="{d}" begin="-{offset:.2f}s" dur="{seconds:.2f}s" repeatCount="indefinite"/></circle>')
+    for layer in range(16):
+        phase = layer*.67
+        spread = 3.8+layer*.92
+        frames = []
+        for frame in range(12 if animate else 1):
+            angle = frame*math.tau/12
+            points = []
+            for step in range(45):
+                t = step/44
+                x,y = project(t,spread,phase)
+                points.append((x,y+silk_fold(t,angle,layer)))
+            frames.append(path(points))
+        weight = .60+(layer%5)*.22
+        alpha = .24+(layer%5)*.067
+        parts.append(f'<path d="{frames[0]}" fill="none" stroke="url(#s)" stroke-width="{weight:.2f}" opacity="{alpha:.2f}">')
+        if animate:
+            values = ";".join(frames+[frames[0]])
+            parts.append(f'<animate attributeName="d" values="{values}" dur="9s" repeatCount="indefinite"/>')
+        parts.append('</path>')
     for index,event in enumerate(EVENTS):
         t=event["position"]
         x,y=project(t)
@@ -64,8 +101,6 @@ def compose(animate):
         parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius:.2f}" fill="url(#{hue})"/>')
         if animate:
             parts.append(f'<ellipse cx="{x:.2f}" cy="{y:.2f}" rx="4" ry="2" fill="none" stroke="#e9c9a8" stroke-width=".7"><animate attributeName="rx" values="4;36" dur="5s" begin="-{index*.48:.2f}s" repeatCount="indefinite"/><animate attributeName="ry" values="2;13" dur="5s" begin="-{index*.48:.2f}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".51;0;0" keyTimes="0;.6;1" dur="5s" begin="-{index*.48:.2f}s" repeatCount="indefinite"/></ellipse>')
-    parts += ['<text x="49" y="59" font-family="system-ui,sans-serif" font-size="34" font-weight="500" fill="#fbf2e9">Chronos</text>',
-              '<text x="50" y="83" font-family="system-ui,sans-serif" font-size="15" fill="#c8b7ae">The Continuum</text>']
     for index,event in enumerate(EVENTS):
         x,y=project(event["position"])
         label_y=y+(39 if index%2==0 else -30)

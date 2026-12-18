@@ -174,19 +174,31 @@
 <circle cx="961.5" cy="204.5" r="0.91" fill="#9ec3de" opacity="0.25"/>
 <circle cx="503.8" cy="91.1" r="0.84" fill="#9ec3de" opacity="0.10"/>
 <circle cx="872.4" cy="278.2" r="0.37" fill="#9ec3de" opacity="0.39"/>
-<path d="M480,222.2 C627,222.2 662,120.2 768,132.2 S920,119.2 1120,70.2" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,226.0 C627,226.0 662,124.0 768,136.0 S920,123.0 1120,74.0" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,229.8 C627,229.8 662,127.8 768,139.8 S920,126.8 1120,77.8" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,233.6 C627,233.6 662,131.6 768,143.6 S920,130.6 1120,81.6" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,237.4 C627,237.4 662,135.4 768,147.4 S920,134.4 1120,85.4" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,241.2 C627,241.2 662,139.2 768,151.2 S920,138.2 1120,89.2" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,245.0 C627,245.0 662,143.0 768,155.0 S920,142.0 1120,93.0" fill="none" stroke="url(#beam)" stroke-width="1.05" opacity="0.8"/>
-<path d="M480,248.8 C627,248.8 662,146.8 768,158.8 S920,145.8 1120,96.8" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,252.6 C627,252.6 662,150.6 768,162.6 S920,149.6 1120,100.6" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,256.4 C627,256.4 662,154.4 768,166.4 S920,153.4 1120,104.4" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,260.2 C627,260.2 662,158.2 768,170.2 S920,157.2 1120,108.2" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,264.0 C627,264.0 662,162.0 768,174.0 S920,161.0 1120,112.0" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
-<path d="M480,267.8 C627,267.8 662,165.8 768,177.8 S920,164.8 1120,115.8" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.27"/>
+<path d="M480,214.0 C620,209.0 662,102.0 768,145.0 S938,120.0 1120,61.0" fill="none" stroke="url(#beam)" stroke-width="0.36" opacity="0.08"/>
+<path d="M480,216.6 C620,212.2 662,104.0 768,145.8 S938,122.0 1120,63.2" fill="none" stroke="url(#beam)" stroke-width="0.43" opacity="0.11"/>
+<path d="M480,219.2 C620,215.3 662,106.0 768,146.7 S938,124.0 1120,65.5" fill="none" stroke="url(#beam)" stroke-width="0.51" opacity="0.15"/>
+<path d="M480,221.8 C620,218.5 662,108.0 768,147.5 S938,126.0 1120,67.8" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.18"/>
+<path d="M480,224.3 C620,221.7 662,110.0 768,148.3 S938,128.0 1120,70.0" fill="none" stroke="url(#beam)" stroke-width="0.65" opacity="0.21"/>
+<path d="M480,226.9 C620,224.8 662,112.0 768,149.2 S938,130.0 1120,72.2" fill="none" stroke="url(#beam)" stroke-width="0.73" opacity="0.25"/>
+<path d="M480,229.5 C620,228.0 662,114.0 768,150.0 S938,132.0 1120,74.5" fill="none" stroke="url(#beam)" stroke-width="0.80" opacity="0.28"/>
+<path d="M480,232.1 C620,231.2 662,116.0 768,150.8 S938,134.0 1120,76.8" fill="none" stroke="url(#beam)" stroke-width="0.87" opacity="0.31"/>
+<path d="M480,234.7 C620,234.3 662,118.0 768,151.7 S938,136.0 1120,79.0" fill="none" stroke="url(#beam)" stroke-width="0.95" opacity="0.35"/>
+<path d="M480,237.2 C620,237.5 662,120.0 768,152.5 S938,138.0 1120,81.2" fill="none" stroke="url(#beam)" stroke-width="1.02" opacity="0.38"/>
+<path d="M480,239.8 C620,240.7 662,122.0 768,153.3 S938,140.0 1120,83.5" fill="none" stroke="url(#beam)" stroke-width="1.09" opacity="0.41"/>
+<path d="M480,242.4 C620,243.8 662,124.0 768,154.2 S938,142.0 1120,85.8" fill="none" stroke="url(#beam)" stroke-width="1.17" opacity="0.45"/>
+<path d="M480,245.0 C620,247.0 662,126.0 768,155.0 S938,144.0 1120,88.0" fill="none" stroke="url(#beam)" stroke-width="1.24" opacity="0.48"/>
+<path d="M480,247.6 C620,250.2 662,128.0 768,155.8 S938,146.0 1120,90.2" fill="none" stroke="url(#beam)" stroke-width="1.17" opacity="0.45"/>
+<path d="M480,250.2 C620,253.3 662,130.0 768,156.7 S938,148.0 1120,92.5" fill="none" stroke="url(#beam)" stroke-width="1.09" opacity="0.41"/>
+<path d="M480,252.8 C620,256.5 662,132.0 768,157.5 S938,150.0 1120,94.8" fill="none" stroke="url(#beam)" stroke-width="1.02" opacity="0.38"/>
+<path d="M480,255.3 C620,259.7 662,134.0 768,158.3 S938,152.0 1120,97.0" fill="none" stroke="url(#beam)" stroke-width="0.95" opacity="0.35"/>
+<path d="M480,257.9 C620,262.8 662,136.0 768,159.2 S938,154.0 1120,99.2" fill="none" stroke="url(#beam)" stroke-width="0.87" opacity="0.31"/>
+<path d="M480,260.5 C620,266.0 662,138.0 768,160.0 S938,156.0 1120,101.5" fill="none" stroke="url(#beam)" stroke-width="0.80" opacity="0.28"/>
+<path d="M480,263.1 C620,269.2 662,140.0 768,160.8 S938,158.0 1120,103.8" fill="none" stroke="url(#beam)" stroke-width="0.73" opacity="0.25"/>
+<path d="M480,265.7 C620,272.3 662,142.0 768,161.7 S938,160.0 1120,106.0" fill="none" stroke="url(#beam)" stroke-width="0.65" opacity="0.21"/>
+<path d="M480,268.2 C620,275.5 662,144.0 768,162.5 S938,162.0 1120,108.2" fill="none" stroke="url(#beam)" stroke-width="0.58" opacity="0.18"/>
+<path d="M480,270.8 C620,278.7 662,146.0 768,163.3 S938,164.0 1120,110.5" fill="none" stroke="url(#beam)" stroke-width="0.51" opacity="0.15"/>
+<path d="M480,273.4 C620,281.8 662,148.0 768,164.2 S938,166.0 1120,112.8" fill="none" stroke="url(#beam)" stroke-width="0.43" opacity="0.11"/>
+<path d="M480,276.0 C620,285.0 662,150.0 768,165.0 S938,168.0 1120,115.0" fill="none" stroke="url(#beam)" stroke-width="0.36" opacity="0.08"/>
 <ellipse cx="793" cy="160" rx="102" ry="143" fill="url(#core)" opacity=".58"/>
 <ellipse cx="991" cy="111" rx="57" ry="71" fill="url(#rim)" opacity=".84"/>
 <ellipse cx="749" cy="169" rx="42.0" ry="108.0" transform="rotate(23 749 169)" fill="none" stroke="url(#metal)" stroke-width="2.3" opacity="0.94"/>
@@ -205,8 +217,7 @@
 <path d="M598 212V261" stroke="#998577" stroke-width=".65" opacity=".64"/><text x="598" y="275" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" letter-spacing="1.05" fill="#ead7c4" stroke="#090a11" stroke-width="3" paint-order="stroke">GOOGLE ANTIGRAVITY</text>
 <path d="M790 161V290" stroke="#998577" stroke-width=".65" opacity=".64"/><text x="790" y="304" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" letter-spacing="1.05" fill="#ead7c4" stroke="#090a11" stroke-width="3" paint-order="stroke">INSPECTION GATEWAY</text>
 <path d="M989 119V227" stroke="#998577" stroke-width=".65" opacity=".64"/><text x="989" y="241" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" letter-spacing="1.05" fill="#ead7c4" stroke="#090a11" stroke-width="3" paint-order="stroke">UNREAL EDITOR</text>
-<g font-family="system-ui,sans-serif"><text x="50" y="107" fill="#eed2ac" font-size="15" letter-spacing="1.6">WINDOWS · UNREAL ENGINE 5.8+</text>
-<text x="46" y="178" fill="#fff4eb" font-size="48" font-weight="550" letter-spacing="-1.9">Unreal Antigravity</text>
-<text x="46" y="228" fill="#fff4eb" font-size="48" font-weight="550" letter-spacing="-1.9">Bridge</text>
-<text x="50" y="273" fill="#d3c6c0" font-size="17">Read-only inspection through native Unreal MCP</text></g>
+<g font-family="system-ui,sans-serif"><text x="46" y="151" fill="#fff4eb" font-size="48" font-weight="550" letter-spacing="-1.9">Unreal Antigravity</text>
+<text x="46" y="201" fill="#fff4eb" font-size="48" font-weight="550" letter-spacing="-1.9">Bridge</text>
+<text x="50" y="248" fill="#d3c6c0" font-size="17">Read-only inspection through native Unreal MCP</text></g>
 </svg>

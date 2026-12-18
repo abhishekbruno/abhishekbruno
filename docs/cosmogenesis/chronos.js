@@ -102,7 +102,7 @@ const laneColors=['#d89862','#f0c888','#9ec6e6','#80a6d0'];
 function strandOffset(u,index,t){
   const {span,phase,speed}=strands[index];
   const age=t*speed;
-  const ripple=Math.sin(u*35-age+phase)*span*.45;
+  const ripple=Math.sin(u*22-t*1.45+phase*.16)*span*.40;
   const focus=events[hover];
   const pinch=focus?Math.exp(-Math.pow((u-focus.position)*42,2))*.47:0;
   return [(Math.sin(phase+u*13-age*.38)*span+ripple)*(1-pinch),
@@ -132,13 +132,16 @@ function drawStream(t){
     for(let i=band;i<filaments;i+=8){
       const strand=strands[i], age=t*strand.speed;
       const phase=strand.phase, radius=strand.span;
+      let lastX,lastY;
       samples.forEach(({u,pinch,base:[x,y,depth]},j)=>{
-        const dy=(Math.sin(phase+u*13-age*.38)+Math.sin(u*35-age+phase)*.45)*radius*pinch;
+        const dy=(Math.sin(phase+u*13-age*.38)+Math.sin(u*22-t*1.45+phase*.16)*.40)*radius*pinch;
         const dz=Math.cos(phase+u*17-age*.34)*radius*pinch;
         const skew=1/(1+depth*dz*.055)-1;
         const px=x+(x-width*.49)*skew+dz*height*.026*depth*(1+skew);
         const py=y+(y-height*.43)*skew+dy*height*.051*depth*(1+skew);
-        if(j)ctx.lineTo(px,py);else ctx.moveTo(px,py);
+        if(j)ctx.quadraticCurveTo(lastX,lastY,(lastX+px)*.5,(lastY+py)*.5);
+        else ctx.moveTo(px,py);
+        lastX=px;lastY=py;
       });
     }
     ctx.globalAlpha=(.10+band*.018)*(hover>=0?.77:1)*(branch?.66:1);
