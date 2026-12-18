@@ -33,13 +33,13 @@
 
 <a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/activity-stars-still.svg">
-    <img width="100%" src="assets/generated/cosmogenesis/activity-stars.svg" alt="A star map showing 365 days of GitHub public contributions.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/activity-skyline-still.svg">
+    <img width="100%" src="assets/generated/cosmogenesis/activity-skyline.svg" alt="A timeline showing 365 days of GitHub public contributions. Taller peaks mark busier days.">
   </picture>
 </a>
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#languages">
-  <img width="100%" src="assets/generated/cosmogenesis/language-orbits.svg" alt="Most-used languages and their percentages by bytes across owned public repositories.">
+  <img width="100%" src="assets/generated/cosmogenesis/language-spectrum.svg" alt="Most-used languages and their percentages by bytes across owned public repositories.">
 </a>
 
 <picture>

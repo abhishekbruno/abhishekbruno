@@ -54,16 +54,18 @@ footer p+p{margin-top:6px}
 
  .activity-section .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .activity-section{padding-block-end:clamp(40px,13svh,130px)}
-.language-section{min-height:78svh;display:grid;align-items:center;padding:clamp(28px,7vw,96px);background:radial-gradient(ellipse at 70% 44%,#121625,#06070d 60%,#030306);position:relative}
-.language-frame{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,4vw,54px);align-items:center;width:min(1110px,100%);margin:auto}
-.language-frame h2{font:500 clamp(2rem,5vw,4rem)/1.05 system-ui,sans-serif;text-transform:none;letter-spacing:-.06em;margin-bottom:.75rem}
-.language-frame p{color:#b8bfd0;font-size:.89rem}
-.language-values{padding:0;margin:1.5rem 0 0;list-style:none;max-width:520px}
-.language-values li{display:grid;grid-template-columns:minmax(94px,1fr) 1.2fr 52px;gap:.6rem;align-items:center;border-top:1px solid #253048;padding:.72rem 0;font-size:.86rem}
-.language-values li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.language-values meter{width:100%;height:8px;accent-color:#87cddd}
-.language-sphere{width:100%;height:auto}
-@media(max-width:700px){.language-frame{grid-template-columns:1fr}.language-section{min-height:0}.language-sphere{max-height:34vh}}
+.language-section{display:grid;align-items:center;min-height:67svh;padding:clamp(28px,7vw,96px);background:radial-gradient(ellipse at 74% 15%,#1a2037,#070912 58%,#04050a);position:relative}
+.language-frame{width:min(1100px,100%);margin:auto}
+.language-frame h2{font:500 clamp(2rem,5vw,4rem)/1.05 system-ui,sans-serif;text-transform:none;letter-spacing:-.06em;margin-bottom:.65rem}
+.language-frame p{color:#b8bfd0;font-size:.9rem}
+.language-spectrum{display:flex;min-height:clamp(30px,6vw,65px);margin:clamp(26px,4vw,45px) 0 0;overflow:hidden;border-radius:2px;box-shadow:0 0 44px #7896cc26}
+.language-spectrum span{background:linear-gradient(#ffffff38,transparent 36%,#0a0d211e 75%,#0a0d2150),var(--language-color);flex-grow:var(--language-share);flex-basis:0}
+.language-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:clamp(18px,3vw,32px) 0 0;list-style:none;column-gap:clamp(12px,4vw,48px)}
+.language-values li{display:flex;gap:.64rem;align-items:center;justify-content:space-between;border-top:1px solid #2c364e;padding:.9rem 0;font-size:.92rem;min-width:0}
+.language-values li span:first-child{overflow-wrap:anywhere}
+.language-values li span:first-child::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.5rem;background:var(--language-color)}
+.language-values li span:last-child{color:var(--language-color);font-size:1.18rem;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.language-values{grid-template-columns:repeat(2,minmax(0,1fr))}.language-values li{font-size:.79rem}.language-values li span:last-child{font-size:.95rem}}
 </style>
 <link rel="stylesheet" href="cosmogenesis/exhibition.css">
 <link rel="stylesheet" href="cosmogenesis/chronos.css">
@@ -136,10 +138,8 @@ footer p+p{margin-top:6px}
 <label for="day">Explore a day</label> <input id="day" type="range" min="0" max="364" value="364"> <output id="day-value" for="day"></output>
 <p><a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">GitHub contribution calendar ↗</a></p></div></section>
 <section class="language-section" id="languages" aria-labelledby="languages-title"><div class="language-frame">
-<div><h2 id="languages-title">Languages I use</h2><p>Share of code bytes across owned public repositories.</p>
-<ul class="language-values" id="language-values"><li><span>Python</span><meter min="0" max="100" value="62.86" aria-label="Python percentage"></meter><span>62.9%</span></li><li><span>JavaScript</span><meter min="0" max="100" value="18.33" aria-label="JavaScript percentage"></meter><span>18.3%</span></li><li><span>CSS</span><meter min="0" max="100" value="5.29" aria-label="CSS percentage"></meter><span>5.3%</span></li><li><span>HTML</span><meter min="0" max="100" value="4.49" aria-label="HTML percentage"></meter><span>4.5%</span></li><li><span>Rust</span><meter min="0" max="100" value="2.77" aria-label="Rust percentage"></meter><span>2.8%</span></li></ul></div>
-<svg class="language-sphere" viewBox="0 0 480 270" aria-hidden="true"><defs><radialGradient id="language-dust"><stop stop-color="#333a68" stop-opacity=".62"/><stop offset="1" stop-color="#0a0b16" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="240" cy="135" rx="223" ry="130" fill="url(#language-dust)"/><g id="language-orbits" transform="translate(240 135) rotate(-23)"></g><circle cx="240" cy="135" r="4" fill="#dceeff"/></svg>
+<h2 id="languages-title">Languages I use</h2><p>Share of code bytes across owned public repositories.</p>
+<div class="language-spectrum" id="language-spectrum" aria-hidden="true"><span style="--language-color:#8be0f0;--language-share:0.62860147"></span><span style="--language-color:#ffc491;--language-share:0.18334372"></span><span style="--language-color:#c8aff0;--language-share:0.05285848"></span><span style="--language-color:#9aced0;--language-share:0.04493032"></span><span style="--language-color:#91aaff;--language-share:0.02768643"></span><span style="--language-color:#8190ac;--language-share:0.06257957"></span></div><ul class="language-values" id="language-values"><li style="--language-color:#8be0f0"><span>Python</span><span>62.9%</span></li><li style="--language-color:#ffc491"><span>JavaScript</span><span>18.3%</span></li><li style="--language-color:#c8aff0"><span>CSS</span><span>5.3%</span></li><li style="--language-color:#9aced0"><span>HTML</span><span>4.5%</span></li><li style="--language-color:#91aaff"><span>Rust</span><span>2.8%</span></li><li style="--language-color:#8190ac"><span>Other</span><span>6.3%</span></li></ul>
 </div></section>
 <section class="chapter shell further multiverse" id="multiverse" aria-labelledby="multiverse-title"><div class="exhibit"><h2 id="multiverse-title">Multiverse</h2><p>Three project worlds with different engineering problems.</p><ul class="evidence worlds"><li><a href="https://github.com/abhishekbruno/unreal-game-dev-sdk">Unreal Game Development SDK</a><span>Rust tooling, capability tracking, and guarded editor workflows.</span></li><li><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Experimental Windows workspace for local desktop sessions.</span></li><li><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive React and Three.js presentation.</span></li></ul></div></section>
 <section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title"><div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Get in touch through the portfolio ↗</a></div></section>
@@ -269,31 +269,27 @@ reportDay();
 const dataURL='https://raw.githubusercontent.com/abhishekbruno/abhishekbruno/main/data/';
 const refreshInterval=5*60*60*1000;
 let lastPublicCheck=-Infinity;
-const languageColors=['#7dddf2','#ffc88e','#cbaef7','#91c4ac','#a1bafb'];
+const languageColors=['#8be0f0','#ffc491','#c8aff0','#9aced0','#91aaff','#8190ac'];
 
-function drawLanguageOrbits(){
-  const svg=document.querySelector('#language-orbits');
-  svg.replaceChildren();
-  document.querySelectorAll('#language-values meter').forEach((meter,i)=>{
-    for(const track of [true,false]){
-      const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
-      ring.setAttribute('rx',String(60+i*29));
-      ring.setAttribute('ry',String(22+i*11));
-      ring.setAttribute('pathLength','100');
-      ring.setAttribute('fill','none');
-      ring.setAttribute('stroke',languageColors[i]);
-      if(track)ring.setAttribute('opacity','.19');
-      else{
-        ring.setAttribute('stroke-width','2.4');
-        ring.setAttribute('stroke-linecap','round');
-        ring.setAttribute('stroke-dasharray',meter.value+' 100');
-      }
-      svg.append(ring);
-    }
+function renderLanguageSpectrum(entries,total){
+  const ranked=entries.filter(([,value])=>value>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const remainder=total-ranked.reduce((sum,[,size])=>sum+size,0);
+  if(remainder>0)ranked.push(['Other',remainder]);
+  const bars=[],rows=[];
+  ranked.forEach(([name,size],index)=>{
+    const color=languageColors[index], share=size/total;
+    const bar=document.createElement('span');
+    bar.style.setProperty('--language-color',color);
+    bar.style.setProperty('--language-share',share);
+    bars.push(bar);
+    const row=document.createElement('li'), label=document.createElement('span'), percent=document.createElement('span');
+    row.style.setProperty('--language-color',color);
+    label.textContent=name;percent.textContent=(share*100).toFixed(1)+'%';
+    row.append(label,percent);rows.push(row);
   });
+  document.querySelector('#language-spectrum').replaceChildren(...bars);
+  document.querySelector('#language-values').replaceChildren(...rows);
 }
-drawLanguageOrbits();
-
 function refreshPublicData(){
   if(location.protocol!=='https:'||document.hidden||Date.now()-lastPublicCheck<refreshInterval)return;
   lastPublicCheck=Date.now();
@@ -314,17 +310,7 @@ function refreshPublicData(){
     if(!entries.length||entries.some(([,value])=>!Number.isSafeInteger(value)||value<0))return;
     const total=entries.reduce((sum,[,value])=>sum+value,0);
     if(!total)return;
-    const rows=entries.filter(([,value])=>value>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
-    const list=document.querySelector('#language-values');
-    list.replaceChildren(...rows.map(([name,value])=>{
-      const row=document.createElement('li'), label=document.createElement('span');
-      const meter=document.createElement('meter'), percent=document.createElement('span');
-      const share=100*value/total;
-      label.textContent=name;meter.max=100;meter.value=share;
-      meter.setAttribute('aria-label',name+' percentage');percent.textContent=share.toFixed(1)+'%';
-      row.append(label,meter,percent);return row;
-    }));
-    drawLanguageOrbits();
+    renderLanguageSpectrum(entries,total);
   }).catch(()=>{});
 }
 refreshPublicData();
@@ -716,36 +702,44 @@ function paint(time){
   }
   ctx.globalAlpha=1;
   if(chapter===5&&activityVisible){
-    const colors=['#3c435d','#8599bd','#84d2e9','#e0f5ff','#ffc78f'];
-    const left=w*.075, span=w*.85/52, gap=Math.min(24,h*.036);
-    const point=index=>{
-      const week=Math.floor(index/7);
-      return [left+week*span,h*.265+index%7*gap+Math.sin(week*.17)*gap*.95];
-    };
+    const left=w*.085, width=w*.83, base=h*.58, chartHeight=h*.31;
+    const max=Math.max(1,...days.map(day=>day.count));
+    const xAt=index=>left+width*index/364;
+    const yAt=count=>base-chartHeight*Math.log1p(count)/Math.log1p(max);
+    ctx.beginPath();
+    for(let week=0;week<53;week++){
+      const start=week*7, values=days.slice(start,start+7);
+      const average=values.reduce((sum,day)=>sum+day.count,0)/values.length;
+      const x=xAt(start),y=base-(base-yAt(average))*.83;
+      if(week)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+    }
+    ctx.strokeStyle='#779ed3';ctx.globalAlpha=.52;ctx.lineWidth=1.2;ctx.stroke();
+    ctx.lineTo(xAt(364),base);ctx.lineTo(left,base);ctx.closePath();
+    const wash=ctx.createLinearGradient(0,base-chartHeight,0,base);
+    wash.addColorStop(0,'#9de8fb65');wash.addColorStop(1,'#475c9808');
+    ctx.globalAlpha=1;ctx.fillStyle=wash;ctx.fill();
+    ctx.beginPath();ctx.moveTo(left,base);ctx.lineTo(xAt(364),base);
+    ctx.strokeStyle='#39445c';ctx.stroke();
     const selected=Number(dayInput.value);
-    let previous=-9;
-    ctx.strokeStyle='#85acc9';ctx.globalAlpha=.26;ctx.lineWidth=.8;ctx.beginPath();
-    days.forEach(({count},index)=>{
-      if(!count)return;
-      if(index-previous<=8){
-        const [x,y]=point(previous),[nx,ny]=point(index);
-        ctx.moveTo(x,y);ctx.quadraticCurveTo((x+nx)/2,Math.min(y,ny)-gap*.4,nx,ny);
+    days.forEach(({date,count},index)=>{
+      const x=xAt(index),y=yAt(count);
+      if(date.endsWith('-01')&&[1,4,7,10].includes(Number(date.slice(5,7)))&&index>8&&index<344){
+        ctx.fillStyle='#b2bace';ctx.font='12px system-ui';ctx.textAlign='center';
+        ctx.fillText(['Jan','Apr','Jul','Oct'][(Number(date.slice(5,7))-1)/3],x,base+22);
       }
-      previous=index;
-    });
-    ctx.stroke();ctx.globalAlpha=1;
-    days.forEach(({count},index)=>{
-      const level=Number(count>0)+Number(count>=3)+Number(count>=6)+Number(count>=10);
-      const [x,y]=point(index);
-      const radius=(.85+level*.52)*(w<620?.71:1);
-      ctx.fillStyle=colors[level];ctx.beginPath();ctx.arc(x,y,radius,0,tau);ctx.fill();
-      if(index===selected||level>=3&&!stationary){
+      if(!count&&index!==selected)return;
+      const color=count>=10?'#ffd19e':count>=4?'#a6e5f4':'#7bafd9';
+      ctx.strokeStyle=color;ctx.globalAlpha=index===selected?1:.60;ctx.lineWidth=index===selected?2:1;
+      ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,y);ctx.stroke();
+      ctx.globalAlpha=1;ctx.fillStyle=color;
+      ctx.beginPath();ctx.arc(x,y,count>=10?2.8:1.6,0,tau);ctx.fill();
+      if(index===selected||count>=10&&!stationary){
         const phase=index===selected?0:(orbitTime*.24+index*.151)%1;
-        ctx.globalAlpha=index===selected?.91:.55*(1-phase);
-        ctx.strokeStyle=colors[Math.max(level,2)];ctx.beginPath();
-        ctx.arc(x,y,radius+2+phase*5,0,tau);ctx.stroke();ctx.globalAlpha=1;
+        ctx.globalAlpha=index===selected?.91:.45*(1-phase);
+        ctx.beginPath();ctx.arc(x,y,4+phase*7,0,tau);ctx.stroke();ctx.globalAlpha=1;
       }
     });
+    ctx.textAlign='start';
   }
   positionsReady=true;
   const sceneData=document.documentElement.dataset;

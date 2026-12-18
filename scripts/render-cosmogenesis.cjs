@@ -32,52 +32,67 @@ function heading(name,sub){
     (sub?text(53,130,sub,17,'#bec0d0','system-ui,sans-serif'):'');
 }
 const range=days[0].date+' — '+days.at(-1).date+' UTC';
-const colors=['#343b55','#7e93b8','#82d2e9','#def6ff','#ffc790'];
-const coordinates=index=>{
-  const column=Math.floor(index/7), row=index%7;
-  return [54+column*19.45,136+row*19+Math.sin(column*.17)*21];
-};
+const base=268, startX=52, plotWidth=1016;
+const maxCount=Math.max(1,...days.map(day=>day.count));
+const xAt=index=>startX+index*plotWidth/364;
+const heightAt=count=>Math.log1p(count)/Math.log1p(maxCount)*135;
+
 function activity(animated){
-  let chart='<ellipse cx="698" cy="171" rx="435" ry="141" fill="url(#dust)" opacity=".48"/>';
-  const active=days.flatMap((day,i)=>day.count>0?[i]:[]);
-  for(let i=1;i<active.length;i++){
-    const prev=active[i-1], next=active[i];
-    if(next-prev>8)continue;
-    const [x,y]=coordinates(prev), [nx,ny]=coordinates(next);
-    chart+='<path d="M'+x+' '+y+' Q'+((x+nx)/2)+' '+(Math.min(y,ny)-8)+' '+nx+' '+ny+'" fill="none" stroke="#86b2d8" stroke-width=".7" opacity=".28"/>';
-  }
-  days.forEach(({date,count},index)=>{
-    const [x,y]=coordinates(index);
-    const band=[1,3,6,10].filter(n=>count>=n).length;
-    const radius=[.85,1.85,2.55,3.3,4.3][band];
-    chart+='<g><title>'+escape(date)+' · '+count+' contributions</title>'+
-      (band>=3?star(x,y,13,'url(#ion)'):'')+star(x,y,radius,colors[band])+
-      (animated&&band>=3?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="none" stroke="'+colors[band]+'" stroke-width=".8"><animate attributeName="r" values="5;13;13" dur="5.7s" begin="-'+(index%17*.31).toFixed(2)+'s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;0" dur="5.7s" begin="-'+(index%17*.31).toFixed(2)+'s" repeatCount="indefinite"/></circle>':'')+'</g>';
+  let chart='<defs><linearGradient id="rise" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9de8fb" stop-opacity=".43"/><stop offset="1" stop-color="#475c98" stop-opacity=".03"/></linearGradient></defs>';
+  chart+='<ellipse cx="839" cy="193" rx="298" ry="128" fill="url(#dust)" opacity=".66"/>';
+  const weeks=Array.from({length:53},(_,week)=>{
+    const start=week*7, slice=days.slice(start,start+7);
+    return [xAt(start),base-heightAt(slice.reduce((sum,day)=>sum+day.count,0)/slice.length)*.83];
   });
-  return chart+text(52,54,data.total+' public contributions',27,'#e8f0ff','system-ui,sans-serif')+
-    text(52,80,range,15,'#a4adbf','system-ui,sans-serif')+
-    text(52,308,'One star per day · brighter stars mark more activity',15,'#a4adbf','system-ui,sans-serif');
+  const line='M'+weeks.map(([x,y])=>x.toFixed(1)+','+y.toFixed(1)).join('L');
+  chart+='<path d="'+line+'L1068,268H52Z" fill="url(#rise)"/>';
+  chart+='<path d="'+line+'" fill="none" stroke="#779ed3" opacity=".54" stroke-width="1.25"/>';
+  chart+='<path d="M52 268H1068" stroke="#39445c" stroke-width="1"/>';
+  days.forEach(({date,count},index)=>{
+    if(!count)return;
+    const x=xAt(index), y=base-heightAt(count);
+    const color=count>=10?'#ffd19e':count>=4?'#a6e5f4':'#7bafd9';
+    chart+='<g><title>'+escape(date)+' · '+count+' contributions</title><path d="M'+x.toFixed(1)+' '+base+'V'+y.toFixed(1)+'" stroke="'+color+'" opacity=".61" stroke-width="'+(count>=10?1.7:1)+'"/>'+
+      star(x,y,count>=10?2.75:1.5,color)+
+      (animated&&count>=10?'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="none" stroke="'+color+'" stroke-width=".8"><animate attributeName="r" values="3.5;10;10" dur="5.2s" begin="-'+(index%13*.37).toFixed(2)+'s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;0" dur="5.2s" begin="-'+(index%13*.37).toFixed(2)+'s" repeatCount="indefinite"/></circle>':'')+'</g>';
+  });
+  days.forEach(({date},index)=>{
+    if(!date.endsWith('-01')||![1,4,7,10].includes(Number(date.slice(5,7)))||index<8||index>344)return;
+    const label=new Intl.DateTimeFormat('en',{month:'short',timeZone:'UTC'}).format(new Date(date));
+    const x=xAt(index);
+    chart+='<path d="M'+x+' 269v7" stroke="#576580"/>'+text(x-11,302,label,15,'#a9b1c5','system-ui,sans-serif');
+  });
+  return chart+text(52,83,data.total,64,'#f1f5ff','system-ui,sans-serif')+
+    text(53,111,'Public contributions',18,'#c3ccdf','system-ui,sans-serif')+
+    text(1068-range.length*8.05,73,range,16,'#a4adbf','system-ui,sans-serif');
 }
-scene('activity-stars','Public contribution activity',data.total+' contributions over 365 days, '+range,335,activity(true));
-scene('activity-stars-still','Public contribution activity',data.total+' contributions over 365 days, '+range,335,activity(false));
+scene('activity-skyline','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(true));
+scene('activity-skyline-still','Public contribution activity',data.total+' contributions over 365 days, '+range,334,activity(false));
 
 const bytes=Object.values(langs.bytes).reduce((a,b)=>a+b,0);
 const named=Object.entries(langs.bytes).filter(([,size])=>size>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
-const languageColors=['#7dddf2','#ffc88e','#cbaef7','#91c4ac','#a1bafb'];
-let languageChart=heading('Languages I use','Share of code bytes across owned public repositories');
-languageChart+='<ellipse cx="810" cy="175" rx="270" ry="155" fill="url(#dust)"/>';
-named.forEach(([name,size],index)=>{
-  const share=100*size/bytes, y=178+index*38, radius=42+index*20, color=languageColors[index];
-  const fraction=share/100;
-  languageChart+=text(53,y,name,19,'#edf3ff','system-ui,sans-serif')+
-    '<path d="M245 '+(y-6)+'H443" stroke="#242a3c" stroke-width="3" stroke-linecap="round"/>'+
-    '<path d="M245 '+(y-6)+'h'+(198*fraction).toFixed(2)+'" stroke="'+color+'" stroke-width="3" stroke-linecap="round"/>'+
-    text(466,y,share.toFixed(1)+'%',17,color,'system-ui,sans-serif')+
-    '<g transform="translate(813 215) rotate(-22)"><ellipse rx="'+(radius*1.65)+'" ry="'+(radius*.73)+'" fill="none" stroke="'+color+'" opacity=".2"/>'+
-    '<ellipse rx="'+(radius*1.65)+'" ry="'+(radius*.73)+'" pathLength="100" stroke-dasharray="'+share.toFixed(2)+' 100" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round"/></g>';
+const languageColors=['#8be0f0','#ffc491','#c8aff0','#9aced0','#91aaff'];
+const remainder=bytes-named.reduce((sum,[,size])=>sum+size,0);
+const spectrum=remainder>0?[...named,['Other',remainder]]:named;
+let languageChart='<ellipse cx="756" cy="133" rx="408" ry="126" fill="url(#dust)" opacity=".73"/>';
+languageChart+=text(52,73,'Languages I use',43,'#f2f4ff','system-ui,sans-serif')+
+  text(54,104,'Share of code bytes in owned public repositories',17,'#aeb8ce','system-ui,sans-serif');
+let cursor=52;
+spectrum.forEach(([name,size],i)=>{
+  const span=1016*size/bytes;
+  const shade=languageColors[i]||'#53607c';
+  languageChart+='<rect x="'+cursor.toFixed(2)+'" y="143" width="'+span.toFixed(2)+'" height="52" fill="'+shade+'"><title>'+escape(name)+' · '+(100*size/bytes).toFixed(1)+'%</title></rect>';
+  cursor+=span;
 });
-if(!named.length)languageChart+=text(53,178,'No public language bytes available',19,'#a4adbf','system-ui,sans-serif');
-scene('language-orbits','Most-used languages',named.map(([name,size])=>name+' '+(100*size/bytes).toFixed(1)+'%').join(', '),390,languageChart);
+if(bytes)languageChart+='<path d="M52 144H1068" stroke="#fff" stroke-opacity=".45"/><path d="M52 188H1068" stroke="#0a0d1b" stroke-opacity=".16" stroke-width="12"/>';
+spectrum.forEach(([name,size],i)=>{
+  const x=54+i%3*340, y=245+Math.floor(i/3)*62;
+  const shade=languageColors[i]||'#8792aa';
+  languageChart+=star(x+5,y-5,4,shade)+text(x+23,y,name,18,'#eef3ff','system-ui,sans-serif')+
+    text(x+174,y,(100*size/bytes).toFixed(1)+'%',24,shade,'system-ui,sans-serif');
+});
+if(!spectrum.length)languageChart+=text(52,164,'No public language bytes available',19,'#a4adbf','system-ui,sans-serif');
+scene('language-spectrum','Most-used languages',spectrum.map(([name,size])=>name+' '+(100*size/bytes).toFixed(1)+'%').join(', '),350,languageChart);
 if(process.argv.includes('--data-only'))process.exit(0);
 
 // Fixed seed keeps the existing Gravity and Event Horizon plates reproducible.
