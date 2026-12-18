@@ -46,8 +46,8 @@
 </a>
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/cosmogenesis/pinned-work-still.svg">
-  <img width="100%" src="docs/cosmogenesis/pinned-work.svg" alt="Pinned work">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/cosmogenesis/pinned-constellation-still.svg">
+  <img width="100%" src="docs/cosmogenesis/pinned-constellation.svg" alt="Pinned work">
 </picture>
 
 - **[Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge)** · Connects Codex to Unreal Editor through MCP for editor inspection and automation.
