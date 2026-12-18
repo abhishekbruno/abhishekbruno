@@ -122,6 +122,11 @@ document.documentElement.addEventListener('pointerleave',()=>{pointerX=0;pointer
 const horizonArt=new Image();
 horizonArt.src='cosmogenesis/black-hole-key-art.webp';
 horizonArt.addEventListener('load',()=>request());
+const filamentArt=new Image();
+filamentArt.src='cosmogenesis/stellar-filament.webp';
+filamentArt.addEventListener('load',()=>request());
+function filamentY(u){return .50-Math.sin(u*Math.PI)*.075-u*.18+Math.sin(u*8.5)*.043;}
+
 const smoother=n=>{n=clip(n);return n*n*n*(n*(6*n-15)+10);};
 function blackHole(x,y,radius,t,intensity){
   ctx.save();ctx.translate(x,y);
@@ -468,14 +473,12 @@ function paint(time){
       ctx.strokeStyle='rgba(110,202,246,'+.42*linked+')';ctx.lineWidth=.8;ctx.stroke();
     });
   }
-  const stars=[[.23,.36],[.34,.20],[.47,.31],[.58,.16],[.69,.35],[.81,.23],[.62,.45]];
-  if(chapter===3){
-    ctx.beginPath();
-    [0,1,2,3,4,5,4,6,2].forEach((n,i)=>{
-      const [x,y]=stars[n];
-      if(i===0)ctx.moveTo(x*w,y*h);else ctx.lineTo(x*w,y*h);
-    });
-    ctx.strokeStyle='rgba(80,216,255,'+.52*ease(p)+')';ctx.lineWidth=1;ctx.stroke();
+  if(chapter===3&&filamentArt.complete&&filamentArt.naturalWidth){
+    const span=w*(w<680?1.35:1);
+    const depth=span*filamentArt.naturalHeight/filamentArt.naturalWidth;
+    ctx.globalAlpha=.84;
+    ctx.drawImage(filamentArt,(w-span)/2+cameraX*size*.019,h*.35-depth*.5+cameraY*size*.015,span,depth);
+    ctx.globalAlpha=1;
   }
   if(chapter===4){
     const rr=size*(.06+.105*ease(p));light(w*.52,h*.31,rr*2,'rgba(242,172,96,.35)','rgba(28,14,30,0)');
@@ -550,10 +553,17 @@ function paint(time){
       y=mix(fromY,gy*h+Math.sin(twist)*spiral*.61,ease(p));
     }
     if(chapter===3){
-      const [gx,gy]=stars[i%stars.length];
-      const radius2=size*(.016+radius*.11)*(1-.67*ease(p));
-      x=mix(x,gx*w+Math.cos(turn)*radius2,ease(.35+p*.65));
-      y=mix(y,gy*h+Math.sin(turn)*radius2,ease(.35+p*.65));
+      const u=clip(radius*.76+i%3*.093);
+      const flow=p*.14*(.4+z);
+      const knot=clip(u+flow);
+      const thickness=size*(.011+.014*Math.sin(knot*Math.PI));
+      const orbit=angle+knot*12;
+      const cross=Math.sin(orbit)*thickness*(.24+z*.76);
+      const along=Math.cos(orbit)*thickness*.48;
+      const gather=ease(.25+p*.75);
+      x=mix(x,w*(.06+.90*knot)+along,gather);
+      y=mix(y,h*filamentY(knot)+cross,gather);
+      alpha*=.66;
     }
     if(chapter===4||chapter===6){
       const systems=chapter===4?4:3;
