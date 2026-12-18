@@ -3,7 +3,7 @@
 <a href="https://abhishekbruno.github.io/abhishekbruno/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/about-bruno-still.webp">
-    <img width="100%" src="creative/cosmogenesis/accretion-to-name.webp" alt="Cosmogenesis. Abhishek Bruno. Particles leave the rotating black hole's accretion disk and form the letters of his name.">
+    <img width="100%" src="creative/cosmogenesis/accretion-live.svg" alt="Cosmogenesis. Abhishek Bruno. Particles leave the rotating black hole's accretion disk and form the letters of his name.">
   </picture>
 </a>
 

@@ -97,6 +97,7 @@ const ctx=canvas.getContext('2d',{alpha:false});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const motionButton=document.querySelector('#motion-control');
 let paused=false, orbitTime=0, lastFrame=0, nameFlow=0, previousChapter=-1;
+let genesisElapsed=0, genesisComplete=false;
 let cameraX=0,cameraY=0,pointerX=0,pointerY=0;
 motionButton.addEventListener('click',()=>{
   paused=!paused;
@@ -394,7 +395,14 @@ function paint(time){
   const cameraEase=1-Math.exp(-delta/165);
   cameraX=mix(cameraX,stationary?0:pointerX,cameraEase);
   cameraY=mix(cameraY,stationary?0:pointerY,cameraEase);
-  nameFlow=stationary||time<fastUntil||previousChapter!==chapter?progress:mix(nameFlow,progress,1-Math.exp(-delta/75));
+  if(chapter===1){
+    if(!genesisComplete)genesisElapsed=Math.min(1850,genesisElapsed+delta);
+    if(stationary||genesisElapsed>=1850)genesisComplete=true;
+    nameFlow=genesisComplete?1:genesisElapsed/1850;
+  }else if(previousChapter===1){
+    genesisComplete=true;
+    nameFlow=1;
+  }
   previousChapter=chapter;
   const intro=stationary?1:clip((time-origin)/2200);
   const expansion=stationary?1:ease(clip((intro-.39)*1.77)+progress*.55);
@@ -456,13 +464,13 @@ function paint(time){
   if(chapter===7){
     drawHorizon(w*.52+cameraX*size*.012,h*.355+cameraY*size*.009,size,stationary?1:orbitTime,.72+.28*ease(p));
   }
-  const letterProgress=stationary||time<fastUntil?1:smoother((chapter===1?nameFlow:p)+.07);
+  const letterProgress=chapter===1?smoother((nameFlow-.29)/.59):stationary||time<fastUntil?1:smoother(p+.07);
   const letterValue=letterProgress.toFixed(3);
   if(headings[chapter].style.getPropertyValue('--letter-progress')!==letterValue){
     headings[chapter].style.setProperty('--letter-progress',letterValue);
   }
   const typographyAvailable=chapter===1&&typography.length>20;
-  const solid=stationary||time<fastUntil?1:smoother((nameFlow-.23)/.36);
+  const solid=stationary?1:smoother((nameFlow-.39)/.34);
   document.body.style.setProperty('--resolved',String(chapter===1&&typographyAvailable?Math.max(.18,solid):1));
   buckets.fill(-1);
   ctx.beginPath();
@@ -502,11 +510,11 @@ function paint(time){
         ctx.moveTo(x,y-(4+12*z)*Math.sin(Math.PI*f));
         ctx.lineTo(x,y);
       }
-      const dissolve=stationary||time<fastUntil?0:smoother((nameFlow-.66)/.34);
+      const dissolve=stationary?0:smoother((nameFlow-.72)/.28);
       const [endX,endY]=clusterCenters[i%3];
       x=mix(x,endX*w+orbitX*.13,dissolve);
       y=mix(y,endY*h+orbitY*.13,dissolve);
-      alpha*=.66+.38*f-.40*solid*(1-dissolve);
+      alpha*=.66+.38*f-.65*solid*(1-dissolve);
     }
     if(chapter===2){
       const [gx,gy]=clusterCenters[i%3];
