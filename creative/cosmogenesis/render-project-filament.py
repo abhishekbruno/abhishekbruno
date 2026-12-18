@@ -103,66 +103,11 @@ for i in range(195):
     gradient="ion" if i%5==0 else "copper"
     strands.append((line,gradient,opacity,width))
 
-# Small background particles are atmosphere. Only the labeled sources are project points.
-space_rng=Random(174051)
-dust=[]
-for i in range(58):
-    x=space_rng.uniform(16,WIDTH-16)
-    y=space_rng.uniform(12,HEIGHT-15)
-    r=space_rng.uniform(.35,1.02)
-    tint=("#b6d6eb","#f5bc92","#95a2c6")[i%3]
-    dust.append((x,y,r,tint,space_rng.uniform(.13,.44)))
-PROJECT_ANNOTATIONS=[
-    (402,325,"start","Editor automation"),
-    (714,225,"start","Local desktop sessions"),
-    (1041,126,"end","Interactive 3D"),
-]
-
-def surroundings(animated):
-    marks=['<g id="distant-dust" aria-hidden="true">']
-    for i,(x,y,r,tint,opacity) in enumerate(dust):
-        body=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="{tint}" opacity="{opacity:.2f}">'
-        if animated and i%3==0:
-            rate=10+i%7*1.3
-            dx=9+i%4*3
-            body+=(
-                f'<animateTransform attributeName="transform" type="translate" '
-                f'values="-{dx} 2;0 -2;{dx} -5" dur="{rate:.1f}s" '
-                f'begin="-{i*.37:.2f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values="0;{opacity:.2f};{opacity*.68:.2f};0" '
-                f'keyTimes="0;.23;.78;1" dur="{rate:.1f}s" begin="-{i*.37:.2f}s" repeatCount="indefinite"/>'
-            )
-        marks.append(body+'</circle>')
-    return ''.join(marks)+'</g>'
-
-def drifting_waves():
-    marks=[]
-    for i in range(5):
-        cross=(i-2)*.020
-        start=-.03+i*.013
-        end=1.03-i*.019
-        phases=[path(start,end,cross,(j%4)*pi/2+i*.48,.036+i*.003,29) for j in range(5)]
-        marks.append(f'<path d="{phases[0]}" stroke="url(#{"ion" if i%2 else "copper"})" '
-                     f'stroke-width="{.68+i*.16:.2f}" stroke-opacity="{.36-i*.042:.2f}" '
-                     'pathLength="1" stroke-dasharray=".095 .905">'
-                     f'<animate attributeName="d" values="{";".join(phases)}" dur="{6.4+i*.92:.2f}s" repeatCount="indefinite"/>'
-                     f'<animate attributeName="stroke-dashoffset" from="0" to="-1" begin="-{i*1.23:.2f}s" '
-                     f'dur="{7.5+i*1.05:.2f}s" repeatCount="indefinite"/></path>')
-    for i in range(27):
-        trace=path(-.055,1.055,(i%9-4)*.021,i*.57,.024+(i%4)*.006,29)
-        seconds=7.4+i%7*.82
-        warm=i<18
-        marks.append(f'<circle r="{.47+i%4*.18:.2f}" fill="{"#ffbd85" if warm else "#b9dcff"}" opacity=".0">'
-                     f'<animateMotion path="{trace}" begin="-{i*.83:.2f}s" dur="{seconds:.2f}s" calcMode="linear" repeatCount="indefinite"/>'
-                     f'<animate attributeName="opacity" values="0;.54;.39;0" keyTimes="0;.16;.81;1" '
-                     f'begin="-{i*.83:.2f}s" dur="{seconds:.2f}s" repeatCount="indefinite"/></circle>')
-    return marks
-
 def draw(animated):
     pieces=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">',
         '<title id="title">Projects in the stellar filament</title>',
         '<desc id="desc">Connected copper and blue filaments lead through three points, from left to right: Unreal Codex Bridge, TRIAD, Portfolio.</desc>',
-        defs,f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#030306"/>',*background,surroundings(animated),
+        defs,f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#030306"/>',*background,
         '<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)">']
     for line,gradient,opacity,width in strands[:43:2]:
         pieces.append(f'<path d="{line}" stroke="url(#{gradient})" stroke-width="{width*5.2:.2f}" opacity="{opacity*.84:.3f}"/>')
@@ -173,8 +118,6 @@ def draw(animated):
         for i,(line,gradient,_,_) in enumerate(strands[:14]):
             pieces.append(f'<path d="{line}" pathLength="1" stroke="url(#{gradient})" stroke-width="{.66+i%3*.36:.2f}" opacity="{.33+i%4*.10:.2f}" stroke-dasharray=".031 .969"><animate attributeName="stroke-dashoffset" from="0" to="-1" begin="-{i*.57:.2f}s" dur="{7.0+i%5*1.15:.2f}s" repeatCount="indefinite"/></path>')
     pieces.append('</g>')
-    if animated:
-        pieces.extend(drifting_waves())
     for i,(x,y,label,role,color) in enumerate(PROJECTS):
         cx=x*WIDTH
         cy=y*HEIGHT
@@ -182,14 +125,9 @@ def draw(animated):
                       f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="16" fill="url(#{"cool" if i==2 else "warm"})"/>'
                       f'<path d="M{cx-12:.1f} {cy:.1f}h24 M{cx:.1f} {cy-7:.1f}v14" stroke="{color}" stroke-width=".46" opacity=".55"/>'
                       f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5.7" fill="{color}" opacity=".28"/>'
-                      f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.65" fill="{color}"/>')
-        ax,ay,align,purpose=PROJECT_ANNOTATIONS[i]
-        pieces.append(f'<g text-anchor="{align}" font-family="system-ui,sans-serif" paint-order="stroke" '
-                      f'stroke="#030306" stroke-width="4" stroke-linejoin="round">'
-                      f'<text x="{ax}" y="{ay}" fill="#f0edf5" font-size="21" font-weight="600">{escape(label)}</text>'
-                      f'<text x="{ax}" y="{ay+22}" fill="#bdc6d9" font-size="16">{escape(purpose)}</text></g></g>')
+                      f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.65" fill="{color}"/></g>')
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("cosmic-drift.svg",True),("cosmic-drift-still.svg",False)):
+for name,animated in (("project-filament.svg",True),("project-filament-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")
