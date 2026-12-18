@@ -51,11 +51,23 @@ footer p+p{margin-top:6px}
 #day{max-width:100%;accent-color:var(--cyan);vertical-align:middle}.cosmic-web output{display:block;color:var(--white);font-family:Consolas,monospace}
 @media(prefers-reduced-motion:reduce){.letter{transform:none!important;opacity:1!important}}
 @media(max-width:600px){.exhibit{padding-bottom:5px}.exhibit h2{font-size:clamp(2rem,8.5vw,3rem)}}
+
+#filament-links{position:fixed;inset:0;z-index:2;pointer-events:none}
+#filament-links[hidden]{display:none}
+#filament-links a{position:absolute;display:block;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:auto}
+#filament-links a:hover{outline:1px solid #f2c998}
+#filament-links a:is(:hover,:focus-visible)::after{content:attr(data-label);position:absolute;top:47px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 9px;background:#10111d;color:#fff3e7;border:1px solid #595068;border-radius:3px;font-size:.83rem}
+@media(max-width:650px){#filament-links a{width:38px;height:38px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#genesis">Skip the introduction</a>
 <canvas id="field" aria-hidden="true"></canvas>
+<nav id="filament-links" hidden aria-label="Projects mapped to the filament">
+<a href="https://github.com/abhishekbruno/unreal-codex-bridge" aria-label="Unreal Codex Bridge" data-label="Unreal Codex Bridge"></a>
+<a href="https://github.com/abhishekbruno/triad-desktop" aria-label="TRIAD" data-label="TRIAD"></a>
+<a href="https://github.com/abhishekbruno/portfolio" aria-label="Portfolio" data-label="Portfolio"></a>
+</nav>
 <button class="motion-control" id="motion-control" type="button" aria-pressed="false">Pause motion</button>
 <main>
 <section class="chapter shell" id="singularity" aria-labelledby="singularity-title">
@@ -123,16 +135,19 @@ const horizonArt=new Image();
 horizonArt.src='cosmogenesis/black-hole-key-art.webp';
 horizonArt.addEventListener('load',()=>request());
 const filamentArt=new Image();
-filamentArt.src='cosmogenesis/filament-source.webp';
+filamentArt.src='cosmogenesis/project-filament-still.svg';
 filamentArt.addEventListener('load',()=>request());
-const filamentHeights=[.62,.71,.69,.73,.64,.51,.41,.27,.13];
+const filamentHeights=[.59,.73,.68,.715,.71,.52,.41,.23,.17];
 function filamentY(u){
   const at=clip(u)*(filamentHeights.length-1);
   const i=Math.min(filamentHeights.length-2,Math.floor(at));
   return mix(filamentHeights[i],filamentHeights[i+1],at-i);
 }
+const filamentLinks=document.querySelector('#filament-links');
+const filamentAnchors=[...filamentLinks.querySelectorAll('a')];
+const projectKnots=[[.40,.73],[.66,.47],[.875,.23]];
 function filamentLayout(){
-  const width=w*(w<680?1.35:1);
+  const width=w*(w<680?1.12:1);
   const height=width*(filamentArt.naturalHeight||480)/(filamentArt.naturalWidth||1440);
   return {width,height,left:(w-width)*.5+cameraX*Math.min(w,h)*.019,
     top:h*.35-height*.5+cameraY*Math.min(w,h)*.015};
@@ -457,7 +472,7 @@ function paint(time){
   const cy=chapter===2?h*.32:coreY;
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#030306';ctx.fillRect(0,0,w,h);
-  drawDepthField(travel,cameraX,cameraY);
+  if(chapter!==3)drawDepthField(travel,cameraX,cameraY);
   const luminosity=.38+.16*Math.cos(travel*.66);
   light(cx,cy,size*.68,'rgba(44,27,91,'+luminosity*.31+')','rgba(4,4,13,0)');
   light(cx-size*.22,cy+size*.02,size*.5,'rgba(9,78,119,'+luminosity*.18+')','rgba(2,5,9,0)');
@@ -485,51 +500,38 @@ function paint(time){
     });
   }
   const filament=chapter===3?filamentLayout():null;
+  filamentLinks.hidden=!filament;
   if(filament&&filamentArt.complete&&filamentArt.naturalWidth){
     const {left,top,width,height}=filament;
-    ctx.globalAlpha=.91;
-    if(stationary){
-      ctx.drawImage(filamentArt,left,top,width,height);
-    }else{
-      const sourceWidth=filamentArt.naturalWidth, sourceHeight=filamentArt.naturalHeight;
-      const bands=w<680?35:56;
-      for(let i=0;i<bands;i++){
-        const u=i/bands;
-        const sx=sourceWidth*u;
-        const sw=Math.min(sourceWidth-sx,sourceWidth/bands+1.4);
-        const ripple=(Math.sin(orbitTime*1.75-u*14)*2.0+
-          Math.sin(orbitTime*3.1-u*22)*.87)*Math.sin(u*Math.PI);
-        ctx.drawImage(filamentArt,sx,0,sw,sourceHeight,
-          left+width*u,top+ripple,sw*width/sourceWidth,height);
-      }
-    }
+    ctx.globalAlpha=.94;
+    ctx.drawImage(filamentArt,left,top,width,height);
     ctx.globalAlpha=1;
-    ctx.save();
-    ctx.globalCompositeOperation='screen';
-    for(let j=0;j<3;j++){
-      const u=((stationary?1.7:orbitTime)*(.107+j*.009)+j*.323)%1;
-      const strength=Math.sin(u*Math.PI);
-      light(left+u*width,top+filamentY(u)*height,width*(.062-j*.008),
-        'rgba(195,74,25,'+(strength*.28)+')','rgba(167,67,29,0)');
+    for(let j=0;j<projectKnots.length;j++){
+      const [u,v]=projectKnots[j], x=left+u*width, y=top+v*height;
+      const link=filamentAnchors[j];
+      link.style.left=x+'px';
+      link.style.top=y+'px';
     }
-    ctx.restore();
     if(!stationary){
-      for(let i=0;i<3;i++){
+      ctx.save();
+      ctx.globalCompositeOperation='screen';
+      for(let channel=0;channel<4;channel++){
+        const progress=(orbitTime*(.096+channel*.016)+channel*.23)%1;
+        const tone=channel%2?'#ffe3bd':'#7facd4';
+        ctx.strokeStyle=tone;
+        ctx.globalAlpha=.29*Math.sin(progress*Math.PI);
+        ctx.lineWidth=.62+channel*.12;
         ctx.beginPath();
-        for(let j=0;j<36;j++){
-          const n=i*36+j;
-          const u=(points[n*7+3]+orbitTime*(.080+.025*i))%1;
-          const band=(points[n*7+4]-.5)*height*.17;
-          const px=left+u*width,py=top+filamentY(u)*height+band;
-          const tail=Math.max(0,u-.009-points[n*7+2]*.005);
-          ctx.moveTo(left+tail*width,top+filamentY(tail)*height+band);
-          ctx.lineTo(px,py);
+        for(let k=0;k<=20;k++){
+          const u=clip(progress-.045+k*.0045);
+          const x=left+width*u;
+          const bend=Math.sin(u*32+channel*1.7)*height*.016;
+          const y=top+filamentY(u)*height+bend;
+          if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
         }
-        ctx.strokeStyle=['#ffd093','#e99753','#9ddcff'][i];
-        ctx.globalAlpha=[.64,.46,.49][i];
-        ctx.lineWidth=i===0?1.26:.8;ctx.stroke();
+        ctx.stroke();
       }
-      ctx.globalAlpha=1;
+      ctx.restore();
     }
   }
   if(chapter===4){
@@ -604,19 +606,7 @@ function paint(time){
       x=mix(fromX,gx*w+Math.cos(twist)*spiral,ease(p));
       y=mix(fromY,gy*h+Math.sin(twist)*spiral*.61,ease(p));
     }
-    if(chapter===3){
-      const u=clip(radius*.76+i%3*.093);
-      const flow=p*.14*(.4+z)+(stationary?0:orbitTime)*(.038+z*.034);
-      const knot=(u+flow)%1;
-      const thickness=size*(.011+.014*Math.sin(knot*Math.PI));
-      const orbit=angle+knot*12;
-      const cross=Math.sin(orbit)*thickness*(.24+z*.76);
-      const along=Math.cos(orbit)*thickness*.48;
-      const gather=ease(.25+p*.75);
-      x=mix(x,filament.left+filament.width*knot+along,gather);
-      y=mix(y,filament.top+filament.height*filamentY(knot)+cross,gather);
-      alpha*=.24+.51*Math.sin(knot*Math.PI);
-    }
+    if(chapter===3)continue;
     if(chapter===4||chapter===6){
       const systems=chapter===4?4:3;
       const group=i%systems;
