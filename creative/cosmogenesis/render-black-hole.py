@@ -75,12 +75,12 @@ def compose(phase, animated=False):
             tail=(3+9*(1-smooth))*glow
             d.line((x0,y0-tail,x0,y0),fill=(96,184,248,alpha//2),width=1)
             d.ellipse((x0-.8,y0-.8,x0+.8,y0+.8),fill=(195,234,255,alpha))
-    d.text((60,306),"Unreal Editor · MCP · Interactive web",font=font("bahnschrift.ttf",21),fill="#b9bdd0")
+    d.text((60,306),"Software engineering · Developer tools · Real-time 3D",font=font("bahnschrift.ttf",21),fill="#b9bdd0")
     return frame
 
-compose(0).save(root/"black-hole-still.webp","WEBP",quality=91,method=6)
+compose(0).save(root/"about-bruno-still.webp","WEBP",quality=91,method=6)
 frames=[compose(i/40*math.tau,True) for i in range(40)]
-frames[0].save(root/"black-hole-motion.webp","WEBP",save_all=True,append_images=frames[1:],
+frames[0].save(root/"about-bruno-motion.webp","WEBP",save_all=True,append_images=frames[1:],
     duration=92,loop=0,quality=83,method=5)
 
 def render_horizon(phase):
@@ -115,5 +115,5 @@ def render_horizon(phase):
     return image
 
 horizon=[render_horizon(i/36*math.tau) for i in range(36)]
-horizon[0].save(root/"horizon-motion.webp","WEBP",save_all=True,append_images=horizon[1:],
+horizon[0].save(root/"event-horizon-orbit.webp","WEBP",save_all=True,append_images=horizon[1:],
     duration=110,loop=0,quality=82,method=5)

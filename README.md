@@ -1,15 +1,15 @@
-# Abhishek Bruno · Cosmogenesis
+# About Abhishek Bruno
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/black-hole-still.webp">
-    <img width="100%" src="creative/cosmogenesis/black-hole-motion.webp" alt="Cosmogenesis. Abhishek Bruno. A luminous accretion disk circulates around a dark black hole shadow.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/about-bruno-still.webp">
+    <img width="100%" src="creative/cosmogenesis/about-bruno-motion.webp" alt="Cosmogenesis. Abhishek Bruno. Particles fall into the letters of his name beside a rotating black hole.">
   </picture>
 </a>
 
 **[Enter the live exhibition ↗](https://abhishekbruno.github.io/abhishekbruno/)**
 
-> **Singularity.** I build developer tools for Unreal Editor, MCP workflows, Python automation, and interactive applications.
+> I build developer tools, automate Unreal Editor workflows, and create real-time 3D experiences.
 
 <img width="100%" src="assets/generated/cosmogenesis/matter.svg" alt="Three clusters connect into a technical constellation representing Python, MCP, Unreal Engine, SQLite, React, and Three.js.">
 
@@ -29,7 +29,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/horizon.svg">
-  <img width="100%" src="creative/cosmogenesis/horizon-motion.webp" alt="Still Creating. Dust slowly orbits the tilted cosmic horizon.">
+  <img width="100%" src="creative/cosmogenesis/event-horizon-orbit.webp" alt="Still Creating. Dust slowly orbits the tilted cosmic horizon.">
 </picture>
 
 > **Event Horizon.** [Unreal Game Development SDK](https://github.com/abhishekbruno/unreal-game-dev-sdk) develops Rust tools and guarded Unreal workflows. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local sessions. [Portfolio](https://abhishekbruno.github.io/portfolio/) is an interactive React and Three.js exhibition. [Get in touch ↗](https://abhishekbruno.github.io/portfolio/)
