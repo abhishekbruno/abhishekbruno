@@ -84,6 +84,13 @@ body:has(#motion-control[aria-pressed="true"]) .pinned-paused{display:block}
 .pinned-projects li span{font-size:.7rem;color:#afb1c9;margin-top:auto}
 @media(max-width:790px){.pinned-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:470px){.pinned-projects{grid-template-columns:1fr}}
+.event-horizon{position:relative;align-content:center;isolation:isolate;padding-block:clamp(40px,9svh,110px)}
+.event-horizon .exhibit{position:relative;z-index:1;max-width:31rem}
+.event-horizon .exhibit h2{font-size:clamp(2.4rem,6vw,5.2rem);text-wrap:balance}
+.finale-visual{position:absolute;right:0;top:50%;width:min(72vw,790px);transform:translateY(-50%);pointer-events:none}
+.finale-fallback,.stellar-remnant{width:100%;height:auto;display:block}
+.react-finale-ready .finale-fallback{display:none}
+@media(max-width:730px){.event-horizon{align-content:end}.finale-visual{right:50%;top:40%;width:min(100%,660px);transform:translate(50%,-50%)}}
 </style>
 <link rel="stylesheet" href="cosmogenesis/exhibition.css">
 <link rel="stylesheet" href="cosmogenesis/chronos.css">
@@ -176,7 +183,12 @@ body:has(#motion-control[aria-pressed="true"]) .pinned-paused{display:block}
 <li><h3><a href="https://abhishekbruno.github.io/bushido-chronicles/">Bushido Chronicles ↗</a></h3><p>An interactive exhibition on Japanese history with animated sakura landscapes and scroll-driven katana forging.</p><span>Live site</span></li>
 <li><h3><a href="https://abhishekbruno.github.io/portfolio/">Portfolio ↗</a></h3><p>An interactive portfolio of my software engineering projects, built with React and Three.js.</p><span>Live site</span></li>
 </ul></section>
-<section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title"><div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Get in touch through the portfolio ↗</a></div></section>
+<section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title">
+<div class="finale-visual">
+  <img class="finale-fallback" src="cosmogenesis/stellar-remnant-still.svg" width="754" height="350" alt="A blue-white stellar remnant with glowing ejecta and irregular shock fronts." loading="lazy">
+  <div id="stellar-react"></div>
+</div>
+<div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Visit my portfolio ↗</a></div></section>
 </main>
 <footer><div class="shell"><p>Cosmogenesis — Ex Nihilo · Abhishek Bruno</p><p>A shared starfield spans the exhibition. The final horizon continues to orbit.</p></div></footer>
 <script src="cosmogenesis/space-weather.js"></script>
@@ -349,7 +361,7 @@ if(location.protocol==='https:'){
   document.addEventListener('visibilitychange',refreshPublicData);
 }
 const falling=chapters.map((section,index)=>{
-  if(index===0||section.matches('.chronos,.antigravity,.activity-section,.pinned-work'))return [];
+  if(index===0||section.matches('.chronos,.antigravity,.activity-section,.pinned-work,.event-horizon'))return [];
   const heading=section.querySelector('h2');
   heading.setAttribute('aria-label',heading.textContent.trim());
   const candidates=index===1?[...heading.children]:[];
@@ -500,53 +512,6 @@ function drawDepthField(travel,angleX,angleY){
   }
   ctx.globalAlpha=1;
 }
-const ejecta=Array.from({length:108},(_,i)=>{
-  const angle=i*2.399963;
-  return {x:Math.cos(angle),y:Math.sin(angle)*.57,distance:.06+(i*37%103)/310,
-    delay:(i%19)*.041,radius:.68+(i%6)*.17};
-});
-function drawHorizon(cx,cy,size,t,intensity){
-  ctx.save();ctx.translate(cx,cy);
-  const pulse=(Math.sin(t*1.9)+1)*.5;
-  ctx.globalAlpha=intensity;
-  light(0,0,size*.31,'#9eaff88c','#2f1b5700');
-  light(0,0,size*(.065+.019*pulse),'#fff7df','#8e98fa00');
-  ctx.save();ctx.rotate(-.38);
-  const jet=ctx.createLinearGradient(-size*.49,0,size*.49,0);
-  jet.addColorStop(0,'#7161a300');jet.addColorStop(.49,'#e1eaffd9');
-  jet.addColorStop(.51,'#fff0def2');jet.addColorStop(1,'#d7886700');
-  ctx.strokeStyle=jet;
-  for(let i=-6;i<=6;i++){
-    const reach=size*(.28+Math.abs(i)*.03), curl=i*size*.006;
-    ctx.globalAlpha=.34+Math.sin(t+i*.51)*.13;
-    ctx.lineWidth=1.05;ctx.beginPath();ctx.moveTo(-reach,curl*2.5);
-    ctx.quadraticCurveTo(-reach*.37,curl,0,0);
-    ctx.quadraticCurveTo(reach*.37,-curl,reach,-curl*2.5);ctx.stroke();
-  }
-  ctx.restore();
-  for(let i=0;i<4;i++){
-    const phase=(t*.18+i*.215)%1;
-    const radius=size*(.016+.29*phase);
-    ctx.globalAlpha=Math.sin(Math.PI*phase)*.55*intensity;
-    ctx.strokeStyle=i%2?'#f2ad8e':'#a8bfff';ctx.lineWidth=1.15;
-    ctx.beginPath();ctx.ellipse(0,0,radius,radius*.62,-.20,0,tau);ctx.stroke();
-  }
-  for(let color=0;color<2;color++){
-    ctx.fillStyle=color?'#ffc68d':'#cfddff';
-    ctx.beginPath();
-    for(let i=color;i<ejecta.length;i+=2){
-      const particle=ejecta[i], phase=(t*(.19+i%7*.011)+particle.delay)%1;
-      const distance=size*(.014+particle.distance*phase);
-      const x=particle.x*distance,y=particle.y*distance;
-      ctx.rect(x,y,particle.radius,particle.radius);
-    }
-    ctx.globalAlpha=(color?.64:.81)*intensity;ctx.fill();
-  }
-  ctx.fillStyle='#fff8e9';ctx.globalAlpha=intensity;
-  ctx.beginPath();ctx.arc(0,0,size*(.006+.002*pulse),0,tau);ctx.fill();
-  ctx.restore();
-}
-
 function paint(time){
   frame=0;
   if(document.hidden)return;
@@ -621,9 +586,7 @@ function paint(time){
       ctx.strokeStyle='rgba(90,172,220,.26)';ctx.lineWidth=.75;ctx.stroke();
     }
   }
-  if(chapter===7){
-    drawHorizon(w*.52+cameraX*size*.012,h*.355+cameraY*size*.009,size,stationary?1:orbitTime,.72+.28*ease(p));
-  }
+
   const letterProgress=chapter===1?smoother((nameFlow-.29)/.59):stationary||time<fastUntil?1:smoother(p+.07);
   const letterValue=letterProgress.toFixed(3);
   if(headings[chapter].style.getPropertyValue('--letter-progress')!==letterValue){
@@ -827,5 +790,14 @@ if(ctx){document.body.classList.add('motion-ready');resize();}
 
 </script>
 <script type="module" src="cosmogenesis/chronos.js"></script>
+<script type="module">
+const finale=document.querySelector('#event-horizon');
+const loadFinale=new IntersectionObserver(([entry],observer)=>{
+  if(!entry.isIntersecting)return;
+  observer.disconnect();
+  import('./cosmogenesis/stellar-remnant.js').catch(()=>{});
+},{rootMargin:'420px'});
+loadFinale.observe(finale);
+</script>
 </body>
 </html>

@@ -2,10 +2,14 @@
   "name": "cosmogenesis-profile",
   "private": true,
   "scripts": {
-    "build:styles": "tailwindcss -i ./creative/cosmogenesis/exhibition.css -o ./docs/cosmogenesis/exhibition.css --minify"
+    "build:styles": "tailwindcss -i ./creative/cosmogenesis/exhibition.css -o ./docs/cosmogenesis/exhibition.css --minify",
+    "build:finale": "node scripts/render-stellar-remnant.mjs && esbuild creative/cosmogenesis/finale/live-finale.mjs --bundle --minify --outfile=docs/cosmogenesis/stellar-remnant.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tailwindcss": "4.3.5"
   }
 }

@@ -58,8 +58,8 @@
 - **[Portfolio](https://abhishekbruno.github.io/portfolio/)** · An interactive portfolio of my software engineering projects, built with React and Three.js.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/stellar-finale-still.svg">
-  <img width="100%" src="creative/cosmogenesis/stellar-finale.svg" alt="Still Creating. A blue-white star releases bright ejecta and expanding shockwaves.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/stellar-remnant-still.svg">
+  <img width="100%" src="creative/cosmogenesis/stellar-remnant.svg" alt="Still Creating. A blue-white stellar remnant releases luminous ejecta and irregular shock fronts.">
 </picture>
 
 > **Event Horizon.** [Unreal Game Development SDK](https://github.com/abhishekbruno/unreal-game-dev-sdk) develops Rust tools and guarded Unreal workflows. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local sessions. [Portfolio](https://abhishekbruno.github.io/portfolio/) is an interactive React and Three.js exhibition. [Get in touch ↗](https://abhishekbruno.github.io/portfolio/)
