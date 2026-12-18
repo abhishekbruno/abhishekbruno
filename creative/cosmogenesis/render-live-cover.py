@@ -41,7 +41,7 @@ for i,radius in enumerate((126,141,155,174,193,216,239,259)):
         f'<animate attributeName="stroke-dashoffset" from="0" to="-1" begin="-{i*.19:.2f}s" '
         f'dur="{duration:.2f}s" repeatCount="indefinite"/></path>'
     )
-for i in range(47):
+for i in range(28):
     radius = (128,141,159,183,213,242)[i%6]
     duration = 2+i%6*.54
     parts.append(
@@ -64,7 +64,7 @@ parts.append(
     '<animate attributeName="stroke-dashoffset" from="0" to="-1" dur="3.4s" repeatCount="indefinite"/></path>'
 )
 # The particle destinations and finished title use the same sampled glyph mask.
-for i in range(230):
+for i in range(152):
     while True:
         x,y=rng.randint(57,469),rng.randint(117,282)
         if pixels[x,y]>180:
@@ -114,4 +114,4 @@ parts.append(
     'font-family="system-ui,sans-serif">'
     +escape('Software engineering · Developer tools · Real-time 3D')+'</text></svg>'
 )
-(root/"accretion-clockwise.svg").write_text("\n".join(parts)+"\n",encoding="utf8",newline="\n")
+(root/"accretion-clockwise-optimized.svg").write_text("\n".join(parts)+"\n",encoding="utf8",newline="\n")
