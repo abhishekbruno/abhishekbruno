@@ -51,6 +51,18 @@ for i in range(47):
         f'calcMode="linear" repeatCount="indefinite" path="{disk(radius)}"/></circle>'
     )
 parts.append('</g></g>')
+# A clockwise highlight travels around the lensed ring outside the fixed shadow.
+photon_ring="M 813 78 A 129 133 0 0 1 813 344 A 129 133 0 0 1 813 78"
+parts.append(
+    f'<path d="{photon_ring}" pathLength="1" fill="none" stroke="#ffb66a" '
+    'stroke-width="4.2" stroke-opacity=".24" stroke-linecap="round" stroke-dasharray=".15 .85">'
+    '<animate attributeName="stroke-dashoffset" from="0" to="-1" dur="3.4s" repeatCount="indefinite"/></path>'
+)
+parts.append(
+    f'<path d="{photon_ring}" pathLength="1" fill="none" stroke="#ffe2b5" '
+    'stroke-width="1.48" stroke-opacity=".88" stroke-linecap="round" stroke-dasharray=".093 .907">'
+    '<animate attributeName="stroke-dashoffset" from="0" to="-1" dur="3.4s" repeatCount="indefinite"/></path>'
+)
 # The particle destinations and finished title use the same sampled glyph mask.
 for i in range(230):
     while True:
@@ -102,4 +114,4 @@ parts.append(
     'font-family="system-ui,sans-serif">'
     +escape('Software engineering · Developer tools · Real-time 3D')+'</text></svg>'
 )
-(root/"accretion-live.svg").write_text("\n".join(parts)+"\n",encoding="utf8",newline="\n")
+(root/"accretion-clockwise.svg").write_text("\n".join(parts)+"\n",encoding="utf8",newline="\n")

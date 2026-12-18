@@ -144,10 +144,21 @@ def render_horizon(phase):
         brightness=36+i%7*24
         color=(255,181,94,brightness) if i%13==0 else (157,205,247,brightness)
         draw.line((px,py,px+.9+i%5*.45,py-.65),fill=color,width=1)
+    # The leading edge moves clockwise while the typography remains anchored.
+    for trail in range(48):
+        a=phase-trail*.019
+        b=a-.023
+        radius=144
+        def project(value):
+            xx=math.cos(value)*radius
+            yy=math.sin(value)*radius*.206
+            return (cx+xx*math.cos(roll)-yy*math.sin(roll),cy+xx*math.sin(roll)+yy*math.cos(roll))
+        brightness=round(206*(1-trail/48)**1.6)
+        draw.line((*project(a),*project(b)),fill=(180,220,255,brightness),width=2)
     draw.text((48,64),"STILL CREATING",font=font("bahnschrift.ttf",49),fill="#f1f3ff")
     draw.text((50,133),"Developer tools and interactive applications",font=font("bahnschrift.ttf",20),fill="#b9bdd0")
     return image
 
 horizon=[render_horizon(i/36*math.tau) for i in range(36)]
-horizon[0].save(root/"event-horizon-orbit.webp","WEBP",save_all=True,append_images=horizon[1:],
+horizon[0].save(root/"event-horizon-clockwise.webp","WEBP",save_all=True,append_images=horizon[1:],
     duration=110,loop=0,quality=82,method=5)

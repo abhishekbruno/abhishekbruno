@@ -3,7 +3,7 @@
 <a href="https://abhishekbruno.github.io/abhishekbruno/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/about-bruno-still.webp">
-    <img width="100%" src="creative/cosmogenesis/accretion-live.svg" alt="Cosmogenesis. Abhishek Bruno. Particles leave the rotating black hole's accretion disk and form the letters of his name.">
+    <img width="100%" src="creative/cosmogenesis/accretion-clockwise.svg" alt="Cosmogenesis. Abhishek Bruno. Particles leave the rotating black hole's accretion disk and form the letters of his name.">
   </picture>
 </a>
 
@@ -29,7 +29,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/cosmogenesis/horizon.svg">
-  <img width="100%" src="creative/cosmogenesis/event-horizon-orbit.webp" alt="Still Creating. Dust slowly orbits the tilted cosmic horizon.">
+  <img width="100%" src="creative/cosmogenesis/event-horizon-clockwise.webp" alt="Still Creating. Dust slowly orbits the tilted cosmic horizon.">
 </picture>
 
 > **Event Horizon.** [Unreal Game Development SDK](https://github.com/abhishekbruno/unreal-game-dev-sdk) develops Rust tools and guarded Unreal workflows. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local sessions. [Portfolio](https://abhishekbruno.github.io/portfolio/) is an interactive React and Three.js exhibition. [Get in touch ↗](https://abhishekbruno.github.io/portfolio/)

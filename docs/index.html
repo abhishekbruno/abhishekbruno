@@ -154,6 +154,15 @@ function blackHole(x,y,radius,t,intensity){
   ctx.beginPath();ctx.arc(0,0,radius*.572,Math.PI*1.01,Math.PI*1.92);
   ctx.lineWidth=Math.max(.55,radius*.017);ctx.strokeStyle='rgba(255,203,141,'+intensity*.63+')';ctx.stroke();
   disk(true);
+  const head=tau*t/3.4-Math.PI*.5;
+  for(let i=0;i<20;i++){
+    const a=head-i*.021;
+    ctx.beginPath();
+    ctx.arc(0,0,radius*.581,a-.026,a);
+    ctx.strokeStyle='rgba(255,205,147,'+(intensity*.70*(1-i/20)**1.6)+')';
+    ctx.lineWidth=Math.max(1.2,radius*.022);
+    ctx.stroke();
+  }
   for(let i=0;i<5;i++){
     ctx.beginPath();
     for(let j=0;j<43;j++){
@@ -379,6 +388,14 @@ function drawHorizon(cx,cy,size,t,intensity){
     ctx.moveTo(x,y);ctx.lineTo(x-Math.sin(a)*(2+z),y+Math.cos(a)*1.1);
   }
   ctx.globalAlpha=intensity*.64;ctx.strokeStyle='#d4dcfa';ctx.lineWidth=.75;ctx.stroke();
+  for(let i=0;i<28;i++){
+    const a=tau*t/4.1-i*.021,b=a-.025;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a)*long,Math.sin(a)*short);
+    ctx.lineTo(Math.cos(b)*long,Math.sin(b)*short);
+    ctx.globalAlpha=intensity*.87*(1-i/28)**1.75;
+    ctx.strokeStyle='#b3dfff';ctx.lineWidth=1.8;ctx.stroke();
+  }
   ctx.restore();
 }
 
