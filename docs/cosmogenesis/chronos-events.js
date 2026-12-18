@@ -1,0 +1,93 @@
+export const events = [
+  {
+    "id": "bushido-chronicles",
+    "title": "Bushido Chronicles",
+    "label": "Interactive 3D storytelling",
+    "branch": "Web experiences",
+    "technologies": "React, Three.js, GSAP",
+    "description": "An interactive Japanese history exhibition with a scroll-driven katana forging sequence.",
+    "date": "2026-11-02",
+    "url": "https://github.com/abhishekbruno/bushido-chronicles",
+    "position": 0.09,
+    "significance": 1,
+    "status": "Public repository"
+  },
+  {
+    "id": "unreal-codex-bridge",
+    "title": "Unreal Codex Bridge",
+    "label": "Native editor integration",
+    "branch": "Unreal tooling",
+    "technologies": "Unreal Engine, MCP, Python",
+    "description": "Connects Codex to native Unreal Editor tools through a loopback MCP service with editor identity checks.",
+    "date": "2026-11-20",
+    "url": "https://github.com/abhishekbruno/unreal-codex-bridge",
+    "position": 0.214,
+    "significance": 1.17,
+    "status": "Public repository"
+  },
+  {
+    "id": "triad-desktop",
+    "title": "TRIAD",
+    "label": "Local desktop sessions",
+    "branch": "Desktop tools",
+    "technologies": "Python, PySide6, SQLite",
+    "description": "An experimental Windows workspace for organizing local AI and development sessions.",
+    "date": "2026-11-21",
+    "url": "https://github.com/abhishekbruno/triad-desktop",
+    "position": 0.33799999999999997,
+    "significance": 1,
+    "status": "Public repository"
+  },
+  {
+    "id": "portfolio",
+    "title": "Portfolio",
+    "label": "Real-time 3D portfolio",
+    "branch": "Web experiences",
+    "technologies": "React, Three.js",
+    "description": "Uses an interactive 3D presentation to explore engineering projects.",
+    "date": "2026-11-22",
+    "url": "https://github.com/abhishekbruno/portfolio",
+    "position": 0.46199999999999997,
+    "significance": 1,
+    "status": "Public repository"
+  },
+  {
+    "id": "unreal-antigravity-bridge",
+    "title": "Unreal Antigravity Bridge",
+    "label": "Editor automation for Antigravity",
+    "branch": "Unreal tooling",
+    "technologies": "Unreal Engine, Google Antigravity",
+    "description": "A Windows plugin and Python bridge adapted from Unreal Codex Bridge. The project documents a read-only gateway to Unreal Editor.",
+    "date": "2026-11-24",
+    "url": "https://github.com/abhishekbruno/unreal-antigravity-bridge",
+    "position": 0.586,
+    "significance": 1,
+    "status": "Public repository"
+  },
+  {
+    "id": "unreal-game-dev-sdk",
+    "title": "Unreal Game Development SDK",
+    "label": "Guarded tooling for Unreal",
+    "branch": "Unreal tooling",
+    "technologies": "Rust, Unreal Engine",
+    "description": "Documents editor capabilities and develops guarded editor workflows with Rust tooling.",
+    "date": "2026-12-08",
+    "url": "https://github.com/abhishekbruno/unreal-game-dev-sdk",
+    "position": 0.71,
+    "significance": 1.17,
+    "status": "Public repository"
+  },
+  {
+    "id": "unreal-colab-compute-bridge",
+    "title": "Unreal Colab Compute Bridge",
+    "label": "Unreal and notebook compute",
+    "branch": "Compute tools",
+    "technologies": "Unreal Engine, Google Colab",
+    "description": "Explores a bridge between Unreal Engine and Google Colab compute.",
+    "date": "2026-12-13",
+    "url": "https://github.com/abhishekbruno/unreal-colab-compute-bridge",
+    "position": 0.834,
+    "significance": 1,
+    "status": "Public repository"
+  }
+];

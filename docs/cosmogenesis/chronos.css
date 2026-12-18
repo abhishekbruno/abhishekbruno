@@ -1,0 +1,23 @@
+.chronos{min-height:410svh;display:block;align-content:start;padding:0;position:relative;z-index:3;background:#050508}
+.chronos-stage{height:100svh;position:sticky;top:0;isolation:isolate;overflow:hidden;color:#ebe7e3;background:#050508}
+#chronos-field,.chronos-nodes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.chronos-header,.chronos-panel,.chronos-nav{position:absolute;left:clamp(18px,6vw,100px)}
+.chronos-header{top:clamp(24px,7vh,95px)}
+.chronos-header h2{font-weight:420;font-size:clamp(2.1rem,5.4vw,5.6rem);letter-spacing:-.055em;line-height:.95;margin:0}
+.chronos-header h2 span{display:block;color:#b5a8a3;letter-spacing:.03em;font-size:clamp(.85rem,1.4vw,1.15rem);margin-top:.65rem}
+.chronos-header p{margin:.75rem 0;color:#c6b9b3;font-size:.87rem}
+.chronos-panel{bottom:clamp(92px,13vh,154px);max-width:min(34rem,calc(100% - 36px));padding:2px 16px 3px;background:linear-gradient(90deg,#050508eb,#05050840);border-left:1px solid #ad805c}
+.chronos-panel h3{font-size:clamp(1.35rem,3vw,2.65rem);font-weight:520;line-height:1.05;margin:.34rem 0}
+.chronos-panel p{margin:.4rem 0;line-height:1.38;font-size:clamp(.78rem,1.4vw,.95rem)}
+.chronos-panel .chronos-meta,.chronos-panel .chronos-tech{color:#dabfa9;font-size:.76rem}
+.chronos-actions{display:flex;flex-wrap:wrap;gap:.45rem 1rem;align-items:center;margin-top:.65rem;font-size:.82rem}
+.chronos-actions a,.chronos-actions button{color:#f3d6b5;text-decoration:underline;text-underline-offset:3px;background:transparent;border:0;padding:3px 0;cursor:pointer}
+.chronos-nav{display:flex;gap:8px;bottom:clamp(57px,8vh,96px);right:clamp(18px,6vw,100px);overflow-x:auto;padding:3px 2px 5px;scrollbar-width:thin}
+.chronos-nav button{flex:none;border-radius:2px;color:#c9c0bd;border:1px solid #383036;background:#0b0a10;font-size:.7rem;padding:.42rem .6rem;cursor:pointer}
+.chronos-nav button[aria-current]{color:#fff3de;border-color:#c49b71}
+.chronos-tear{position:absolute;top:0;left:0;pointer-events:auto;width:44px;height:44px;border:1px solid transparent;border-radius:50%;cursor:pointer;background:transparent}
+.chronos-tear:is(:focus-visible,:hover){outline:1px solid #ffe4bc;outline-offset:1px}
+.chronos-stage [hidden]{display:none}
+.chronos-stage noscript{position:absolute;z-index:2;top:30%;left:6vw;background:#09080d;padding:1rem;color:#ffe8cb}
+@media(max-height:560px){.chronos-header{top:15px}.chronos-header p{display:none}.chronos-panel{bottom:61px}.chronos-nav{bottom:20px;right:115px}}
+.chronos-tear:is(:focus-visible,:hover)::after{content:attr(data-label);position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:max-content;max-width:140px;border-left:1px solid #d4ae87;background:#08070eee;color:#ffebd4;text-align:left;font-size:.75rem;padding:4px 7px}

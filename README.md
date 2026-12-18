@@ -11,18 +11,25 @@
 
 > I build developer tools, automate Unreal Editor workflows, and create real-time 3D experiences.
 
+<a href="https://abhishekbruno.github.io/abhishekbruno/#constellation">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/project-filament-perf-still.svg">
-  <img width="100%" src="creative/cosmogenesis/project-filament-perf.svg" alt="A copper-blue filament carries particles and flare arcs past three project points: Unreal Codex Bridge, TRIAD, and Portfolio.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/chronos-preview-still.svg">
+  <img width="100%" src="creative/cosmogenesis/chronos-preview.svg" alt="Chronos, The Continuum. Seven luminous tears mark public project repositories, ordered by creation date.">
 </picture>
-
-> **What I build.** [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) connects Codex to Unreal Editor. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local desktop sessions. [Portfolio](https://github.com/abhishekbruno/portfolio) demonstrates my interactive web work.
-
-<a href="https://github.com/abhishekbruno/unreal-codex-bridge/blob/main/docs/architecture.md">
-  <img width="100%" src="assets/generated/cosmogenesis/gravity.svg" alt="Unreal Codex Bridge architecture: Codex client, loopback HTTP and SSE transport, Unreal's native MCP router, and editor toolsets.">
 </a>
 
-> **Gravity.** The experimental [Unreal Codex Bridge](https://github.com/abhishekbruno/unreal-codex-bridge) connects Codex with a running Unreal Editor. Session and project identity checks guard editor operations. The repository documents Windows verification on Unreal Engine 5.8.4.
+**[Explore Chronos — The Continuum ↗](https://abhishekbruno.github.io/abhishekbruno/#constellation)** · Each tear opens a verified repository milestone.
+
+> **What I build.** [Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge) connects Google Antigravity to Unreal Editor. [TRIAD](https://github.com/abhishekbruno/triad-desktop) organizes local desktop sessions. [Portfolio](https://github.com/abhishekbruno/portfolio) demonstrates my interactive web work.
+
+<a href="https://abhishekbruno.github.io/abhishekbruno/#gravity">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/antigravity-gateway-still.svg">
+    <img width="100%" src="creative/cosmogenesis/antigravity-gateway.svg" alt="Unreal Antigravity Bridge. Google Antigravity connects through a read-only inspection gateway to Unreal Editor’s native MCP toolsets.">
+  </picture>
+</a>
+
+> **[Unreal Antigravity Bridge](https://github.com/abhishekbruno/unreal-antigravity-bridge).** A Windows plugin and Python bridge for Unreal Engine 5.8+. The repository reports discovery of the read-only world-state extension. See the [runtime checkpoint](https://github.com/abhishekbruno/unreal-antigravity-bridge/blob/main/docs/integration/RUNTIME_CHECKPOINT.md) for acceptance status.
 
 <a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">
   <img width="100%" src="assets/generated/cosmogenesis/contribution-universe.svg" alt="Contribution Universe showing 365 days of public activity, the reporting window, and language byte shares.">
