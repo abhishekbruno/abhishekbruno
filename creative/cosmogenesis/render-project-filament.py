@@ -162,6 +162,8 @@ def moving_details():
                             f'begin="-{i*1.87:.2f}s" dur="{duration:.2f}s" repeatCount="indefinite"/></path>')
     return ''.join(elements)+'</g>'
 
+# A single static vector mask includes all strands. Four light sweeps share it.
+FLOW_MASK='<path d="'+' '.join(line for line,*_ in strands)+'" fill="none" stroke="white" stroke-width=".87" stroke-linecap="round"/>'
 BURSTS=[(188,98,34,"#82a9ea",12.8,2.1),(559,84,40,"#d98f87",15.7,7.4),(943,286,35,"#8fbce9",17.5,11.3)]
 
 burst_rng=Random(63499)
@@ -215,10 +217,20 @@ def draw(animated):
     pieces.append('</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">')
     for line,gradient,opacity,width in strands:
         pieces.append(f'<path d="{line}" stroke="url(#{gradient})" stroke-width="{width:.2f}" opacity="{opacity:.3f}"/>')
-    if animated:
-        for i,(line,gradient,_,_) in enumerate(strands):
-            pieces.append(f'<path d="{line}" pathLength="1" stroke="url(#{gradient})" stroke-width="{.66+i%3*.36:.2f}" opacity="{.16+i%4*.06:.2f}" stroke-dasharray=".064 .936"><animate attributeName="stroke-dashoffset" from="0" to="-1" begin="-{i*.57:.2f}s" dur="{7.0+i%5*1.15:.2f}s" repeatCount="indefinite"/></path>')
     pieces.append('</g>')
+    if animated:
+        pieces.append(f'<defs><mask id="filament-current-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="{WIDTH}" height="{HEIGHT}">{FLOW_MASK}</mask>'
+                      '<linearGradient id="current-light"><stop stop-color="#d38d65" stop-opacity="0"/>'
+                      '<stop offset=".46" stop-color="#ffce96" stop-opacity=".24"/>'
+                      '<stop offset=".69" stop-color="#bde5ff" stop-opacity=".63"/>'
+                      '<stop offset="1" stop-color="#bde5ff" stop-opacity="0"/></linearGradient></defs>')
+        pieces.append('<g mask="url(#filament-current-mask)" aria-hidden="true">')
+        for n in range(4):
+            duration=8.2+n*.38
+            pieces.append(f'<rect x="-247" width="247" height="{HEIGHT}" fill="url(#current-light)">'
+                f'<animate attributeName="x" from="-247" to="{WIDTH}" begin="-{n*2.39:.2f}s" '
+                f'dur="{duration:.2f}s" repeatCount="indefinite"/></rect>')
+        pieces.append('</g>')
     if animated:pieces.append(moving_details())
     for i,(x,y,label,role,color) in enumerate(PROJECTS):
         cx=x*WIDTH
@@ -231,13 +243,15 @@ def draw(animated):
     pieces.append('</svg>')
     return "\n".join(pieces)+"\n"
 
-for name,animated in (("project-filament-nebula.svg",True),("project-filament-nebula-still.svg",False)):
+for name,animated in (("project-filament-perf.svg",True),("project-filament-perf-still.svg",False)):
     (ROOT/name).write_text(draw(animated),encoding="utf8",newline="\n")
 
 if __name__=="__main__":
     bundle={key:[[[round(x,2),round(y,2)] for x,y in points] for _,points in geometry]
             for key,geometry in (("dust",DUST),("flares",FLARES))}
-    bundle["strands"]=[line for line,*_ in strands]
     bundle["bursts"]=BURSTS
     bundle["burstShapes"]=[[[[round(x,2),round(y,2)] for x,y in lane] for lane in lobes]+[[[round(x,2),round(y,2),round(size,2)] for x,y,size in knots]] for lobes,knots in BURST_SHAPES]
+    (ROOT/"filament-light-mask.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}">{FLOW_MASK}</svg>\n',
+        encoding="utf8",newline="\n")
     (ROOT/"filament-motion-tracks.json").write_text(json.dumps(bundle,separators=(",",":"))+"\n",encoding="utf8",newline="\n")
