@@ -53,7 +53,7 @@ footer p+p{margin-top:6px}
 @media(max-width:600px){.exhibit{padding-bottom:5px}.exhibit h2{font-size:clamp(2rem,8.5vw,3rem)}}
 
 #filament-links{position:fixed;inset:0;z-index:2;pointer-events:none}
-#traveling-bends{position:fixed;display:block;z-index:0;border:0;pointer-events:none}#traveling-bends[hidden],#filament-links[hidden],#filament-links a[hidden]{display:none}
+#filament-links[hidden]{display:none}
 #filament-links a{position:absolute;display:block;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:auto}
 #filament-links a:hover{outline:1px solid #f2c998}
 #filament-links a:is(:hover,:focus-visible)::after{content:attr(data-label);position:absolute;top:47px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 9px;background:#10111d;color:#fff3e7;border:1px solid #595068;border-radius:3px;font-size:.83rem}
@@ -63,9 +63,6 @@ footer p+p{margin-top:6px}
 <body>
 <a class="skip" href="#genesis">Skip the introduction</a>
 <canvas id="field" aria-hidden="true"></canvas>
-<object id="traveling-bends" type="image/svg+xml" data="cosmogenesis/traveling-bends.svg" hidden aria-hidden="true">
-<img src="cosmogenesis/traveling-bends-still.svg" alt="">
-</object>
 <nav id="filament-links" hidden aria-label="Projects mapped to the filament">
 <a href="https://github.com/abhishekbruno/unreal-codex-bridge" aria-label="Unreal Codex Bridge" data-label="Unreal Codex Bridge"></a>
 <a href="https://github.com/abhishekbruno/triad-desktop" aria-label="TRIAD" data-label="TRIAD"></a>
@@ -137,55 +134,25 @@ document.documentElement.addEventListener('pointerleave',()=>{pointerX=0;pointer
 const horizonArt=new Image();
 horizonArt.src='cosmogenesis/black-hole-key-art.webp';
 horizonArt.addEventListener('load',()=>request());
-const travelingBends=document.querySelector('#traveling-bends');
+const filamentArt=new Image();
+filamentArt.src='cosmogenesis/project-filament-still.svg';
+filamentArt.addEventListener('load',()=>request());
+const filamentHeights=[.59,.73,.68,.715,.71,.52,.41,.23,.17];
+function filamentY(u){
+  const at=clip(u)*(filamentHeights.length-1);
+  const i=Math.min(filamentHeights.length-2,Math.floor(at));
+  return mix(filamentHeights[i],filamentHeights[i+1],at-i);
+}
 const filamentLinks=document.querySelector('#filament-links');
 const filamentAnchors=[...filamentLinks.querySelectorAll('a')];
-const bendStarts=[.38,.655,.876];
-const bendPeriod=1.36,bendDuration=10.8;
-let bendTimeline=null,bendElapsed=0;
-travelingBends.addEventListener('load',()=>{
-  try{bendTimeline=travelingBends.contentDocument?.documentElement||null;}catch{bendTimeline=null;}
-  if(bendTimeline?.pauseAnimations){
-    bendTimeline.pauseAnimations();
-    bendTimeline.setCurrentTime(bendElapsed);
-  }
-  request();
-});
-function bendCenter(index,phase){
-  return (bendStarts[index]+.18+phase*bendPeriod)%bendPeriod-.18;
+const projectKnots=[[.40,.73],[.66,.47],[.875,.23]];
+function filamentLayout(){
+  const width=w*(w<680?1.12:1);
+  const height=width*(filamentArt.naturalHeight||480)/(filamentArt.naturalWidth||1440);
+  return {width,height,left:(w-width)*.5+cameraX*Math.min(w,h)*.019,
+    top:h*.35-height*.5+cameraY*Math.min(w,h)*.015};
 }
-function bendHeight(u,phase){
-  let y=.66-.44*u;
-  for(let k=0;k<3;k++){
-    const d=u-bendCenter(k,phase);
-    y+=(-.245*Math.exp(-(((d+.036)/.081)**2))+
-        .120*Math.exp(-(((d-.064)/.078)**2)))*(1-k*.12);
-  }
-  return y+(.009*Math.sin(u*37)+.004*Math.sin(u*81))*Math.sin(Math.PI*clip(u));
-}
-function frameBends(active,stationary,delta=0){
-  if(travelingBends.hidden===active)travelingBends.hidden=!active;
-  if(filamentLinks.hidden===active)filamentLinks.hidden=!active;
-  if(!active)return;
-  if(!stationary&&bendTimeline?.setCurrentTime){
-    bendElapsed=(bendElapsed+delta/1000)%bendDuration;
-  }
-  const seconds=reduced.matches?0:bendElapsed;
-  if(bendTimeline?.setCurrentTime) bendTimeline.setCurrentTime(seconds);
-  const width=w*(w<680?1.10:1);
-  const height=width*373/1120;
-  const left=(w-width)*.5+cameraX*Math.min(w,h)*.019;
-  const top=h*.35-height*.5+cameraY*Math.min(w,h)*.015;
-  travelingBends.style.cssText='left:'+left+'px;top:'+top+'px;width:'+width+'px;height:'+height+'px;';
-  const phase=(seconds/bendDuration)%1;
-  filamentAnchors.forEach((link,i)=>{
-    const u=bendCenter(i,phase);
-    const x=left+width*u;
-    const y=top+height*bendHeight(u,phase);
-    link.hidden=x<20||x>w-20||u<0||u>1;
-    if(!link.hidden){link.style.left=x+'px';link.style.top=y+'px';}
-  });
-}
+
 const smoother=n=>{n=clip(n);return n*n*n*(n*(6*n-15)+10);};
 function blackHole(x,y,radius,t,intensity){
   ctx.save();ctx.translate(x,y);
@@ -532,7 +499,41 @@ function paint(time){
       ctx.strokeStyle='rgba(110,202,246,'+.42*linked+')';ctx.lineWidth=.8;ctx.stroke();
     });
   }
-  frameBends(chapter===3,stationary,delta);
+  const filament=chapter===3?filamentLayout():null;
+  filamentLinks.hidden=!filament;
+  if(filament&&filamentArt.complete&&filamentArt.naturalWidth){
+    const {left,top,width,height}=filament;
+    ctx.globalAlpha=.94;
+    ctx.drawImage(filamentArt,left,top,width,height);
+    ctx.globalAlpha=1;
+    for(let j=0;j<projectKnots.length;j++){
+      const [u,v]=projectKnots[j], x=left+u*width, y=top+v*height;
+      const link=filamentAnchors[j];
+      link.style.left=x+'px';
+      link.style.top=y+'px';
+    }
+    if(!stationary){
+      ctx.save();
+      ctx.globalCompositeOperation='screen';
+      for(let channel=0;channel<4;channel++){
+        const progress=(orbitTime*(.096+channel*.016)+channel*.23)%1;
+        const tone=channel%2?'#ffe3bd':'#7facd4';
+        ctx.strokeStyle=tone;
+        ctx.globalAlpha=.29*Math.sin(progress*Math.PI);
+        ctx.lineWidth=.62+channel*.12;
+        ctx.beginPath();
+        for(let k=0;k<=20;k++){
+          const u=clip(progress-.045+k*.0045);
+          const x=left+width*u;
+          const bend=Math.sin(u*32+channel*1.7)*height*.016;
+          const y=top+filamentY(u)*height+bend;
+          if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
   if(chapter===4){
     const rr=size*(.06+.105*ease(p));light(w*.52,h*.31,rr*2,'rgba(242,172,96,.35)','rgba(28,14,30,0)');
     for(let i=1;i<=3;i++){
