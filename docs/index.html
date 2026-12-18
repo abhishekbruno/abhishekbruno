@@ -125,7 +125,18 @@ horizonArt.addEventListener('load',()=>request());
 const filamentArt=new Image();
 filamentArt.src='cosmogenesis/stellar-filament.webp';
 filamentArt.addEventListener('load',()=>request());
-function filamentY(u){return .50-Math.sin(u*Math.PI)*.075-u*.18+Math.sin(u*8.5)*.043;}
+const filamentHeights=[.62,.71,.69,.73,.64,.51,.41,.27,.13];
+function filamentY(u){
+  const at=clip(u)*(filamentHeights.length-1);
+  const i=Math.min(filamentHeights.length-2,Math.floor(at));
+  return mix(filamentHeights[i],filamentHeights[i+1],at-i);
+}
+function filamentLayout(){
+  const width=w*(w<680?1.35:1);
+  const height=width*(filamentArt.naturalHeight||480)/(filamentArt.naturalWidth||1440);
+  return {width,height,left:(w-width)*.5+cameraX*Math.min(w,h)*.019,
+    top:h*.35-height*.5+cameraY*Math.min(w,h)*.015};
+}
 
 const smoother=n=>{n=clip(n);return n*n*n*(n*(6*n-15)+10);};
 function blackHole(x,y,radius,t,intensity){
@@ -473,12 +484,21 @@ function paint(time){
       ctx.strokeStyle='rgba(110,202,246,'+.42*linked+')';ctx.lineWidth=.8;ctx.stroke();
     });
   }
-  if(chapter===3&&filamentArt.complete&&filamentArt.naturalWidth){
-    const span=w*(w<680?1.35:1);
-    const depth=span*filamentArt.naturalHeight/filamentArt.naturalWidth;
-    ctx.globalAlpha=.84;
-    ctx.drawImage(filamentArt,(w-span)/2+cameraX*size*.019,h*.35-depth*.5+cameraY*size*.015,span,depth);
+  const filament=chapter===3?filamentLayout():null;
+  if(filament&&filamentArt.complete&&filamentArt.naturalWidth){
+    const {left,top,width,height}=filament;
+    ctx.globalAlpha=.88;
+    ctx.drawImage(filamentArt,left,top,width,height);
     ctx.globalAlpha=1;
+    ctx.save();
+    ctx.globalCompositeOperation='screen';
+    for(let j=0;j<3;j++){
+      const u=((stationary?1.7:orbitTime)*(.107+j*.009)+j*.323)%1;
+      const strength=Math.sin(u*Math.PI);
+      light(left+u*width,top+filamentY(u)*height,width*(.062-j*.008),
+        'rgba(195,74,25,'+(strength*.28)+')','rgba(167,67,29,0)');
+    }
+    ctx.restore();
   }
   if(chapter===4){
     const rr=size*(.06+.105*ease(p));light(w*.52,h*.31,rr*2,'rgba(242,172,96,.35)','rgba(28,14,30,0)');
@@ -554,16 +574,16 @@ function paint(time){
     }
     if(chapter===3){
       const u=clip(radius*.76+i%3*.093);
-      const flow=p*.14*(.4+z);
-      const knot=clip(u+flow);
+      const flow=p*.14*(.4+z)+(stationary?0:orbitTime)*(.038+z*.034);
+      const knot=(u+flow)%1;
       const thickness=size*(.011+.014*Math.sin(knot*Math.PI));
       const orbit=angle+knot*12;
       const cross=Math.sin(orbit)*thickness*(.24+z*.76);
       const along=Math.cos(orbit)*thickness*.48;
       const gather=ease(.25+p*.75);
-      x=mix(x,w*(.06+.90*knot)+along,gather);
-      y=mix(y,h*filamentY(knot)+cross,gather);
-      alpha*=.66;
+      x=mix(x,filament.left+filament.width*knot+along,gather);
+      y=mix(y,filament.top+filament.height*filamentY(knot)+cross,gather);
+      alpha*=.24+.51*Math.sin(knot*Math.PI);
     }
     if(chapter===4||chapter===6){
       const systems=chapter===4?4:3;
@@ -638,7 +658,7 @@ function paint(time){
       sample=0;cost=0;
     }
   }
-  if(!stationary&&(chapter===0||chapter===1||chapter===7||(!fastUntil||time>=fastUntil)&&residual>.18||
+  if(!stationary&&(chapter===0||chapter===1||chapter===3||chapter===7||(!fastUntil||time>=fastUntil)&&residual>.18||
       (chapter===1&&Math.abs(nameFlow-progress)>.001)))request();
 }
 function request(){
