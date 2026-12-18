@@ -26,14 +26,14 @@ function scene(id,label,description,height,content){
     '<defs><radialGradient id="dust"><stop stop-color="#29306d" stop-opacity=".48"/><stop offset="1" stop-color="#05050a" stop-opacity="0"/></radialGradient>'+
     '<radialGradient id="ion"><stop stop-color="#84e1ff" stop-opacity=".57"/><stop offset=".25" stop-color="#425a9e" stop-opacity=".24"/><stop offset="1" stop-color="#05050a" stop-opacity="0"/></radialGradient></defs>'+
     '<rect width="1120" height="'+height+'" fill="#030306"/>'+content+
-    '<path d="M0 .5H1120 M0 '+(height-.5)+'H1120" stroke="#171829" stroke-width="1"/></svg>\n');
+    '</svg>\n');
 }
-function heading(index,name,sub){
-  return text(52,44,index,15,'#6bdcff')+text(52,105,name,48,'#f1f3ff','system-ui,sans-serif')+
-    (sub?text(53,141,sub,16,'#b8bacd'):'');
+function heading(name,sub){
+  return text(52,90,name,48,'#f1f3ff','system-ui,sans-serif')+
+    (sub?text(53,130,sub,17,'#bec0d0','system-ui,sans-serif'):'');
 }
 const range=days[0].date+' — '+days.at(-1).date+' UTC';
-let chart=heading('05 / VERIFIED GITHUB ACTIVITY','THE COSMIC WEB',data.total+' public contributions   /   '+range);
+let chart=heading('THE COSMIC WEB',data.total+' public contributions   /   '+range);
 const colors=['#45445d','#818bb3','#65cbe8','#d5f1ff','#ffbb74'];
 days.forEach(({date,count},index)=>{
   const x=54+Math.floor(index/7)*19.45,y=181+index%7*16.1;
@@ -44,9 +44,9 @@ days.forEach(({date,count},index)=>{
 });
 const bytes=Object.values(langs.bytes).reduce((a,b)=>a+b,0);
 const named=Object.entries(langs.bytes).sort((a,b)=>b[1]-a[1]).slice(0,4);
-chart+=text(52,316,'0 · 1–2 · 3–5 · 6–9 · 10+ CONTRIBUTIONS PER DAY',14,'#b8bacd')+
-  text(52,345,profile.repositories+' PUBLIC REPOSITORIES   /   '+profile.stars+' STARS   /   DATA '+profile.refreshed.slice(0,10)+' UTC',14,'#d6d8e6')+
-  text(52,371,named.map(([name,n])=>name+' '+(bytes?100*n/bytes:0).toFixed(1)+'%').join('  ·  ')+' OF OWNED PUBLIC REPOSITORY BYTES',14,'#b8bacd');
+chart+=text(52,316,'Contributions per day: 0 · 1–2 · 3–5 · 6–9 · 10+',15,'#b8bacd','system-ui,sans-serif')+
+  text(52,345,profile.repositories+' public repositories · '+profile.stars+' stars · Updated '+profile.refreshed.slice(0,10)+' UTC',15,'#d6d8e6','system-ui,sans-serif')+
+  text(52,371,named.map(([name,n])=>name+' '+(bytes?100*n/bytes:0).toFixed(1)+'%').join('  ·  ')+' of owned public repository bytes',15,'#b8bacd','system-ui,sans-serif');
 scene('contribution-universe','The Contribution Universe',data.total+' contributions over 365 days, '+range,391,chart);
 if(process.argv.includes('--data-only'))process.exit(0);
 
@@ -64,10 +64,10 @@ function cloud(cx,cy,radius,spread,amount){
 const nodes=[[676,111],[766,68],[844,123],[952,92],[1019,167],[851,195],[730,190]];
 const constellation=nodes.reduce((out,[x,y],i)=>out+star(x,y,13,'url(#ion)')+star(x,y,i%2?3.2:2.7,'#85dcff'),'<path d="M676 111L766 68L844 123L952 92L1019 167L851 195L730 190Z M766 68L851 195L844 123L730 190" fill="none" stroke="#64a1bd" stroke-opacity=".57"/>');
 scene('matter','Matter and Constellation','Three project clusters and a constellation representing the verified tool stack.',244,
-  heading('02–03 / MATTER → CONSTELLATION','ENGINEERING SYSTEMS','Python · MCP · Unreal Engine · SQLite · React · Three.js')+
+  heading('ENGINEERING SYSTEMS','Python · MCP · Unreal Engine · SQLite · React · Three.js')+
   cloud(740,144,144,.56,135)+cloud(877,99,133,.52,123)+cloud(997,161,124,.55,105)+constellation);
 const names=['CODEX CLIENT','LOOPBACK HTTP / SSE','NATIVE MCP ROUTER','EDITOR TOOLSETS'];
-let diagram=heading('04 / GRAVITY','UNREAL CODEX BRIDGE','Experimental · Windows verification documented on Unreal Engine 5.8.4');
+let diagram=heading('UNREAL CODEX BRIDGE','Experimental · Windows verification documented on Unreal Engine 5.8.4');
 diagram+='<path d="M134 233H1000" stroke="#6595ae" stroke-opacity=".64"/>';
 names.forEach((name,i)=>{
   const x=145+i*274;
@@ -77,6 +77,6 @@ names.forEach((name,i)=>{
 diagram+=text(54,327,'PROJECT AND EDITOR IDENTITY CHECKS GUARD EDITOR MUTATIONS',14,'#a5abc6');
 scene('gravity','Unreal Codex Bridge architecture','Codex client, loopback HTTP and SSE, native Unreal MCP router, and editor toolsets.',347,diagram);
 scene('horizon','The Multiverse and the Event Horizon','Conceptual project worlds recede into a distant stellar horizon.',277,
-  heading('06–07 / MULTIVERSE → EVENT HORIZON','STILL CREATING','Unreal SDK · local desktop tooling · interactive applications')+
+  heading('STILL CREATING','Unreal SDK · local desktop tooling · interactive applications')+
   cloud(806,162,154,.32,170)+cloud(1015,104,103,.47,121)+
   '<path d="M421 220Q813 111 1117 211" fill="none" stroke="#627ca6" stroke-opacity=".55"/><path d="M421 228Q813 117 1117 219" fill="none" stroke="#6bdcff" stroke-opacity=".36"/>');

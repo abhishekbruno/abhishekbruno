@@ -47,11 +47,8 @@ def compose(phase, animated=False):
     font_dir=Path("C:/Windows/Fonts")
     def font(name,size):
         return ImageFont.truetype(str(font_dir/name),size)
-    d.text((58,65),"COSMOGENESIS  /  EX NIHILO",font=font("consola.ttf",19),fill="#88ddf6")
-    d.line((58,103,211,103),fill="#4b7889",width=1)
-    d.multiline_text((55,120),"ABHISHEK\nBRUNO",font=font("bahnschrift.ttf",85),fill="#f1f3ff",spacing=-6)
-    d.text((60,326),"Unreal Editor · MCP · Interactive web",font=font("bahnschrift.ttf",21),fill="#b9bdd0")
-    d.text((60,375),"00 / SINGULARITY",font=font("consola.ttf",15),fill="#88ddf6")
+    d.multiline_text((55,104),"ABHISHEK\nBRUNO",font=font("bahnschrift.ttf",85),fill="#f1f3ff",spacing=-6)
+    d.text((60,306),"Unreal Editor · MCP · Interactive web",font=font("bahnschrift.ttf",21),fill="#b9bdd0")
     return frame
 
 compose(0).save(root/"black-hole-still.webp","WEBP",quality=91,method=6)

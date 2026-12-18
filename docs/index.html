@@ -20,8 +20,8 @@ main,footer{position:relative;z-index:1}
 .hero-copy,.matter-copy{max-width:620px}
 .matter-copy{margin-left:auto}
 .motion-control{font:inherit;color:var(--cyan);background:transparent;border:1px solid #46475f;padding:4px 7px;cursor:pointer}.motion-control:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.kicker,.index,.rail{font:700 .73rem/1.5 Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
-.kicker,.index{color:var(--cyan)}
+.rail{font:700 .73rem/1.5 Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
+
 h1,h2,p{margin:0}
 h1,h2{font-family:Bahnschrift,system-ui,sans-serif;text-transform:uppercase;line-height:.95;font-weight:700;letter-spacing:.035em}
 h1{font-size:clamp(2.35rem,8vw,7.1rem);text-wrap:balance}
@@ -31,9 +31,9 @@ h2{font-size:clamp(2.25rem,7vw,5.6rem)}
 .motion-ready .genesis h2{opacity:var(--resolved,1)}
 .genesis h2:focus-within{opacity:1}
 .hero-copy p,.matter-copy p,.genesis p{max-width:51ch;color:var(--muted)}
-.hero-copy p,.matter-copy p{margin:.65em 0 1em}
+.hero-copy p,.matter-copy p{margin:.75em 0 1em}
 .genesis .identity,.genesis p,.hero-copy,.matter-copy{filter:drop-shadow(0 2px 10px #030306)}
-.chapter .kicker{margin-bottom:10px}
+
 .evidence{list-style:none;padding:0;margin:18px 0 0;max-width:440px}
 .evidence li{display:flex;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid #26273c}
 .evidence li span:last-child{color:var(--muted)}
@@ -59,34 +59,34 @@ footer p+p{margin-top:6px}
 <main>
 <section class="chapter shell" id="singularity" aria-labelledby="singularity-title">
 <div class="hero-copy">
-<p class="kicker">Cosmogenesis — Ex Nihilo</p>
+
 <h1 id="singularity-title">The singularity</h1>
 <p>Abhishek Bruno builds developer tools for Unreal Editor, MCP workflows, and interactive applications.</p>
 <nav class="rail" aria-label="Chapters"><a href="#genesis">Enter Genesis ↓</a><a href="#matter">Project evidence</a><button class="motion-control" id="motion-control" type="button" aria-pressed="false">Pause motion</button></nav>
 </div>
 </section>
 <section class="chapter shell genesis" id="genesis" aria-labelledby="genesis-title">
-<p class="kicker">01 / Genesis</p>
+
 <h2 id="genesis-title" class="identity"><span>Abhishek</span> <span>Bruno</span></h2>
 <p>Developer tools for Unreal Editor, MCP workflows, Python automation, and the interactive web.</p>
 </section>
 <section class="chapter shell" id="matter" aria-labelledby="matter-title">
 <div class="matter-copy">
-<p class="kicker">02 / Matter</p>
+
 <h2 id="matter-title">Matter</h2>
 <p>Three documented engineering tracks converge into one practice.</p>
 <ul class="evidence">
-<li><span class="index">01</span><a href="https://github.com/abhishekbruno/unreal-codex-bridge">Unreal Codex Bridge</a><span>Editor integration</span></li>
-<li><span class="index">02</span><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Local desktop tools</span></li>
-<li><span class="index">03</span><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive web</span></li>
+<li><a href="https://github.com/abhishekbruno/unreal-codex-bridge">Unreal Codex Bridge</a><span>Editor integration</span></li>
+<li><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Local desktop tools</span></li>
+<li><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive web</span></li>
 </ul>
 </div>
 </section>
-<section class="chapter shell further constellation" id="constellation" aria-labelledby="constellation-title"><div class="exhibit"><p class="kicker">03 / Constellation</p><h2 id="constellation-title">Constellation</h2><p>Tools in connected systems.</p><ul class="evidence"><li><span class="index">01</span><a href="https://github.com/abhishekbruno/unreal-codex-bridge">Python · MCP · Unreal Engine</a></li><li><span class="index">02</span><a href="https://github.com/abhishekbruno/triad-desktop">PySide6 · SQLite</a></li><li><span class="index">03</span><a href="https://github.com/abhishekbruno/portfolio">React · Three.js</a></li></ul></div></section>
-<section class="chapter shell further gravity" id="gravity" aria-labelledby="gravity-title"><div class="exhibit"><p class="kicker">04 / Gravity</p><h2 id="gravity-title">Gravity</h2><p>Unreal Codex Bridge connects Codex to a running Unreal Editor so it can inspect a project and invoke native editor tools.</p><ol class="diagram"><li>Codex client</li><li>Loopback HTTP / SSE</li><li>Native MCP router</li><li>Editor toolsets</li></ol><p>Project and editor identity checks guard write operations. Experimental. Windows verification on Unreal Engine 5.8.4 is documented.</p><a href="https://github.com/abhishekbruno/unreal-codex-bridge/blob/main/docs/architecture.md">Read the bridge architecture ↗</a></div></section>
-<section class="chapter shell further cosmic-web" id="cosmic-web" aria-labelledby="cosmic-web-title"><div class="exhibit"><p class="kicker">05 / The cosmic web</p><h2 id="cosmic-web-title">The cosmic web</h2><p>Contribution Universe · one point per day.</p><p id="period">279 public contributions · 2025-12-19 through 2026-12-18 UTC.</p><p id="details">18 public repositories · 0 stars · snapshot 2026-12-18 UTC.</p><label for="day">Inspect a calendar day</label> <input id="day" type="range" min="0" max="364" value="364"> <output id="day-value" for="day"></output><p><a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">Public GitHub calendar ↗</a></p></div></section>
-<section class="chapter shell further multiverse" id="multiverse" aria-labelledby="multiverse-title"><div class="exhibit"><p class="kicker">06 / Multiverse</p><h2 id="multiverse-title">Multiverse</h2><p>Three project worlds with different engineering problems.</p><ul class="evidence worlds"><li><a href="https://github.com/abhishekbruno/unreal-game-dev-sdk">Unreal Game Development SDK</a><span>Rust tooling, capability tracking, and guarded editor workflows.</span></li><li><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Experimental Windows workspace for local desktop sessions.</span></li><li><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive React and Three.js presentation.</span></li></ul></div></section>
-<section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title"><div class="exhibit"><p class="kicker">07 / The event horizon</p><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Get in touch through the portfolio ↗</a></div></section>
+<section class="chapter shell further constellation" id="constellation" aria-labelledby="constellation-title"><div class="exhibit"><h2 id="constellation-title">Constellation</h2><p>Tools in connected systems.</p><ul class="evidence"><li><a href="https://github.com/abhishekbruno/unreal-codex-bridge">Python · MCP · Unreal Engine</a></li><li><a href="https://github.com/abhishekbruno/triad-desktop">PySide6 · SQLite</a></li><li><a href="https://github.com/abhishekbruno/portfolio">React · Three.js</a></li></ul></div></section>
+<section class="chapter shell further gravity" id="gravity" aria-labelledby="gravity-title"><div class="exhibit"><h2 id="gravity-title">Gravity</h2><p>Unreal Codex Bridge connects Codex to a running Unreal Editor so it can inspect a project and invoke native editor tools.</p><ol class="diagram"><li>Codex client</li><li>Loopback HTTP / SSE</li><li>Native MCP router</li><li>Editor toolsets</li></ol><p>Project and editor identity checks guard write operations. Experimental. Windows verification on Unreal Engine 5.8.4 is documented.</p><a href="https://github.com/abhishekbruno/unreal-codex-bridge/blob/main/docs/architecture.md">Read the bridge architecture ↗</a></div></section>
+<section class="chapter shell further cosmic-web" id="cosmic-web" aria-labelledby="cosmic-web-title"><div class="exhibit"><h2 id="cosmic-web-title">The cosmic web</h2><p>Contribution Universe · one point per day.</p><p id="period">279 public contributions · 2025-12-19 through 2026-12-18 UTC.</p><p id="details">18 public repositories · 0 stars · snapshot 2026-12-18 UTC.</p><label for="day">Inspect a calendar day</label> <input id="day" type="range" min="0" max="364" value="364"> <output id="day-value" for="day"></output><p><a href="https://github.com/abhishekbruno?tab=overview#js-contribution-activity">Public GitHub calendar ↗</a></p></div></section>
+<section class="chapter shell further multiverse" id="multiverse" aria-labelledby="multiverse-title"><div class="exhibit"><h2 id="multiverse-title">Multiverse</h2><p>Three project worlds with different engineering problems.</p><ul class="evidence worlds"><li><a href="https://github.com/abhishekbruno/unreal-game-dev-sdk">Unreal Game Development SDK</a><span>Rust tooling, capability tracking, and guarded editor workflows.</span></li><li><a href="https://github.com/abhishekbruno/triad-desktop">TRIAD</a><span>Experimental Windows workspace for local desktop sessions.</span></li><li><a href="https://github.com/abhishekbruno/portfolio">Portfolio</a><span>Interactive React and Three.js presentation.</span></li></ul></div></section>
+<section class="chapter shell further event-horizon" id="event-horizon" aria-labelledby="event-horizon-title"><div class="exhibit"><h2 id="event-horizon-title">Still creating</h2><p>Developer tools, editor workflows, and interactive applications.</p><a href="https://abhishekbruno.github.io/portfolio/">Get in touch through the portfolio ↗</a></div></section>
 </main>
 <footer><div class="shell"><p>Cosmogenesis — Ex Nihilo · Abhishek Bruno</p><p>The field scrubs in both directions. Repository links stay available throughout.</p></div></footer>
 <script>
