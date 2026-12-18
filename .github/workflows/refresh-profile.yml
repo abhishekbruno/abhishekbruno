@@ -34,6 +34,8 @@ jobs:
         run: python3 scripts/build.py --assets-only
       - if: steps.cadence.outputs.refresh == 'true'
         run: node scripts/render-monolith.cjs --city-only
+      - if: steps.cadence.outputs.refresh == 'true'
+        run: node scripts/render-cosmogenesis.cjs --data-only
       - name: Commit meaningful public snapshot changes
         if: steps.cadence.outputs.refresh == 'true'
         shell: bash

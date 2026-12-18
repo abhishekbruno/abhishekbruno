@@ -1,0 +1,11 @@
+# Cosmogenesis production release
+
+The native profile uses a timed animated WebP opener and four vector plates generated from original, deterministic geometry. The animated opener has a still-image fallback for reduced motion. The profile text and source links remain accessible alongside the artwork.
+
+GitHub Pages serves the interactive exhibition from `docs/index.html`. Singularity, Genesis, and Matter share a seeded particle buffer. The same buffer moves into a constellation, perspective-projected orbital systems, data mapping, and the final horizon. Major titles retain real headings and expose separate visual letter spans. The spans fall individually as their chapter enters the viewport. Fast scrolling and reduced motion settle typography early.
+
+The render loop uses one requestAnimationFrame scheduler, batches particle draws by material, stops work in hidden tabs, and reduces its point budget after sustained slow local draw samples. Orbital depth is projected from 3D coordinates onto Canvas. The production deployment uses the browser renderer; no Unreal render is claimed.
+
+Run `node scripts/render-cosmogenesis.cjs` to recreate the native plates. The existing scheduled and manual GitHub refresh calls the same script with `--data-only`. The companion site loads the latest saved public contribution snapshot and includes a bundled validated snapshot as its fallback.
+
+The [creative review](REVIEW.md) documents the original artwork, material intent, and approval artifacts.
