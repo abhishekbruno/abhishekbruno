@@ -2,8 +2,8 @@
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/cosmogenesis-hero.webp">
-    <img width="100%" src="creative/cosmogenesis/cosmogenesis-opening-motion.webp" alt="Cosmogenesis. A singularity and streaming particles form the name Abhishek Bruno.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/black-hole-still.webp">
+    <img width="100%" src="creative/cosmogenesis/black-hole-motion.webp" alt="Cosmogenesis. Abhishek Bruno. A luminous accretion disk circulates around a dark black hole shadow.">
   </picture>
 </a>
 

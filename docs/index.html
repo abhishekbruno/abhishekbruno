@@ -19,6 +19,7 @@ main,footer{position:relative;z-index:1}
 .genesis p{margin-inline:auto}
 .hero-copy,.matter-copy{max-width:620px}
 .matter-copy{margin-left:auto}
+.motion-control{font:inherit;color:var(--cyan);background:transparent;border:1px solid #46475f;padding:4px 7px;cursor:pointer}.motion-control:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .kicker,.index,.rail{font:700 .73rem/1.5 Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
 .kicker,.index{color:var(--cyan)}
 h1,h2,p{margin:0}
@@ -61,7 +62,7 @@ footer p+p{margin-top:6px}
 <p class="kicker">Cosmogenesis — Ex Nihilo</p>
 <h1 id="singularity-title">The singularity</h1>
 <p>Abhishek Bruno builds developer tools for Unreal Editor, MCP workflows, and interactive applications.</p>
-<nav class="rail" aria-label="Chapters"><a href="#genesis">Enter Genesis ↓</a><a href="#matter">Project evidence</a></nav>
+<nav class="rail" aria-label="Chapters"><a href="#genesis">Enter Genesis ↓</a><a href="#matter">Project evidence</a><button class="motion-control" id="motion-control" type="button" aria-pressed="false">Pause motion</button></nav>
 </div>
 </section>
 <section class="chapter shell genesis" id="genesis" aria-labelledby="genesis-title">
@@ -93,6 +94,81 @@ footer p+p{margin-top:6px}
 const canvas=document.querySelector('#field');
 const ctx=canvas.getContext('2d',{alpha:false});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const motionButton=document.querySelector('#motion-control');
+let paused=false, orbitTime=0, lastFrame=0, nameFlow=0, previousChapter=-1;
+let cameraX=0,cameraY=0,pointerX=0,pointerY=0;
+motionButton.addEventListener('click',()=>{
+  paused=!paused;
+  motionButton.setAttribute('aria-pressed',String(paused));
+  motionButton.textContent=paused?'Resume motion':'Pause motion';
+  request();
+});
+addEventListener('pointermove',event=>{
+  if(event.pointerType==='touch')return;
+  pointerX=(event.clientX/innerWidth-.5)*2;
+  pointerY=(event.clientY/innerHeight-.5)*2;
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
+const horizonArt=new Image();
+horizonArt.src='cosmogenesis/black-hole-key-art.webp';
+horizonArt.addEventListener('load',()=>request());
+const smoother=n=>{n=clip(n);return n*n*n*(n*(6*n-15)+10);};
+function blackHole(x,y,radius,t,intensity){
+  ctx.save();ctx.translate(x,y);
+  if(horizonArt.complete&&horizonArt.naturalWidth){
+    const spread=radius*5.45;
+    const height=spread*horizonArt.naturalHeight/horizonArt.naturalWidth;
+    ctx.globalAlpha=.63*intensity;
+    ctx.drawImage(horizonArt,-spread*.728,-height*.458,spread,height);
+    ctx.globalAlpha=1;
+  }
+  ctx.rotate(-.31+cameraX*.021);
+  const edge=(.30+.018*cameraY);
+  light(0,0,radius*2.4,'rgba(111,55,29,'+intensity*.45+')','rgba(110,47,17,0)');
+  light(-radius*.74,radius*.15,radius*2.1,'rgba(71,122,150,'+intensity*.22+')','rgba(25,48,90,0)');
+  // Back side of the disk is drawn before the shadow; the near side passes in front.
+  function disk(front){
+    for(let i=0;i<13;i++){
+      const r=radius*(1.12+i*.111);
+      const blend=i/12;
+      ctx.beginPath();
+      for(let k=0;k<=50;k++){
+        const a=(front?0:Math.PI)+k*Math.PI/50;
+        const ripple=1+.016*Math.sin(a*7-t*(.45+blend)*2+i*.82);
+        const px=Math.cos(a)*r*ripple;
+        const lens=front?0:Math.pow(Math.sin(k*Math.PI/50),1.7)*radius*(.48+blend*.09);
+        const py=Math.sin(a)*r*edge*ripple-lens;
+        if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      const opacity=intensity*(front?.27:.14)*(1-blend*.66);
+      ctx.strokeStyle=front?'rgba(255,157,81,'+opacity+')':'rgba(252,181,107,'+opacity+')';
+      ctx.lineWidth=front?1.4:.75;ctx.stroke();
+    }
+  }
+  disk(false);
+  ctx.beginPath();ctx.arc(0,0,radius*.56,0,tau);ctx.fillStyle='#020204';ctx.fill();
+  ctx.beginPath();ctx.arc(0,0,radius*.572,Math.PI*1.01,Math.PI*1.92);
+  ctx.lineWidth=Math.max(.55,radius*.017);ctx.strokeStyle='rgba(255,203,141,'+intensity*.63+')';ctx.stroke();
+  disk(true);
+  for(let i=0;i<5;i++){
+    ctx.beginPath();
+    for(let j=0;j<43;j++){
+      const k=i*43+j, radial=points[k*7+1];
+      const r=radius*(1.02+radial*1.6);
+      const a=points[k*7]+t*(.58/(.62+radial*1.65));
+      const px=Math.cos(a)*r;
+      const py=Math.sin(a)*r*edge-(Math.sin(a)<0?radius*Math.pow(-Math.sin(a),1.7)*.53:0);
+      if(Math.sin(a)<0&&Math.hypot(px,py)<radius*.56)continue;
+      const length=radius*(.010+radial*.025);
+      ctx.moveTo(px,py);
+      ctx.lineTo(px-Math.sin(a)*length,py+Math.cos(a)*length*edge);
+    }
+    ctx.strokeStyle=['#ffa95b','#ffd9a2','#fff0d9','#8cc8d7','#f48250'][i];
+    ctx.globalAlpha=intensity*[.38,.53,.61,.27,.30][i];ctx.lineWidth=i===2?1.2:.78;ctx.stroke();
+  }
+  ctx.restore();
+}
+
 
 const chapters=[...document.querySelectorAll('.chapter')];
 const days=[{"date":"2025-12-19","count":0},{"date":"2025-12-20","count":0},{"date":"2025-12-21","count":0},{"date":"2025-12-22","count":0},{"date":"2025-12-23","count":0},{"date":"2025-12-24","count":0},{"date":"2025-12-25","count":0},{"date":"2025-12-26","count":0},{"date":"2025-12-27","count":0},{"date":"2025-12-28","count":0},{"date":"2025-12-29","count":0},{"date":"2025-12-30","count":0},{"date":"2025-12-31","count":0},{"date":"2026-01-01","count":0},{"date":"2026-01-02","count":0},{"date":"2026-01-03","count":0},{"date":"2026-01-04","count":0},{"date":"2026-01-05","count":0},{"date":"2026-01-06","count":0},{"date":"2026-01-07","count":0},{"date":"2026-01-08","count":0},{"date":"2026-01-09","count":0},{"date":"2026-01-10","count":0},{"date":"2026-01-11","count":0},{"date":"2026-01-12","count":0},{"date":"2026-01-13","count":0},{"date":"2026-01-14","count":0},{"date":"2026-01-15","count":0},{"date":"2026-01-16","count":0},{"date":"2026-01-17","count":0},{"date":"2026-01-18","count":0},{"date":"2026-01-19","count":0},{"date":"2026-01-20","count":0},{"date":"2026-01-21","count":0},{"date":"2026-01-22","count":0},{"date":"2026-01-23","count":0},{"date":"2026-01-24","count":0},{"date":"2026-01-25","count":0},{"date":"2026-01-26","count":5},{"date":"2026-01-27","count":2},{"date":"2026-01-28","count":1},{"date":"2026-01-29","count":4},{"date":"2026-01-30","count":2},{"date":"2026-01-31","count":0},{"date":"2026-02-01","count":0},{"date":"2026-02-02","count":0},{"date":"2026-02-03","count":0},{"date":"2026-02-04","count":0},{"date":"2026-02-05","count":0},{"date":"2026-02-06","count":0},{"date":"2026-02-07","count":5},{"date":"2026-02-08","count":0},{"date":"2026-02-09","count":0},{"date":"2026-02-10","count":0},{"date":"2026-02-11","count":0},{"date":"2026-02-12","count":0},{"date":"2026-02-13","count":0},{"date":"2026-02-14","count":0},{"date":"2026-02-15","count":0},{"date":"2026-02-16","count":0},{"date":"2026-02-17","count":0},{"date":"2026-02-18","count":0},{"date":"2026-02-19","count":0},{"date":"2026-02-20","count":0},{"date":"2026-02-21","count":0},{"date":"2026-02-22","count":0},{"date":"2026-02-23","count":0},{"date":"2026-02-24","count":0},{"date":"2026-02-25","count":0},{"date":"2026-02-26","count":0},{"date":"2026-02-27","count":0},{"date":"2026-02-28","count":0},{"date":"2026-03-01","count":0},{"date":"2026-03-02","count":0},{"date":"2026-03-03","count":0},{"date":"2026-03-04","count":0},{"date":"2026-03-05","count":0},{"date":"2026-03-06","count":0},{"date":"2026-03-07","count":0},{"date":"2026-03-08","count":0},{"date":"2026-03-09","count":0},{"date":"2026-03-10","count":0},{"date":"2026-03-11","count":0},{"date":"2026-03-12","count":0},{"date":"2026-03-13","count":0},{"date":"2026-03-14","count":0},{"date":"2026-03-15","count":0},{"date":"2026-03-16","count":0},{"date":"2026-03-17","count":0},{"date":"2026-03-18","count":0},{"date":"2026-03-19","count":0},{"date":"2026-03-20","count":0},{"date":"2026-03-21","count":0},{"date":"2026-03-22","count":0},{"date":"2026-03-23","count":2},{"date":"2026-03-24","count":2},{"date":"2026-03-25","count":0},{"date":"2026-03-26","count":0},{"date":"2026-03-27","count":2},{"date":"2026-03-28","count":0},{"date":"2026-03-29","count":0},{"date":"2026-03-30","count":0},{"date":"2026-03-31","count":0},{"date":"2026-04-01","count":0},{"date":"2026-04-02","count":0},{"date":"2026-04-03","count":0},{"date":"2026-04-04","count":0},{"date":"2026-04-05","count":0},{"date":"2026-04-06","count":0},{"date":"2026-04-07","count":0},{"date":"2026-04-08","count":0},{"date":"2026-04-09","count":0},{"date":"2026-04-10","count":0},{"date":"2026-04-11","count":0},{"date":"2026-04-12","count":0},{"date":"2026-04-13","count":0},{"date":"2026-04-14","count":0},{"date":"2026-04-15","count":0},{"date":"2026-04-16","count":1},{"date":"2026-04-17","count":0},{"date":"2026-04-18","count":0},{"date":"2026-04-19","count":0},{"date":"2026-04-20","count":0},{"date":"2026-04-21","count":0},{"date":"2026-04-22","count":0},{"date":"2026-04-23","count":0},{"date":"2026-04-24","count":0},{"date":"2026-04-25","count":0},{"date":"2026-04-26","count":0},{"date":"2026-04-27","count":0},{"date":"2026-04-28","count":0},{"date":"2026-04-29","count":0},{"date":"2026-04-30","count":0},{"date":"2026-05-01","count":0},{"date":"2026-05-02","count":0},{"date":"2026-05-03","count":0},{"date":"2026-05-04","count":0},{"date":"2026-05-05","count":0},{"date":"2026-05-06","count":0},{"date":"2026-05-07","count":0},{"date":"2026-05-08","count":0},{"date":"2026-05-09","count":0},{"date":"2026-05-10","count":0},{"date":"2026-05-11","count":0},{"date":"2026-05-12","count":0},{"date":"2026-05-13","count":0},{"date":"2026-05-14","count":0},{"date":"2026-05-15","count":0},{"date":"2026-05-16","count":0},{"date":"2026-05-17","count":0},{"date":"2026-05-18","count":0},{"date":"2026-05-19","count":0},{"date":"2026-05-20","count":0},{"date":"2026-05-21","count":0},{"date":"2026-05-22","count":0},{"date":"2026-05-23","count":0},{"date":"2026-05-24","count":0},{"date":"2026-05-25","count":0},{"date":"2026-05-26","count":0},{"date":"2026-05-27","count":0},{"date":"2026-05-28","count":0},{"date":"2026-05-29","count":0},{"date":"2026-05-30","count":0},{"date":"2026-05-31","count":0},{"date":"2026-06-01","count":0},{"date":"2026-06-02","count":0},{"date":"2026-06-03","count":0},{"date":"2026-06-04","count":0},{"date":"2026-06-05","count":0},{"date":"2026-06-06","count":0},{"date":"2026-06-07","count":0},{"date":"2026-06-08","count":0},{"date":"2026-06-09","count":0},{"date":"2026-06-10","count":0},{"date":"2026-06-11","count":0},{"date":"2026-06-12","count":0},{"date":"2026-06-13","count":0},{"date":"2026-06-14","count":0},{"date":"2026-06-15","count":0},{"date":"2026-06-16","count":0},{"date":"2026-06-17","count":0},{"date":"2026-06-18","count":0},{"date":"2026-06-19","count":0},{"date":"2026-06-20","count":0},{"date":"2026-06-21","count":0},{"date":"2026-06-22","count":0},{"date":"2026-06-23","count":0},{"date":"2026-06-24","count":0},{"date":"2026-06-25","count":0},{"date":"2026-06-26","count":0},{"date":"2026-06-27","count":0},{"date":"2026-06-28","count":0},{"date":"2026-06-29","count":0},{"date":"2026-06-30","count":0},{"date":"2026-07-01","count":0},{"date":"2026-07-02","count":0},{"date":"2026-07-03","count":0},{"date":"2026-07-04","count":0},{"date":"2026-07-05","count":0},{"date":"2026-07-06","count":0},{"date":"2026-07-07","count":0},{"date":"2026-07-08","count":0},{"date":"2026-07-09","count":0},{"date":"2026-07-10","count":0},{"date":"2026-07-11","count":0},{"date":"2026-07-12","count":0},{"date":"2026-07-13","count":0},{"date":"2026-07-14","count":0},{"date":"2026-07-15","count":0},{"date":"2026-07-16","count":0},{"date":"2026-07-17","count":0},{"date":"2026-07-18","count":0},{"date":"2026-07-19","count":0},{"date":"2026-07-20","count":0},{"date":"2026-07-21","count":0},{"date":"2026-07-22","count":0},{"date":"2026-07-23","count":0},{"date":"2026-07-24","count":0},{"date":"2026-07-25","count":0},{"date":"2026-07-26","count":0},{"date":"2026-07-27","count":0},{"date":"2026-07-28","count":0},{"date":"2026-07-29","count":0},{"date":"2026-07-30","count":0},{"date":"2026-07-31","count":0},{"date":"2026-08-01","count":0},{"date":"2026-08-02","count":0},{"date":"2026-08-03","count":0},{"date":"2026-08-04","count":0},{"date":"2026-08-05","count":0},{"date":"2026-08-06","count":0},{"date":"2026-08-07","count":0},{"date":"2026-08-08","count":0},{"date":"2026-08-09","count":0},{"date":"2026-08-10","count":0},{"date":"2026-08-11","count":0},{"date":"2026-08-12","count":0},{"date":"2026-08-13","count":0},{"date":"2026-08-14","count":0},{"date":"2026-08-15","count":0},{"date":"2026-08-16","count":0},{"date":"2026-08-17","count":0},{"date":"2026-08-18","count":0},{"date":"2026-08-19","count":0},{"date":"2026-08-20","count":0},{"date":"2026-08-21","count":0},{"date":"2026-08-22","count":0},{"date":"2026-08-23","count":0},{"date":"2026-08-24","count":0},{"date":"2026-08-25","count":0},{"date":"2026-08-26","count":0},{"date":"2026-08-27","count":0},{"date":"2026-08-28","count":0},{"date":"2026-08-29","count":0},{"date":"2026-08-30","count":0},{"date":"2026-08-31","count":0},{"date":"2026-09-01","count":0},{"date":"2026-09-02","count":0},{"date":"2026-09-03","count":0},{"date":"2026-09-04","count":0},{"date":"2026-09-05","count":0},{"date":"2026-09-06","count":0},{"date":"2026-09-07","count":0},{"date":"2026-09-08","count":0},{"date":"2026-09-09","count":0},{"date":"2026-09-10","count":0},{"date":"2026-09-11","count":0},{"date":"2026-09-12","count":0},{"date":"2026-09-13","count":0},{"date":"2026-09-14","count":0},{"date":"2026-09-15","count":0},{"date":"2026-09-16","count":0},{"date":"2026-09-17","count":0},{"date":"2026-09-18","count":0},{"date":"2026-09-19","count":0},{"date":"2026-09-20","count":0},{"date":"2026-09-21","count":0},{"date":"2026-09-22","count":0},{"date":"2026-09-23","count":0},{"date":"2026-09-24","count":0},{"date":"2026-09-25","count":0},{"date":"2026-09-26","count":0},{"date":"2026-09-27","count":0},{"date":"2026-09-28","count":0},{"date":"2026-09-29","count":0},{"date":"2026-09-30","count":0},{"date":"2026-10-01","count":1},{"date":"2026-10-02","count":2},{"date":"2026-10-03","count":2},{"date":"2026-10-04","count":0},{"date":"2026-10-05","count":0},{"date":"2026-10-06","count":0},{"date":"2026-10-07","count":0},{"date":"2026-10-08","count":0},{"date":"2026-10-09","count":0},{"date":"2026-10-10","count":0},{"date":"2026-10-11","count":0},{"date":"2026-10-12","count":0},{"date":"2026-10-13","count":0},{"date":"2026-10-14","count":0},{"date":"2026-10-15","count":0},{"date":"2026-10-16","count":0},{"date":"2026-10-17","count":0},{"date":"2026-10-18","count":0},{"date":"2026-10-19","count":0},{"date":"2026-10-20","count":1},{"date":"2026-10-21","count":1},{"date":"2026-10-22","count":0},{"date":"2026-10-23","count":0},{"date":"2026-10-24","count":0},{"date":"2026-10-25","count":3},{"date":"2026-10-26","count":0},{"date":"2026-10-27","count":3},{"date":"2026-10-28","count":2},{"date":"2026-10-29","count":0},{"date":"2026-10-30","count":0},{"date":"2026-10-31","count":0},{"date":"2026-11-01","count":3},{"date":"2026-11-02","count":6},{"date":"2026-11-03","count":14},{"date":"2026-11-04","count":6},{"date":"2026-11-05","count":0},{"date":"2026-11-06","count":0},{"date":"2026-11-07","count":0},{"date":"2026-11-08","count":0},{"date":"2026-11-09","count":0},{"date":"2026-11-10","count":0},{"date":"2026-11-11","count":0},{"date":"2026-11-12","count":0},{"date":"2026-11-13","count":5},{"date":"2026-11-14","count":1},{"date":"2026-11-15","count":1},{"date":"2026-11-16","count":2},{"date":"2026-11-17","count":0},{"date":"2026-11-18","count":0},{"date":"2026-11-19","count":0},{"date":"2026-11-20","count":1},{"date":"2026-11-21","count":21},{"date":"2026-11-22","count":9},{"date":"2026-11-23","count":2},{"date":"2026-11-24","count":3},{"date":"2026-11-25","count":1},{"date":"2026-11-26","count":0},{"date":"2026-11-27","count":1},{"date":"2026-11-28","count":0},{"date":"2026-11-29","count":6},{"date":"2026-11-30","count":0},{"date":"2026-12-01","count":0},{"date":"2026-12-02","count":0},{"date":"2026-12-03","count":6},{"date":"2026-12-04","count":1},{"date":"2026-12-05","count":4},{"date":"2026-12-06","count":0},{"date":"2026-12-07","count":11},{"date":"2026-12-08","count":71},{"date":"2026-12-09","count":6},{"date":"2026-12-10","count":0},{"date":"2026-12-11","count":0},{"date":"2026-12-12","count":12},{"date":"2026-12-13","count":1},{"date":"2026-12-14","count":17},{"date":"2026-12-15","count":5},{"date":"2026-12-16","count":12},{"date":"2026-12-17","count":8},{"date":"2026-12-18","count":2}];
@@ -249,13 +325,21 @@ function paint(time){
   const began=performance.now();
   state=scene();
   const {chapter,progress}=state;
-  const stationary=reduced.matches;
+  const stationary=reduced.matches||paused;
+  const delta=lastFrame?clip(time-lastFrame,0,34):16;
+  lastFrame=time;
+  if(!stationary)orbitTime+=delta/1000;
+  const cameraEase=1-Math.exp(-delta/165);
+  cameraX=mix(cameraX,stationary?0:pointerX,cameraEase);
+  cameraY=mix(cameraY,stationary?0:pointerY,cameraEase);
+  nameFlow=stationary||time<fastUntil||previousChapter!==chapter?progress:mix(nameFlow,progress,1-Math.exp(-delta/75));
+  previousChapter=chapter;
   const intro=stationary?1:clip((time-origin)/2200);
   const expansion=stationary?1:ease(clip((intro-.39)*1.77)+progress*.55);
   const gather=stationary?1:ease(progress*1.03);
   const p=stationary?1:progress;
   const size=Math.min(w,h);
-  const coreX=w*.52,coreY=h*.42;
+  const coreX=w*(chapter===0&&w>660?.65:.52)+(chapter===0?cameraX*size*.014:0),coreY=h*.42+(chapter===0?cameraY*size*.012:0);
   const bounds=chapter===1?title.getBoundingClientRect():null;
   const cx=chapter===1?w*.5:coreX;
   const cy=chapter===2?h*.32:coreY;
@@ -265,17 +349,10 @@ function paint(time){
   light(cx,cy,size*.68,'rgba(44,27,91,'+luminosity*.31+')','rgba(4,4,13,0)');
   light(cx-size*.22,cy+size*.02,size*.5,'rgba(9,78,119,'+luminosity*.18+')','rgba(2,5,9,0)');
   if(chapter===0){
-    const strength=.32+.35*intro;
-    light(cx,cy,size*(.04+.27*expansion),'rgba(83,113,236,'+strength*.57+')','rgba(25,10,46,0)');
-    light(cx,cy,15+size*.025*expansion,'rgba(240,248,255,'+strength+')','rgba(85,180,255,0)');
-    ctx.save();ctx.translate(cx,cy);ctx.rotate(-.27);
-    for(let i=0;i<5;i++){
-      const radius=size*(.011+.073*(i+1)*expansion);
-      ctx.beginPath();ctx.ellipse(0,0,radius,radius*(.23+i*.037),0,.17+i*.66,Math.PI*1.69+i*.47);
-      ctx.strokeStyle='rgba(151,179,237,'+((.22-i*.025)*intro)+')';ctx.lineWidth=i<2?1.4:.6;ctx.stroke();
-    }
-    ctx.restore();
-    ctx.fillStyle='#f4f5ff';ctx.beginPath();ctx.arc(cx,cy,1.25+1.2*intro,0,tau);ctx.fill();
+    const forming=smoother((intro-.27)/.73);
+    const radius=size*(.014+.146*forming)*(1+progress*.16);
+    if(forming>.005)blackHole(cx,cy,radius,stationary?2.0:orbitTime,.21+forming*.79);
+    else light(cx,cy,15,'rgba(239,245,255,.65)','rgba(69,108,187,0)');
   }
   if(chapter===2){
     const linked=ease((p-.25)/.65);
@@ -309,11 +386,14 @@ function paint(time){
     ctx.beginPath();ctx.ellipse(w*.52,h*.37,size*.49,size*.075,-.09,Math.PI,2*Math.PI);
     ctx.strokeStyle='rgba(167,196,255,.52)';ctx.lineWidth=.8;ctx.stroke();
   }
-  const letterProgress=stationary||time<fastUntil?1:ease(p+.04);
-  headings[chapter].style.setProperty('--letter-progress',letterProgress.toFixed(3));
+  const letterProgress=stationary||time<fastUntil?1:smoother((chapter===1?nameFlow:p)+.07);
+  const letterValue=letterProgress.toFixed(3);
+  if(headings[chapter].style.getPropertyValue('--letter-progress')!==letterValue){
+    headings[chapter].style.setProperty('--letter-progress',letterValue);
+  }
   const typographyAvailable=chapter===1&&typography.length>20;
-  const solid=stationary||time<fastUntil||p>.90?1:ease((p-.30)/.31);
-  document.body.style.setProperty('--resolved',String(chapter===1&&typographyAvailable?Math.max(.12,solid):1));
+  const solid=stationary||time<fastUntil?1:smoother((nameFlow-.23)/.36);
+  document.body.style.setProperty('--resolved',String(chapter===1&&typographyAvailable?Math.max(.18,solid):1));
   buckets.fill(-1);
   ctx.beginPath();
   for(let i=0;i<count;i++){
@@ -336,12 +416,12 @@ function paint(time){
     }
     if(typographyAvailable&&i%6!==0){
       const [gx,gy,letter]=typography[Math.floor(strand*typography.length)];
-      const f=stationary?1:ease((p+.10-letter*.014)/.33);
+      const f=stationary?1:smoother((nameFlow+.14-letter*.0108)/.38);
       const targetX=bounds.left+gx,targetY=bounds.top+gy;
-      const bend=Math.sin(f*Math.PI)*size*.09*(interval-.48);
+      const bend=Math.sin(f*Math.PI)*size*.083*(interval-.48);
       x=mix(x,targetX,f)+bend;
       y=mix(y,targetY,f)-bend*.4;
-      const dissolve=stationary||time<fastUntil?0:ease((p-.70)/.30);
+      const dissolve=stationary||time<fastUntil?0:smoother((nameFlow-.66)/.34);
       const [endX,endY]=clusterCenters[i%3];
       x=mix(x,endX*w+orbitX*.13,dissolve);
       y=mix(y,endY*h+orbitY*.13,dissolve);
@@ -427,7 +507,7 @@ function paint(time){
       sample=0;cost=0;
     }
   }
-  if(!stationary&&intro<1)request();
+  if(!stationary&&(chapter===0||(chapter===1&&Math.abs(nameFlow-progress)>.001)))request();
 }
 function request(){
   if(!frame&&!document.hidden)frame=requestAnimationFrame(paint);
