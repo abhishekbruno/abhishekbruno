@@ -47,7 +47,8 @@ def compose(animate):
 <linearGradient id="s"><stop stop-color="#602816"/><stop offset=".27" stop-color="#dc7438"/><stop offset=".51" stop-color="#ffbd78"/><stop offset=".75" stop-color="#f7d2ac"/><stop offset=".9" stop-color="#a0c8ec"/><stop offset="1" stop-color="#476e9b"/></linearGradient>
 <radialGradient id="warm"><stop stop-color="#fff6df"/><stop offset=".08" stop-color="#ffcb90"/><stop offset=".28" stop-color="#f7a25c" stop-opacity=".49"/><stop offset="1" stop-color="#ab5024" stop-opacity="0"/></radialGradient>
 <radialGradient id="cold"><stop stop-color="#fffaff"/><stop offset=".08" stop-color="#d7edff"/><stop offset=".32" stop-color="#7da9df" stop-opacity=".49"/><stop offset="1" stop-color="#335885" stop-opacity="0"/></radialGradient>
-</defs><rect width="1120" height="380" fill="#050508"/>''']
+<radialGradient id="dust"><stop stop-color="#374766" stop-opacity=".38"/><stop offset=".47" stop-color="#27243a" stop-opacity=".23"/><stop offset="1" stop-color="#090911" stop-opacity="0"/></radialGradient>
+</defs><rect width="1120" height="380" fill="#030409"/><ellipse cx="725" cy="137" rx="459" ry="105" transform="rotate(-19 725 137)" fill="url(#dust)"/><ellipse cx="277" cy="253" rx="380" ry="91" transform="rotate(12 277 253)" fill="url(#dust)" opacity=".68"/>''']
     rng=random.Random(1737)
     for i in range(166):
         x,y=rng.uniform(0,1120),rng.uniform(0,380)
@@ -97,6 +98,29 @@ def compose(animate):
                 px,py=project(t+f*.17)
                 points.append((px,py+side*(52*f**1.25)+math.sin(f*7+i)*f*(i+1)*.9))
             parts.append(f'<path d="{path(points)}" fill="none" stroke="url(#s)" stroke-width=".65" opacity=".31"/>')
+        for twig, fork in enumerate((.29,.49,.68)):
+            direction = -1 if twig == 1 else 1
+            frames = []
+            for frame in range(8 if animate else 1):
+                angle = frame*math.tau/8
+                fibers = []
+                for fiber in (-1,0,1):
+                    points = []
+                    for step in range(15):
+                        u = step/14
+                        progress = fork+u*(.34+twig*.025)
+                        px,py = project(t+progress*.17)
+                        base = side*52*progress**1.25
+                        peel = direction*(17+twig*3)*u**1.45
+                        fold = math.sin(u*6-angle+twig*.65)*u*3.7
+                        points.append((px,py+base+peel+fold+fiber*u*1.7))
+                    fibers.append(path(points))
+                frames.append("".join(fibers))
+            morph = ""
+            if animate:
+                values = ";".join(frames+[frames[0]])
+                morph = f'<animate attributeName="d" values="{values}" dur="6.5s" begin="-{(index+twig)*.37:.2f}s" repeatCount="indefinite"/>'
+            parts.append(f'<path d="{frames[0]}" fill="none" stroke="url(#s)" stroke-width=".86" stroke-linecap="round" opacity=".59">{morph}</path>')
         radius=29*event["significance"]
         parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius:.2f}" fill="url(#{hue})"/>')
         if animate:
@@ -109,5 +133,5 @@ def compose(animate):
 
 
 if __name__ == "__main__":
-    for animate, filename in [(True,"chronos-preview-silk.svg"),(False,"chronos-preview-still-silk.svg")]:
+    for animate, filename in [(True,"chronos-preview-silk-branches.svg"),(False,"chronos-preview-still-silk-branches.svg")]:
         (Path(__file__).parent / filename).write_text(compose(animate),encoding="utf-8")

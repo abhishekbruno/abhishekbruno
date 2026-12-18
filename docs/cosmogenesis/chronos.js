@@ -170,10 +170,10 @@ function drawBranch(event,index,t){
   const focus=emergence*emergence*(3-2*emergence);
   const widthFactor=1+lane*.23;
   const color=laneColors[lane];
-  const location=(p,i)=>{
+  const location=(p,i,peel=0)=>{
     const lift=Math.pow(p,1.45)*13*side*widthFactor;
     const fan=Math.sin(p*8+t*.71+i*.91)*p*.66 + (noise(i+360)-.5)*p*1.4;
-    return project(origin+p*.19,lift+fan,p*3.5+fan*.64);
+    return project(origin+p*.19,lift+fan+peel,p*3.5+fan*.64);
   };
   ctx.strokeStyle=color;
   for(let i=0;i<(width<660?7:17);i++){
@@ -185,6 +185,33 @@ function drawBranch(event,index,t){
     ctx.lineWidth=.62+noise(i+1)*.42;
     ctx.globalAlpha=(highlight?.37:branch?.045:.16)*focus;
     ctx.stroke();
+  }
+  const reach=.12+.88*focus;
+  for(let twig=0;twig<3;twig++){
+    const fork=.29+twig*.195;
+    if(reach<=fork)continue;
+    const length=Math.min(.35+twig*.025,reach-fork);
+    const direction=twig===1?-1:1;
+    const point=(u,fiber)=>{
+      const drift=Math.sin(u*6-t*.96+twig*.65)*u*.41;
+      const peel=direction*(3.0+twig*.56)*u**1.45;
+      return location(fork+u*length,4,peel+drift+fiber*u*.22);
+    };
+    ctx.beginPath();
+    for(let fiber=-1;fiber<=1;fiber++){
+      for(let j=0;j<=16;j++){
+        const [x,y]=point(j/16,fiber);
+        if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+      }
+    }
+    ctx.lineWidth=.77;
+    ctx.globalAlpha=(highlight?.58:branch?.09:.38)*focus;
+    ctx.stroke();
+    const phase=(t*.31+twig*.21+index*.13)%1;
+    const [x,y]=point(phase,0);
+    ctx.fillStyle=color;
+    ctx.globalAlpha=.72*focus*Math.sin(Math.PI*phase);
+    ctx.fillRect(x,y,1.8,1);
   }
   ctx.fillStyle=color;
   ctx.globalAlpha=(highlight?.8:.39)*focus;
@@ -258,6 +285,23 @@ function drawNexus(event,index,t){
   ctx.globalAlpha=1;
 }
 
+// Rasterize the diffuse dust once. The star layers still drift against it as the camera travels.
+const nebula=document.createElement('canvas');
+nebula.width=512;nebula.height=288;
+const cloud=nebula.getContext('2d');
+if(cloud){
+  for(let i=0;i<35;i++){
+    const u=noise(i+104), v=noise(i+491);
+    const x=u*512, y=204-x*.24+(v-.5)*88;
+    const radius=26+noise(i+700)*58;
+    const haze=cloud.createRadialGradient(x,y,0,x,y,radius);
+    haze.addColorStop(0,i%3===0?'#51304732':'#2a426838');
+    haze.addColorStop(1,'#18244200');
+    cloud.fillStyle=haze;
+    cloud.fillRect(x-radius,y-radius,radius*2,radius*2);
+  }
+}
+
 function draw(time){
   pending=0;
   if(!visible||document.hidden||!width||!height)return;
@@ -278,7 +322,8 @@ function draw(time){
     refreshPanel(active);
   }
   ctx.setTransform(scale,0,0,scale,0,0);
-  ctx.fillStyle='#050508';ctx.fillRect(0,0,width,height);
+  ctx.fillStyle='#030409';ctx.fillRect(0,0,width,height);
+  ctx.drawImage(nebula,-width*(.04+flight*.08),0,width*1.18,height);
   stars.forEach(([x,y,z],i)=>{
     const shift=flight*(.02+z*.22);
     const px=((x+1-shift)%1)*width;

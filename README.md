@@ -13,8 +13,8 @@
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#constellation">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/chronos-preview-still-silk.svg">
-  <img width="100%" src="creative/cosmogenesis/chronos-preview-silk.svg" alt="Chronos, The Continuum. Seven luminous tears mark public project repositories, ordered by creation date.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="creative/cosmogenesis/chronos-preview-still-silk-branches.svg">
+  <img width="100%" src="creative/cosmogenesis/chronos-preview-silk-branches.svg" alt="Chronos, The Continuum. Seven luminous tears mark public project repositories, ordered by creation date.">
 </picture>
 </a>
 
