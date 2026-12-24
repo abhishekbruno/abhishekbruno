@@ -1,7 +1,7 @@
 {
   "bytes": {
     "HTML": 600659,
-    "Python": 8408842,
+    "Python": 8468377,
     "JavaScript": 2634648,
     "CSS": 701406,
     "PowerShell": 35588,
@@ -13,10 +13,11 @@
     "TypeScript": 637006,
     "Dart": 183474,
     "Java": 1103,
-    "C++": 298559,
+    "C++": 319922,
     "C#": 4225,
     "Jupyter Notebook": 12399,
-    "Rust": 370131,
+    "Rust": 676333,
+    "HLSL": 707,
     "C": 101
   },
   "scope": "Owned public repositories, excluding forks and archived projects"
