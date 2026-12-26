@@ -1,7 +1,7 @@
 {
   "bytes": {
     "HTML": 600659,
-    "Python": 8468377,
+    "Python": 8474225,
     "JavaScript": 2634648,
     "CSS": 701406,
     "PowerShell": 35588,
@@ -16,7 +16,7 @@
     "C++": 319922,
     "C#": 4225,
     "Jupyter Notebook": 12399,
-    "Rust": 676333,
+    "Rust": 811998,
     "HLSL": 707,
     "C": 101
   },
