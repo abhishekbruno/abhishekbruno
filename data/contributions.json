@@ -1,10 +1,6 @@
 {
   "days": [
     {
-      "date": "2025-12-31",
-      "count": 0
-    },
-    {
       "date": "2026-01-01",
       "count": 0
     },
@@ -1459,18 +1455,21 @@
     {
       "date": "2026-12-30",
       "count": 1
+    },
+    {
+      "date": "2026-12-31",
+      "count": 1
     }
   ],
-  "total": 374,
-  "current_streak": 5,
+  "total": 375,
+  "current_streak": 6,
   "longest_streak": 8,
-  "active_days": 55,
+  "active_days": 56,
   "peak": {
     "date": "2026-12-08",
     "count": 71
   },
   "monthly": {
-    "2025-12": 0,
     "2026-01": 14,
     "2026-02": 5,
     "2026-03": 6,
@@ -1482,7 +1481,7 @@
     "2026-09": 0,
     "2026-10": 15,
     "2026-11": 82,
-    "2026-12": 251
+    "2026-12": 252
   },
   "weekly": {
     "2025-12-29": 0,
@@ -1537,7 +1536,7 @@
     "2026-12-07": 101,
     "2026-12-14": 114,
     "2026-12-21": 17,
-    "2026-12-28": 8
+    "2026-12-28": 9
   },
   "source": "GitHub public contribution calendar",
   "date_rule": "UTC dates; an active streak may end yesterday while today is open."
