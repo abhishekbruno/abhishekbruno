@@ -7,8 +7,6 @@
   </picture>
 </a>
 
-**[Enter the live exhibition ↗](https://abhishekbruno.github.io/abhishekbruno/)**
-
 > I build developer tools, automate Unreal Editor workflows, and create real-time 3D experiences.
 
 <a href="https://abhishekbruno.github.io/abhishekbruno/#constellation">
